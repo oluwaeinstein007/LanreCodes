@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Mic, Calendar, ExternalLink } from 'lucide-react';
+import { Mic, Calendar } from 'lucide-react';
 import { speakingEvents } from '@/lib/data/speaking';
 
 export default function SpeakingSection() {

@@ -30,8 +30,10 @@ function Typewriter() {
     } else if (deleting && displayed.length > 0) {
       timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 45);
     } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setIdx((i) => (i + 1) % ROLES.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setIdx((i) => (i + 1) % ROLES.length);
+      }, 0);
     }
 
     return () => clearTimeout(timeout);

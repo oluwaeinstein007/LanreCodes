@@ -147,7 +147,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
-                  I'm currently available for CTO advisory roles, AI engineering contracts,
+                  I&apos;m currently available for CTO advisory roles, AI engineering contracts,
                   speaking engagements, and interesting collaborations. Response time: 24–48h.
                 </p>
               </div>

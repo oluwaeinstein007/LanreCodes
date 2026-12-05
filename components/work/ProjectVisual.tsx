@@ -15,13 +15,13 @@ export default function ProjectVisual({ project, className = '', variant = 'card
   if (screenshot) {
     return (
       <div
-        className={`relative w-full h-full flex overflow-hidden ${variant === 'card' ? 'items-end justify-center pt-14' : 'items-center justify-center'} ${className}`}
+        className={`relative w-full h-full flex overflow-hidden ${variant === 'card' ? 'items-start justify-center pt-12' : 'items-center justify-center'} ${className}`}
         style={{
           background: `radial-gradient(120% 90% at 50% 0%, ${accent}33 0%, transparent 60%), var(--surface-2)`,
         }}
       >
         <div
-          className={`browser w-[88%] transition-transform duration-700 ease-out ${variant === 'card' ? 'translate-y-3 group-hover:translate-y-1' : 'translate-y-[6%] group-hover:translate-y-[2%]'}`}
+          className={`browser w-[88%] transition-transform duration-700 ease-out ${variant === 'card' ? 'group-hover:-translate-y-1' : 'translate-y-[6%] group-hover:translate-y-[2%]'}`}
           style={{ ['--frame-glow' as string]: `${accent}55` }}
         >
           <div className="browser-bar"><i /><i /><i /></div>

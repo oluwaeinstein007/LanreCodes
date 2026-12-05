@@ -115,13 +115,14 @@ export const projects: Project[] = [
     status: 'open-source',
     screenshot: '/projects/shots/nvestpadi.webp',
     accent: '#10b981',
+    liveUrl: 'https://nvestpadi.rumptycloud.app/app',
     githubUrl: 'https://github.com/oluwaeinstein007/nVestPadi',
     featured: true,
     date: 'December 2025 – Present',
   },
   {
     id: 'anfani',
-    title: 'Anfani',
+    title: 'àǹfààní',
     subtitle: 'Funding Copilot for African Founders & NGOs',
     description:
       'Finds open grants, prizes and accelerators, gives honest eligibility verdicts with the funder’s own wording, makes missing a deadline close to impossible, and drafts and scores applications against the funder’s published rubric.',
@@ -140,9 +141,10 @@ export const projects: Project[] = [
       'Self-hosted, human-in-the-loop job-search copilot: crawls the boards you pick, scores every posting against your real experience, tailors a resume and cover letter per role, applies only where it’s safe, and coaches you through interviews and offers.',
     tags: ['TypeScript', 'Hono', 'BullMQ', 'Playwright', 'Browser Extension', 'Multi-LLM'],
     category: 'ai',
-    status: 'building',
+    status: 'live',
     screenshot: '/projects/shots/rolecall.webp',
     accent: '#f43f5e',
+    liveUrl: 'https://rolecall.rumptycloud.app/',
     date: 'August 2026 – Present',
   },
   {

@@ -53,7 +53,7 @@ export const timeline: TimelineEntry[] = [
     ],
   },
   {
-    role: 'Chief Technology Officer',
+    role: 'Engineering Lead',
     company: 'Collo Africa',
     location: 'Lagos, Nigeria',
     period: 'April 2025 – August 2026',

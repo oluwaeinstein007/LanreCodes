@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Syne, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import Script from 'next/script';
 import '../styles/globals.css';
@@ -10,24 +10,40 @@ import CustomCursor from '@/components/layout/CustomCursor';
 import AccentColorSync from '@/components/layout/AccentColorSync';
 import SuppressWarnings from '@/components/layout/SuppressWarnings';
 
-const syne = Syne({
-  subsets: ['latin'],
+// Self-hosted variable fonts so builds never depend on the Google Fonts network.
+// The latin-ext files are separate families used as per-glyph fallbacks (e.g. ǹ in "àǹfààní").
+const syne = localFont({
+  src: './fonts/syne-latin.woff2',
+  weight: '400 800',
   variable: '--font-syne',
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 });
+const syneExt = localFont({
+  src: './fonts/syne-latin-ext.woff2',
+  weight: '400 800',
+  variable: '--font-syne-ext',
+  display: 'swap',
+  preload: false,
+});
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin.woff2',
+  weight: '100 1000',
   variable: '--font-dm-sans',
-  weight: ['300', '400', '500', '600'],
   display: 'swap',
 });
+const dmSansExt = localFont({
+  src: './fonts/dm-sans-latin-ext.woff2',
+  weight: '100 1000',
+  variable: '--font-dm-sans-ext',
+  display: 'swap',
+  preload: false,
+});
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains',
-  weight: ['300', '400', '500', '600'],
   display: 'swap',
 });
 
@@ -205,14 +221,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${syne.variable} ${syneExt.variable} ${dmSans.variable} ${dmSansExt.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="geo.region" content="NG-LA" />
         <meta name="geo.placename" content="Lagos, Nigeria" />
         <meta name="theme-color" content="#3b82f6" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
         <Script

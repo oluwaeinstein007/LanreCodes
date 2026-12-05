@@ -23,7 +23,6 @@ export default function SettingsPanel() {
   const applyFontSize = (size: string) => {
     setFontSize(size);
     document.documentElement.style.setProperty('--base-font-size', size);
-    document.documentElement.style.fontSize = size;
   };
 
   return (
