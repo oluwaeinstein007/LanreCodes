@@ -359,37 +359,12 @@ p { text-wrap: pretty; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 1.5rem)); } }
 
-/* ─── Layout ─── */
-.section-inner {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
-  padding-block: clamp(4.5rem, 10vw, 7rem);
-}
-
 /* ─── Hero backdrop ─── */
 :root { --grid-line: rgba(255, 255, 255, 0.045); }
 [data-theme="light"] { --grid-line: rgba(0, 0, 0, 0.055); }
 
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 75%);
-}
-.aurora {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  pointer-events: none;
-  animation: aurora-drift 18s ease-in-out infinite alternate;
-}
+/* Position/size/blur come from Tailwind utilities on the element; this only adds the drift. */
+.aurora { animation: aurora-drift 18s ease-in-out infinite alternate; }
 @keyframes aurora-drift {
   to { transform: translate3d(60px, -40px, 0) scale(1.15); }
 }

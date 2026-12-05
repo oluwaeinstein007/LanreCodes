@@ -8,6 +8,8 @@ import { Menu, X, Search, FileText, Github, Linkedin, Twitter, Mail } from 'luci
 import { useUI } from '@/lib/useUI';
 import { scrollToSection } from '@/lib/scrollToSection';
 import { SOCIAL } from '@/lib/data/social';
+import ModKey from '@/components/ui/ModKey';
+import GridBackdrop from '@/components/ui/GridBackdrop';
 
 const NAV_LINKS = [
   { label: 'About', id: 'about' },
@@ -31,14 +33,11 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const setPaletteOpen = useUI((s) => s.setPaletteOpen);
-  const [isMac, setIsMac] = useState(true);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- platform is only knowable on the client
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -163,7 +162,7 @@ export default function Navbar() {
               {/* Wrapper carries the responsive display; .kbd (unlayered CSS) would override `hidden`. */}
               <span className="hidden lg:inline">
                 <span className="kbd" style={{ border: 'none', background: 'transparent', padding: 0 }}>
-                  {isMac ? '⌘' : 'Ctrl'} K
+                  <ModKey /> K
                 </span>
               </span>
             </button>
@@ -205,7 +204,7 @@ export default function Navbar() {
             className="fixed inset-0 z-40 flex flex-col px-6 pt-28 pb-10 md:hidden"
             style={{ background: 'var(--bg)' }}
           >
-            <div className="hero-grid opacity-60" />
+            <GridBackdrop className="opacity-60" />
             <ul className="relative flex flex-col gap-1" role="list">
               {[{ label: 'Home', id: 'hero' }, ...NAV_LINKS].map((link, i) => {
                 const isActive = isHome && activeSection === link.id;

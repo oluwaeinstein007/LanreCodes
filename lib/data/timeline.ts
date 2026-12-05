@@ -11,19 +11,6 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
-    role: 'Engineering Lead (Contract)',
-    company: 'E-TiGO',
-    location: 'Lagos, Nigeria',
-    period: 'September 2026 – December 2026',
-    industry: 'Mobility / Electric Ride-Hailing',
-    stack: ['Laravel 13', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
-    bullets: [
-      'Led the engineering team (backend, Flutter mobile, Next.js admin) that built E-TiGO, an electric-vehicle ride-hailing platform now live at etigorides.com.',
-      'Designed and built the entire backend and infrastructure: realtime dispatch and ride lifecycle, surge/tier pricing, wallets and double-entry ledger, driver payouts and reconciliation, KYC, SOS safety, EV charging reservations and fleet management.',
-      'Owned delivery end to end — server provisioning, zero-downtime releases, staging CI/CD, code review standards and client-facing technical documentation.',
-    ],
-  },
-  {
     role: 'Founder & CEO',
     company: 'Anthyx',
     location: 'Lagos, Nigeria',
@@ -35,6 +22,19 @@ export const timeline: TimelineEntry[] = [
       'Founded Anthyx, the AI-powered workspace where brands get operated — unifying strategy, execution, and intelligence for teams managing one or more brands.',
       'Architected a multi-agent AI pipeline (Strategist → Copywriter → Reviewer → Publisher) on Gemini with Claude fallback to enforce consistent brand voice and publish natively across 23 platforms.',
       'Replaced fragmented marketing stacks (Buffer, HubSpot, Mailchimp, Notion) with one workspace covering brand memory, CRM, approvals, campaign orchestration, competitive intelligence, ads, and analytics — shipping six deployables (dashboard, API, admin, affiliate, landing, status) as a solo full-stack founder.',
+    ],
+  },
+  {
+    role: 'Engineering Lead (Contract)',
+    company: 'E-TiGO',
+    location: 'Lagos, Nigeria',
+    period: 'September 2026 – December 2026',
+    industry: 'Mobility / Electric Ride-Hailing',
+    stack: ['Laravel 13', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
+    bullets: [
+      'Led the engineering team (backend, Flutter mobile, Next.js admin) that built E-TiGO, an electric-vehicle ride-hailing platform now live at etigorides.com.',
+      'Designed and built the entire backend and infrastructure: realtime dispatch and ride lifecycle, surge/tier pricing, wallets and double-entry ledger, driver payouts and reconciliation, KYC, SOS safety, EV charging reservations and fleet management.',
+      'Owned delivery end to end — server provisioning, zero-downtime releases, staging CI/CD, code review standards and client-facing technical documentation.',
     ],
   },
   {

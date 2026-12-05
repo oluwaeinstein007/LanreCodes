@@ -1,0 +1,3 @@
+Geist-Regular.ttf — Copyright 2023 The Geist Project Authors (https://github.com/vercel/geist-font).
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Self-hosted for the 3D skills globe so labels render without a third-party CDN.

@@ -27,7 +27,6 @@ function Shape() {
   const { accent } = useAccentColor();
   const { reduceMotion } = useReduceMotionStore();
   const pointer = usePointerRef();
-  const [hovered, setHovered] = useState(false);
 
   useFrame(({ clock }, delta) => {
     const g = groupRef.current;
@@ -35,27 +34,20 @@ function Shape() {
     const t = clock.getElapsedTime();
     if (!reduceMotion) {
       // Base spin plus a damped tilt toward the pointer.
-      g.rotation.y += delta * (hovered ? 0.5 : 0.18);
+      g.rotation.y += delta * 0.18;
       const tx = pointer.current.y * 0.35 + Math.sin(t * 0.3) * 0.1;
       const tz = -pointer.current.x * 0.2;
       g.rotation.x += (tx - g.rotation.x) * 0.05;
       g.rotation.z += (tz - g.rotation.z) * 0.05;
       if (innerRef.current) innerRef.current.rotation.y -= delta * 0.4;
     }
-    const target = hovered ? 1.75 : 1.6;
-    g.scale.setScalar(g.scale.x + (target - g.scale.x) * 0.08);
   });
 
   const color = new THREE.Color(accent.value);
   const glow = color.clone().multiplyScalar(0.5);
 
   return (
-    <group
-      ref={groupRef}
-      scale={1.6}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
+    <group ref={groupRef} scale={1.6}>
       <mesh>
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} wireframe transparent opacity={0.85} />

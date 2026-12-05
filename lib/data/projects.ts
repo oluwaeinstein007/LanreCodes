@@ -30,6 +30,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'anthyx',
+    title: 'Anthyx',
+    subtitle: 'AI Branding & Marketing Workspace',
+    description:
+      'One workspace that replaces the fragmented marketing stack. A four-agent AI pipeline — Strategist, Copywriter, Reviewer, Publisher — keeps brand voice consistent while publishing natively across 23 platforms, alongside CRM, approvals, competitive intelligence, ads and analytics.',
+    highlights: [
+      'Multi-agent content pipeline on Gemini with Claude fallback, circuit breakers, and a human-in-the-loop approval chain.',
+      'Full marketing surface: lead forms and CRM with attribution, client portals, asset library, paid ads, listening and an inbox with brand-voice auto-replies.',
+      'Six deployables: user dashboard, API + BullMQ workers, super-admin, affiliate portal, landing site and a public status page.',
+      'Founded, designed, built and operated solo — product, engineering and go-to-market.',
+    ],
+    role: 'Founder & CEO — solo full-stack',
+    tags: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'BullMQ', 'Multi-Agent'],
+    category: 'ai',
+    status: 'live',
+    screenshot: '/projects/shots/anthyx.webp',
+    accent: '#f97316',
+    liveUrl: 'https://useanthyx.com',
+    featured: true,
+    date: 'April 2026 – Present',
+  },
+  {
     id: 'etigo',
     title: 'E-TiGO',
     subtitle: 'Electric Ride-Hailing Platform',
@@ -52,28 +74,6 @@ export const projects: Project[] = [
     liveUrl: 'https://www.etigorides.com',
     featured: true,
     date: 'September 2026 – December 2026',
-  },
-  {
-    id: 'anthyx',
-    title: 'Anthyx',
-    subtitle: 'AI Branding & Marketing Workspace',
-    description:
-      'One workspace that replaces the fragmented marketing stack. A four-agent AI pipeline — Strategist, Copywriter, Reviewer, Publisher — keeps brand voice consistent while publishing natively across 23 platforms, alongside CRM, approvals, competitive intelligence, ads and analytics.',
-    highlights: [
-      'Multi-agent content pipeline on Gemini with Claude fallback, circuit breakers, and a human-in-the-loop approval chain.',
-      'Full marketing surface: lead forms and CRM with attribution, client portals, asset library, paid ads, listening and an inbox with brand-voice auto-replies.',
-      'Six deployables: user dashboard, API + BullMQ workers, super-admin, affiliate portal, landing site and a public status page.',
-      'Founded, designed, built and operated solo — product, engineering and go-to-market.',
-    ],
-    role: 'Founder & CEO — solo full-stack',
-    tags: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'BullMQ', 'Multi-Agent'],
-    category: 'ai',
-    status: 'live',
-    screenshot: '/projects/shots/anthyx.webp',
-    accent: '#f97316',
-    liveUrl: 'https://useanthyx.com',
-    featured: true,
-    date: 'April 2026 – Present',
   },
   {
     id: 'vektor',

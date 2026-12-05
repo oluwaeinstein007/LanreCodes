@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const TO_EMAIL = process.env.CONTACT_EMAIL ?? 'slanre26@gmail.com';
 
 const LIMITS = { name: 120, email: 200, subject: 200, message: 5000 } as const;
@@ -40,6 +39,14 @@ export async function POST(req: Request) {
     if (!EMAIL_RE.test(fields.email)) {
       return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
     }
+
+    // Created per request so builds and previews without the secret still work.
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not set; contact form is disabled.');
+      return NextResponse.json({ error: 'The contact form is temporarily unavailable. Please email me directly.' }, { status: 503 });
+    }
+    const resend = new Resend(apiKey);
 
     const name = escapeHtml(fields.name);
     const email = escapeHtml(fields.email);
