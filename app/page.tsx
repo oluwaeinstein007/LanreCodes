@@ -8,22 +8,10 @@ import Timeline from '@/components/about/Timeline';
 import SpeakingSection from '@/components/about/SpeakingSection';
 import ProjectGrid from '@/components/work/ProjectGrid';
 import SkillsGlobeClient from '@/components/skills/SkillsGlobeClient';
-import SkillCategory from '@/components/skills/SkillCategory';
-import { skillCategories } from '@/lib/data/skills';
+import SkillsGrid from '@/components/skills/SkillsGrid';
 import ContactForm from '@/components/contact/ContactForm';
 import SocialLinks from '@/components/contact/SocialLinks';
-
-/* Shared inline styles so centering works regardless of CSS-layer cascade */
-const container: React.CSSProperties = {
-  width: '100%',
-  maxWidth: '72rem',
-  marginLeft: 'auto',
-  marginRight: 'auto',
-  paddingLeft: 'clamp(1.5rem, 5vw, 3rem)',
-  paddingRight: 'clamp(1.5rem, 5vw, 3rem)',
-  paddingTop: '6rem',
-  paddingBottom: '6rem',
-};
+import Availability from '@/components/contact/Availability';
 
 export default function HomePage() {
   return (
@@ -31,15 +19,15 @@ export default function HomePage() {
       <ParticleBackgroundClient />
 
       {/* ── Hero ── */}
-      <section id="hero" aria-label="Introduction" style={{ position: 'relative', zIndex: 10 }}>
+      <section id="hero" aria-label="Introduction" className="relative z-10">
         <HeroSection />
       </section>
 
       <TechMarquee />
 
       {/* ── About ── */}
-      <section id="about" aria-label="About Lanre Sanni" style={{ background: 'var(--surface)' }}>
-        <div style={container}>
+      <section id="about" aria-label="About Lanre Sanni" className="relative" style={{ background: 'var(--surface)' }}>
+        <div className="section-inner">
           <SectionHeading
             index="01"
             label="Who I am"
@@ -49,16 +37,21 @@ export default function HomePage() {
           <AboutBio />
           <StatCounter />
 
-          <div id="experience" style={{ marginTop: '6rem', scrollMarginTop: '5rem' }}>
-            <SectionHeading index="02" label="Career path" title="Experience" subtitle="From backend engineer to leading engineering teams and founding my own product." />
+          <div id="experience" className="mt-24 md:mt-32 scroll-mt-24">
+            <SectionHeading
+              index="02"
+              label="Career path"
+              title="Experience"
+              subtitle="From backend engineer to leading engineering teams and founding my own product."
+            />
             <Timeline />
           </div>
 
-          <div style={{ marginTop: '6rem' }}>
+          <div className="mt-24 md:mt-32">
             <SectionHeading
               index="03"
               label="Public speaking"
-              title="On Stage"
+              title="On stage"
               subtitle="Sharing knowledge across AI, fintech, and startup tech."
             />
             <SpeakingSection />
@@ -67,8 +60,8 @@ export default function HomePage() {
       </section>
 
       {/* ── Work ── */}
-      <section id="work" aria-label="Projects and Work" style={{ background: 'var(--bg)' }}>
-        <div style={container}>
+      <section id="work" aria-label="Projects and Work" className="relative" style={{ background: 'var(--bg)' }}>
+        <div className="section-inner">
           <SectionHeading
             index="04"
             label="Selected work"
@@ -80,8 +73,8 @@ export default function HomePage() {
       </section>
 
       {/* ── Skills ── */}
-      <section id="skills" aria-label="Skills and Technologies" style={{ background: 'var(--surface)' }}>
-        <div style={container}>
+      <section id="skills" aria-label="Skills and Technologies" className="relative" style={{ background: 'var(--surface)' }}>
+        <div className="section-inner">
           <SectionHeading
             index="05"
             label="My toolbox"
@@ -89,67 +82,31 @@ export default function HomePage() {
             subtitle="Languages, frameworks, AI tools, and cloud infrastructure I work with daily."
           />
           <div
-            style={{
-              marginBottom: '4rem',
-              borderRadius: '1.5rem',
-              overflow: 'hidden',
-              background: 'var(--surface-2)',
-              border: '1px solid var(--border)',
-            }}
+            className="mb-12 md:mb-16 rounded-3xl overflow-hidden"
+            style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}
           >
             <SkillsGlobeClient />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((cat, i) => (
-              <SkillCategory key={cat.category} category={cat} delay={i * 0.08} />
-            ))}
-          </div>
+          <SkillsGrid />
         </div>
       </section>
 
       {/* ── Contact ── */}
-      <section id="contact" aria-label="Contact Lanre Sanni" style={{ background: 'var(--bg)' }}>
-        <div style={container}>
+      <section id="contact" aria-label="Contact Lanre Sanni" className="relative" style={{ background: 'var(--bg)' }}>
+        <div className="section-inner">
           <SectionHeading
             index="06"
             label="Get in touch"
             title="Let's build something together."
-            subtitle="Have a project, opportunity, or idea? I'd love to hear from you."
+            subtitle="Have a role, a project, or an idea? I'd love to hear from you."
           />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mt-4">
-            <div>
-              <ContactForm />
-            </div>
-            <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14">
+            <ContactForm />
+            <div className="space-y-6">
+              <Availability />
               <div>
-                <p
-                  className="font-mono text-xs mb-4 tracking-widest uppercase"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  Connect with me
-                </p>
+                <p className="eyebrow mb-4">Connect with me</p>
                 <SocialLinks />
-              </div>
-              <div
-                className="rounded-2xl p-6"
-                style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
-              >
-                <p
-                  className="font-display font-bold text-lg mb-2"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  Availability
-                </p>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    Open to new opportunities
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
-                  I&apos;m currently available for CTO advisory roles, AI engineering contracts,
-                  speaking engagements, and interesting collaborations. Response time: 24–48h.
-                </p>
               </div>
             </div>
           </div>

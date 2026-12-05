@@ -1,25 +1,26 @@
 'use client';
 
 import { useEffect, useState, Suspense, lazy } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowDown, Download } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { ArrowDown, ArrowRight, FileText } from 'lucide-react';
+import Magnetic from '@/components/ui/Magnetic';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
+import { useUI } from '@/lib/useUI';
+import { scrollToSection } from '@/lib/scrollToSection';
 
 const HeroCanvas = lazy(() => import('./HeroCanvas'));
 
-function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-}
-
 const ROLES = ['Engineering Lead', 'CTO', 'AI Engineer', 'Founder', 'Backend Architect'];
 
-function Typewriter() {
+function Typewriter({ paused }: { paused: boolean }) {
   const [idx, setIdx] = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (paused) return;
     const current = ROLES[idx];
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -29,7 +30,7 @@ function Typewriter() {
       timeout = setTimeout(() => setDeleting(true), 2200);
     } else if (deleting && displayed.length > 0) {
       timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 45);
-    } else if (deleting && displayed.length === 0) {
+    } else {
       timeout = setTimeout(() => {
         setDeleting(false);
         setIdx((i) => (i + 1) % ROLES.length);
@@ -37,52 +38,89 @@ function Typewriter() {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayed, deleting, idx]);
+  }, [displayed, deleting, idx, paused]);
+
+  if (paused) return <span className="accent-text">{ROLES.slice(0, 3).join(' · ')}</span>;
 
   return (
-    <span className="accent-text">
+    <span className="accent-text" aria-live="off">
       {displayed}
-      <span className="animate-pulse">|</span>
+      <span className="animate-pulse" aria-hidden="true">|</span>
     </span>
   );
 }
 
 const wordVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 40, filter: 'blur(8px)' },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.1, ease: 'easeOut' as const },
+    filter: 'blur(0px)',
+    transition: { duration: 0.7, delay: 0.15 + i * 0.08, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
 
 const HEADLINE = 'I build and lead systems that scale.'.split(' ');
 
+const NOW = [
+  { name: 'Anthyx', role: 'Founder & CEO', color: '#f97316', href: 'https://useanthyx.com' },
+  { name: 'Travel Avatar', role: 'CTO', color: '#38bdf8', href: undefined },
+  { name: 'E-TiGO', role: 'Eng. Lead · contract, shipped', color: '#22c55e', href: 'https://www.etigorides.com' },
+];
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
+
 export default function HeroSection() {
   const { reduceMotion } = useReduceMotionStore();
+  const setPaletteOpen = useUI((s) => s.setPaletteOpen);
 
   return (
-    <section
-      className="relative min-h-screen flex items-center overflow-hidden pt-20"
-      aria-label="Hero section"
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20 md:pt-32">
+      {/* Backdrop */}
+      <div className="hero-grid" />
+      <div
+        className="aurora w-[32rem] h-[32rem] -top-40 -left-32 opacity-25"
+        style={{ background: 'radial-gradient(circle, var(--accent) 0%, transparent 65%)' }}
+      />
+      <div
+        className="aurora w-[28rem] h-[28rem] top-1/3 -right-40 opacity-15"
+        style={{ background: 'radial-gradient(circle, #a855f7 0%, transparent 65%)', animationDelay: '-6s' }}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
         {/* Left: text */}
         <div className="relative z-10">
-          {/* Availability badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono mb-8"
-            style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span style={{ color: 'var(--text-secondary)' }}>Available for opportunities</span>
+          {/* Intro + availability */}
+          <motion.div {...fadeUp(0.05)} className="flex flex-wrap items-center gap-3 mb-8">
+            <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2" style={{ ['--tw-ring-color' as string]: 'var(--accent)' }}>
+              <Image
+                src="/profile/lanreFace.jpg"
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover"
+                style={{ transform: 'scale(1.7)', transformOrigin: '50% 32%' }}
+                priority
+              />
+            </span>
+            <span
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-mono"
+              style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}
+            >
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400" />
+              </span>
+              <span style={{ color: 'var(--text-secondary)' }}>Open to roles &amp; advisory</span>
+            </span>
           </motion.div>
 
           {/* Headline */}
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
+          <h1 className="font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
             {HEADLINE.map((word, i) => (
               <motion.span
                 key={i}
@@ -90,8 +128,8 @@ export default function HeroSection() {
                 variants={reduceMotion ? {} : wordVariants}
                 initial="hidden"
                 animate="visible"
-                className={`inline-block mr-4 ${i === HEADLINE.length - 1 ? 'gradient-text' : ''}`}
-                style={i === HEADLINE.length - 1 ? undefined : { color: 'var(--text-primary)' }}
+                className={`inline-block mr-[0.22em] ${i >= HEADLINE.length - 2 ? 'gradient-text' : ''}`}
+                style={i >= HEADLINE.length - 2 ? undefined : { color: 'var(--text-primary)' }}
               >
                 {word}
               </motion.span>
@@ -99,64 +137,58 @@ export default function HeroSection() {
           </h1>
 
           {/* Subheadline */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="text-xl md:text-2xl font-dm-sans mb-3"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            Sanni Olanrewaju —{' '}
-            <Typewriter />
-          </motion.div>
+          <motion.p {...fadeUp(0.7)} className="text-lg sm:text-xl md:text-2xl mb-4 min-h-[1.6em]" style={{ color: 'var(--text-secondary)' }}>
+            Sanni Olanrewaju — <Typewriter paused={reduceMotion} />
+          </motion.p>
 
-          {/* Bio excerpt */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.85 }}
-            className="text-base max-w-lg mb-10 leading-relaxed"
-            style={{ color: 'var(--text-tertiary)' }}
-          >
-            Engineering lead and AI engineer with 6+ years shipping products across fintech,
-            mobility, travel and AI. Leading engineering at E-TiGO, building Anthyx as founder,
-            and CTO at Travel Avatar.
+          <motion.p {...fadeUp(0.8)} className="text-[0.95rem] sm:text-base max-w-xl mb-9 leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
+            6+ years shipping products across fintech, mobility, travel and AI — from payment ledgers and
+            realtime dispatch to multi-agent LLM pipelines. I design the architecture, build the core, and
+            grow the teams that keep it running.
           </motion.p>
 
           {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.0 }}
-            className="flex flex-wrap gap-4"
-          >
-            <Button variant="primary" size="lg" onClick={() => scrollTo('work')}>
-              View My Work →
-            </Button>
-            <a href="/cv/Sanni_Lanre_Resume.pdf" download>
-              <Button variant="ghost" size="lg">
-                <Download size={16} />
-                Download CV
-              </Button>
-            </a>
+          <motion.div {...fadeUp(0.9)} className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+            <Magnetic>
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('work');
+                }}
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-mono text-sm font-medium transition-shadow duration-300 hover:shadow-[0_0_32px_var(--accent-glow)]"
+                style={{ background: 'var(--accent)', color: '#fff' }}
+              >
+                View my work
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <Link
+                href="/resume"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-mono text-sm font-medium transition-colors"
+                style={{ background: 'var(--surface-2)', color: 'var(--text-primary)', border: '1px solid var(--border-hover)' }}
+              >
+                <FileText size={16} />
+                Resume
+              </Link>
+            </Magnetic>
+            <button
+              onClick={() => setPaletteOpen(true)}
+              className="hidden md:inline-flex items-center gap-2 ml-2 font-mono text-xs"
+              style={{ color: 'var(--text-tertiary)' }}
+            >
+              or press <span className="kbd">⌘ K</span> to explore
+            </button>
           </motion.div>
 
           {/* Right now */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.2 }}
-            className="mt-12"
-          >
+          <motion.div {...fadeUp(1.05)} className="mt-12">
             <p className="font-mono text-[0.68rem] tracking-[0.18em] uppercase mb-3" style={{ color: 'var(--text-tertiary)' }}>
               Right now
             </p>
-            <div className="flex flex-wrap gap-3">
-              {[
-                { name: 'E-TiGO', role: 'Engineering Lead', color: '#22c55e', href: 'https://www.etigorides.com' },
-                { name: 'Anthyx', role: 'Founder & CEO', color: '#f97316', href: 'https://useanthyx.com' },
-                { name: 'Travel Avatar', role: 'CTO', color: '#38bdf8', href: undefined },
-              ].map((c) => {
+            <div className="flex flex-wrap gap-2.5">
+              {NOW.map((c) => {
                 const inner = (
                   <>
                     <span className="w-2 h-2 rounded-full" style={{ background: c.color, boxShadow: `0 0 10px ${c.color}` }} />
@@ -164,8 +196,8 @@ export default function HeroSection() {
                     <span className="font-mono text-xs" style={{ color: 'var(--text-tertiary)' }}>{c.role}</span>
                   </>
                 );
-                const cls = 'inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2 transition-colors';
-                const style = { background: 'var(--surface-2)', border: '1px solid var(--border)' };
+                const cls = 'inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2 transition-colors hover:border-[var(--border-hover)]';
+                const style = { background: 'color-mix(in srgb, var(--surface-2) 80%, transparent)', border: '1px solid var(--border)' };
                 return c.href ? (
                   <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>
                 ) : (
@@ -183,18 +215,11 @@ export default function HeroSection() {
           transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="hidden lg:block relative h-[520px] w-full"
         >
-          {/* Glow blob behind canvas */}
           <div
-            className="absolute inset-0 rounded-full blur-3xl opacity-20"
+            className="absolute inset-10 rounded-full blur-3xl opacity-25"
             style={{ background: 'radial-gradient(circle, var(--accent) 0%, transparent 70%)' }}
           />
-          <Suspense
-            fallback={
-              <div className="w-full h-full flex items-center justify-center">
-                <div className="w-16 h-16 border-2 border-current border-t-transparent rounded-full animate-spin accent-text" />
-              </div>
-            }
-          >
+          <Suspense fallback={null}>
             <HeroCanvas />
           </Suspense>
         </motion.div>
@@ -205,18 +230,19 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.5 }}
-        onClick={() => scrollTo('about')}
+        onClick={() => scrollToSection('about')}
         className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2"
-        style={{ color: 'var(--text-tertiary)', background: 'none', border: 'none', cursor: 'pointer' }}
+        style={{ color: 'var(--text-tertiary)' }}
+        aria-label="Scroll to about section"
       >
-        <span className="font-mono text-xs tracking-widest">SCROLL</span>
+        <span className="font-mono text-[0.65rem] tracking-[0.3em]">SCROLL</span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
           transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
         >
           <ArrowDown size={16} />
         </motion.div>
       </motion.button>
-    </section>
+    </div>
   );
 }

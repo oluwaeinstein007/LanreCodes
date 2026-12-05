@@ -11,7 +11,7 @@ type Props = {
 
 export default function SectionHeading({ label, title, subtitle, index }: Props) {
   return (
-    <div className="mb-12 md:mb-16 max-w-3xl">
+    <div className="mb-10 md:mb-16 max-w-3xl">
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export default function SectionHeading({ label, title, subtitle, index }: Props)
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className="font-display text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]"
+        className="font-display text-[2.15rem] sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]"
         style={{ color: 'var(--text-primary)' }}
       >
         {title}
@@ -38,7 +38,7 @@ export default function SectionHeading({ label, title, subtitle, index }: Props)
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.4, delay: 0.15 }}
-          className="mt-5 text-lg md:text-xl max-w-2xl"
+          className="mt-4 md:mt-5 text-base sm:text-lg md:text-xl max-w-2xl"
           style={{ color: 'var(--text-secondary)' }}
         >
           {subtitle}

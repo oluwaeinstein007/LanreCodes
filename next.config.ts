@@ -47,6 +47,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Old resume filename — keep previously shared links working.
+        source: '/cv/Sanni_Lanre_Resume.pdf',
+        destination: '/cv/Sanni_Olanrewaju_Resume.pdf',
+        permanent: false,
+      },
+      {
         source: '/home',
         destination: '/',
         permanent: true,

@@ -3,7 +3,7 @@ import type { Project } from '@/lib/data/projects';
 
 const ICONS = { ai: Cpu, product: Boxes, 'open-source': Code2, api: Server } as const;
 
-type Props = { project: Project; className?: string; variant?: 'card' | 'feature' };
+type Props = { project: Project; className?: string; variant?: 'card' | 'feature' | 'modal' };
 
 /**
  * Cover art for a project, in order of preference:
@@ -28,6 +28,23 @@ export default function ProjectVisual({ project, className = '', variant = 'card
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={screenshot} alt={`${title} screenshot`} loading="lazy" className="w-full block" />
         </div>
+      </div>
+    );
+  }
+
+  if (image && variant === 'modal') {
+    return (
+      <div
+        className={`relative w-full h-full flex items-center justify-center overflow-hidden p-4 md:p-6 ${className}`}
+        style={{ background: `radial-gradient(110% 90% at 50% 0%, ${accent}2e 0%, transparent 60%), var(--surface-2)` }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image}
+          alt={`${title} cover`}
+          className="max-h-full max-w-full w-auto h-auto rounded-xl object-contain"
+          style={{ border: `1px solid ${accent}44` }}
+        />
       </div>
     );
   }

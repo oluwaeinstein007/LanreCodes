@@ -7,6 +7,29 @@ import { timeline } from '@/lib/data/timeline';
 
 const VISIBLE = 5;
 
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+/** "April 2025 – August 2026" → "1 yr 5 mos" (inclusive of both months). */
+function duration(period: string): string | null {
+  const [from, to] = period.split('–').map((p) => p.trim().toLowerCase());
+  const parse = (s: string) => {
+    if (s === 'present') {
+      const now = new Date();
+      return now.getFullYear() * 12 + now.getMonth();
+    }
+    const [m, y] = s.split(/\s+/);
+    const mi = MONTHS.indexOf(m);
+    return mi < 0 || !y ? null : Number(y) * 12 + mi;
+  };
+  const a = from ? parse(from) : null;
+  const b = to ? parse(to) : null;
+  if (a === null || b === null || b < a) return null;
+  const total = b - a + 1;
+  const yrs = Math.floor(total / 12);
+  const mos = total % 12;
+  return [yrs && `${yrs} yr${yrs > 1 ? 's' : ''}`, mos && `${mos} mo${mos > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+}
+
 function Monogram({ name, current }: { name: string; current?: boolean }) {
   const initials = name
     .split(/[\s-]+/)
@@ -16,7 +39,7 @@ function Monogram({ name, current }: { name: string; current?: boolean }) {
     .toUpperCase();
   return (
     <div
-      className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0"
+      className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl text-xs sm:text-sm flex items-center justify-center font-display font-bold shrink-0 relative z-[1]"
       style={{
         background: current ? 'var(--accent)' : 'var(--surface-2)',
         color: current ? '#fff' : 'var(--text-secondary)',
@@ -36,7 +59,7 @@ export default function Timeline() {
   return (
     <div className="relative">
       {/* Rail */}
-      <div className="absolute left-[1.35rem] top-2 bottom-2 w-px" style={{ background: 'var(--border-hover)' }} />
+      <div className="absolute left-[1.1rem] sm:left-[1.35rem] top-2 bottom-2 w-px" style={{ background: 'linear-gradient(var(--accent), var(--border-hover) 30%, transparent)' }} />
 
       <ol className="space-y-6">
         <AnimatePresence initial={false}>
@@ -48,21 +71,23 @@ export default function Timeline() {
               exit={{ opacity: 0, height: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: Math.min(i, 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="relative grid grid-cols-[2.75rem_1fr] gap-5"
+              className="relative grid grid-cols-[2.25rem_1fr] sm:grid-cols-[2.75rem_1fr] gap-3 sm:gap-5"
             >
               <Monogram name={entry.company} current={entry.current} />
 
-              <div className="card p-6 md:p-7">
+              <div className="card p-5 sm:p-6 md:p-7">
                 <div className="card-content">
                   <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 mb-1">
                     <div>
-                      <h3 className="font-display font-bold text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
+                      <h3 className="font-display font-bold text-lg sm:text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
                         {entry.role}
                         <span style={{ color: 'var(--text-tertiary)' }}> · </span>
                         <span style={{ color: 'var(--accent)' }}>{entry.company}</span>
                       </h3>
                       <p className="font-mono text-xs mt-1.5" style={{ color: 'var(--text-tertiary)' }}>
-                        {entry.period} · {entry.location} · {entry.industry}
+                        {entry.period}
+                        {duration(entry.period) && <span style={{ color: 'var(--accent)' }}> · {duration(entry.period)}</span>}
+                        {' · '}{entry.location} · {entry.industry}
                       </p>
                     </div>
                     {entry.current && (
@@ -92,7 +117,7 @@ export default function Timeline() {
       </ol>
 
       {timeline.length > VISIBLE && (
-        <div className="mt-8 pl-[4.25rem]">
+        <div className="mt-8 pl-[2.9rem] sm:pl-[4.25rem]">
           <button
             onClick={() => setExpanded((v) => !v)}
             className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-sm font-medium"

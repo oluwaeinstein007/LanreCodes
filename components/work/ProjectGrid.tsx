@@ -5,14 +5,23 @@ import { AnimatePresence, motion } from 'framer-motion';
 import FilterTabs, { type FilterValue } from './FilterTabs';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
+import ProjectModal from './ProjectModal';
 import { projects } from '@/lib/data/projects';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+
+const counts: Record<FilterValue, number> = {
+  all: others.length,
+  ai: projects.filter((p) => p.category === 'ai').length,
+  product: projects.filter((p) => p.category === 'product').length,
+  'open-source': projects.filter((p) => p.category === 'open-source').length,
+  api: projects.filter((p) => p.category === 'api').length,
+};
 
 export default function ProjectGrid() {
   const [filter, setFilter] = useState<FilterValue>('all');
-
-  const featured = projects.filter((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
-  const filtered = projects.filter((p) => p.category === filter);
+  const shown = filter === 'all' ? others : projects.filter((p) => p.category === filter);
 
   return (
     <div>
@@ -31,12 +40,12 @@ export default function ProjectGrid() {
             Agents, APIs &amp; open source
           </h3>
         </div>
-        <FilterTabs active={filter} onChange={setFilter} />
+        <FilterTabs active={filter} onChange={setFilter} counts={counts} />
       </div>
 
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
         <AnimatePresence mode="popLayout">
-          {(filter === 'all' ? others : filtered).map((p) => (
+          {shown.map((p) => (
             <motion.div
               key={p.id}
               layout
@@ -50,6 +59,8 @@ export default function ProjectGrid() {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <ProjectModal />
     </div>
   );
 }

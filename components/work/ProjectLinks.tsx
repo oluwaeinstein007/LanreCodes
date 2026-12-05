@@ -16,8 +16,9 @@ export default function ProjectLinks({ project, prominent = false }: Props) {
     );
   }
 
+  // Cards open a detail view on click; links inside them should just follow the link.
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="relative z-10 flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
       {liveUrl && (
         <a
           href={liveUrl}

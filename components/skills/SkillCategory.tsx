@@ -1,71 +1,72 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import type { SkillCategory as SkillCategoryType } from '@/lib/data/skills';
+import { Brain, Cloud, Code2, Database, Network, Users } from 'lucide-react';
+import type { SkillCategory as SkillCategoryType, SkillLevel } from '@/lib/data/skills';
+import { useSpotlight } from '@/lib/useSpotlight';
 
-const LEVEL_COLORS = {
-  Expert: 'var(--accent)',
-  Proficient: '#10B981',
-  Familiar: '#F59E0B',
+const LEVEL_STEPS: Record<SkillLevel, number> = { Expert: 3, Proficient: 2, Familiar: 1 };
+
+const ICONS: Record<string, typeof Code2> = {
+  'Languages & Frameworks': Code2,
+  'AI & Data': Brain,
+  'Cloud & DevOps': Cloud,
+  Databases: Database,
+  'System Design & Architecture': Network,
+  'Leadership & Process': Users,
 };
 
-const LEVEL_WIDTH = {
-  Expert: '92%',
-  Proficient: '72%',
-  Familiar: '50%',
-};
+type Props = { category: SkillCategoryType; delay?: number; highlight: SkillLevel | null };
 
-type Props = { category: SkillCategoryType; delay?: number };
+export default function SkillCategory({ category, delay = 0, highlight }: Props) {
+  const onMove = useSpotlight();
+  const Icon = ICONS[category.category] ?? Code2;
 
-export default function SkillCategory({ category, delay = 0 }: Props) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay }}
-      className="card p-6"
+      onMouseMove={onMove}
+      className="card p-5 sm:p-6"
       style={{ borderRadius: '1.25rem' }}
     >
       <div className="card-content">
-      <h3 className="font-display font-bold text-lg mb-5" style={{ color: 'var(--text-primary)' }}>
-        {category.category}
-      </h3>
+        <div className="flex items-center gap-3 mb-5">
+          <span
+            className="w-9 h-9 rounded-xl flex items-center justify-center"
+            style={{ background: 'var(--accent-muted)', color: 'var(--accent)' }}
+          >
+            <Icon size={17} />
+          </span>
+          <h3 className="font-display font-bold text-lg leading-tight" style={{ color: 'var(--text-primary)' }}>
+            {category.category}
+          </h3>
+        </div>
 
-      <div className="space-y-4">
-        {category.skills.map((skill, i) => (
-          <div key={skill.name}>
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-                {skill.name}
-              </span>
-              <span
-                className="font-mono text-xs px-2 py-0.5 rounded-full"
-                style={{
-                  color: LEVEL_COLORS[skill.level],
-                  background: LEVEL_COLORS[skill.level] + '20',
-                }}
+        <ul className="divide-y" style={{ borderColor: 'var(--border)' }}>
+          {category.skills.map((skill) => {
+            const steps = LEVEL_STEPS[skill.level];
+            const dim = highlight !== null && highlight !== skill.level;
+            return (
+              <li
+                key={skill.name}
+                className="flex items-center justify-between gap-4 py-2.5 transition-opacity duration-300"
+                style={{ borderColor: 'var(--border)', opacity: dim ? 0.28 : 1 }}
               >
-                {skill.level}
-              </span>
-            </div>
-            {/* Progress bar */}
-            <div
-              className="w-full h-1.5 rounded-full overflow-hidden"
-              style={{ background: 'var(--surface-2)' }}
-            >
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: LEVEL_WIDTH[skill.level] }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.8, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full"
-                style={{ background: LEVEL_COLORS[skill.level] }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+                <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                  {skill.name}
+                </span>
+                <span className="level-dots shrink-0" title={skill.level} aria-label={skill.level}>
+                  {[1, 2, 3].map((n) => (
+                    <i key={n} className={n <= steps ? 'on' : undefined} />
+                  ))}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </motion.div>
   );
