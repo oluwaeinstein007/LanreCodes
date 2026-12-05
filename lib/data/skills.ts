@@ -1,6 +1,8 @@
+export type SkillLevel = 'Expert' | 'Proficient' | 'Familiar';
+
 export type Skill = {
   name: string;
-  level: 'Expert' | 'Proficient' | 'Familiar';
+  level: SkillLevel;
   icon?: string;
 };
 

@@ -11,17 +11,16 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
-    role: 'Engineering Lead',
+    role: 'Engineering Lead (Contract)',
     company: 'E-TiGO',
     location: 'Lagos, Nigeria',
-    period: 'September 2026 – Present',
+    period: 'September 2026 – December 2026',
     industry: 'Mobility / Electric Ride-Hailing',
-    current: true,
     stack: ['Laravel 13', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
     bullets: [
-      'Lead the engineering team (backend, Flutter mobile, Next.js admin) building E-TiGO, an electric-vehicle ride-hailing platform live at etigorides.com.',
+      'Led the engineering team (backend, Flutter mobile, Next.js admin) that built E-TiGO, an electric-vehicle ride-hailing platform now live at etigorides.com.',
       'Designed and built the entire backend and infrastructure: realtime dispatch and ride lifecycle, surge/tier pricing, wallets and double-entry ledger, driver payouts and reconciliation, KYC, SOS safety, EV charging reservations and fleet management.',
-      'Own delivery end to end — server provisioning, zero-downtime releases, staging CI/CD, code review standards and client-facing technical documentation.',
+      'Owned delivery end to end — server provisioning, zero-downtime releases, staging CI/CD, code review standards and client-facing technical documentation.',
     ],
   },
   {

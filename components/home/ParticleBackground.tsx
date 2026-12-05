@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useRef, useMemo } from 'react';
+import { Suspense, useRef, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
@@ -70,7 +70,10 @@ function Particles() {
 
 export default function ParticleBackground() {
   const { reduceMotion } = useReduceMotionStore();
-  if (reduceMotion) return null;
+  // Client-only component (dynamic, ssr:false), so matchMedia is safe here.
+  // A full-screen WebGL layer isn't worth the battery on phones and tablets.
+  const [enabled] = useState(() => window.matchMedia('(min-width: 768px) and (pointer: fine)').matches);
+  if (reduceMotion || !enabled) return null;
 
   return (
     <div
@@ -80,7 +83,8 @@ export default function ParticleBackground() {
       <Canvas
         frameloop="always"
         camera={{ position: [0, 0, 8], fov: 75 }}
-        gl={{ antialias: false, alpha: true }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
         style={{ pointerEvents: 'none' }}
       >
         <Suspense fallback={null}>

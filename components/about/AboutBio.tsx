@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { MapPin, Briefcase, GraduationCap, Mail } from 'lucide-react';
+import { MapPin, Briefcase, GraduationCap, Mail, Copy } from 'lucide-react';
+import { copyEmail, EMAIL } from '@/lib/useUI';
 
 export default function AboutBio() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
       {/* Photo */}
       <motion.div
         initial={{ opacity: 0, x: -40 }}
@@ -40,12 +41,12 @@ export default function AboutBio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="absolute -bottom-4 -right-4 md:-right-8 rounded-2xl px-5 py-4 shadow-xl"
+          className="absolute -bottom-4 right-3 sm:right-[calc(50%-13.5rem)] rounded-2xl px-5 py-4 shadow-xl"
           style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
         >
-          <p className="font-mono text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Currently leading</p>
-          <p className="font-display font-bold text-sm" style={{ color: 'var(--accent)' }}>E-TiGO</p>
-          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Engineering Lead</p>
+          <p className="font-mono text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Currently building</p>
+          <p className="font-display font-bold text-sm" style={{ color: 'var(--accent)' }}>Anthyx</p>
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Founder &amp; CEO</p>
         </motion.div>
       </motion.div>
 
@@ -58,9 +59,10 @@ export default function AboutBio() {
           `My journey started with Engineering Physics at Obafemi Awolowo University — a foundation
           that taught me to think in systems, reason under uncertainty, and build with precision.
           That mindset shows up in how I architect software: principled, measurable, and built to scale.`,
-          `Today I lead engineering at E-TiGO, an electric ride-hailing platform where I designed the
-          backend and the entire infrastructure and guide the mobile and web teams. I'm also building
-          Anthyx, an AI-powered brand workspace, as Founder & CEO, and serve as CTO at Travel Avatar.
+          `Today I'm building Anthyx, an AI-powered brand workspace, as Founder & CEO, and serve as CTO
+          at Travel Avatar. Most recently I led engineering on contract at E-TiGO, an electric ride-hailing
+          platform, where I designed the backend and the entire infrastructure and guided the mobile and
+          web teams through to launch.
           On the side I ship open-source AI products — nVestPadi, Anfani, RoleCall, VEKTOR — and MCP
           packages on npm. I believe technology should move people, not just process data.`,
         ].map((para, i) => (
@@ -89,7 +91,6 @@ export default function AboutBio() {
             { icon: MapPin, label: 'Location', value: 'Lagos, Nigeria' },
             { icon: Briefcase, label: 'Focus', value: 'AI · Mobility · FinTech · Scale' },
             { icon: GraduationCap, label: 'Education', value: 'BSc Engineering Physics, OAU' },
-            { icon: Mail, label: 'Email', value: 'slanre26@gmail.com' },
           ].map(({ icon: Icon, label, value }) => (
             <div
               key={label}
@@ -103,6 +104,19 @@ export default function AboutBio() {
               </div>
             </div>
           ))}
+          <button
+            onClick={() => void copyEmail()}
+            className="group flex items-start gap-3 p-4 rounded-xl text-left transition-colors hover:border-[var(--accent)]"
+            style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+            title="Copy email address"
+          >
+            <Mail size={16} className="accent-text mt-0.5 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="font-mono text-xs" style={{ color: 'var(--text-tertiary)' }}>Email · click to copy</p>
+              <p className="text-sm font-medium truncate" style={{ color: 'var(--text-primary)' }}>{EMAIL}</p>
+            </div>
+            <Copy size={14} className="mt-0.5 shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--accent)' }} />
+          </button>
         </motion.div>
       </div>
     </div>

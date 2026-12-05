@@ -7,7 +7,7 @@ import { speakingEvents } from '@/lib/data/speaking';
 
 export default function SpeakingSection() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
       {speakingEvents.map((event, i) => (
         <motion.div
           key={event.event}
@@ -15,19 +15,21 @@ export default function SpeakingSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
-          className="rounded-2xl overflow-hidden"
-          style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+          className="card group"
+          style={{ borderRadius: '1rem' }}
         >
           {/* Image */}
-          <div className="relative h-44 w-full">
-            <Image
-              src={event.image || '/speaking/default.jpg'}
-              alt={event.event}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
-            <div className="absolute inset-0 bg-black/30" />
+          <div className="relative h-44 w-full overflow-hidden" style={{ background: 'var(--surface-2)' }}>
+            {event.image && (
+              <Image
+                src={event.image}
+                alt={event.event}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div
               className="absolute top-3 left-3 px-2 py-1 rounded-full text-xs font-mono"
               style={{ background: 'var(--accent)', color: '#fff' }}

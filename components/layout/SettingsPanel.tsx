@@ -1,40 +1,38 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Settings, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useAccentColor, ACCENT_COLORS, applyAccentColor } from '@/lib/useAccentColor';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
-
-const FONT_SIZES = [
-  { label: 'S', value: '14px' },
-  { label: 'M', value: '16px' },
-  { label: 'L', value: '18px' },
-];
+import { FONT_SIZES, useFontSize } from '@/lib/useFontSize';
 
 export default function SettingsPanel() {
   const [open, setOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme: theme, setTheme } = useTheme();
   const { accent, setAccent } = useAccentColor();
   const { reduceMotion, toggleReduceMotion } = useReduceMotionStore();
-  const [fontSize, setFontSize] = useState('16px');
+  const { fontSize, setFontSize: applyFontSize } = useFontSize();
 
-  const applyFontSize = (size: string) => {
-    setFontSize(size);
-    document.documentElement.style.setProperty('--base-font-size', size);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <>
       {/* Toggle button */}
       <motion.button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
-        style={{ background: 'var(--accent)', color: '#fff' }}
-        whileHover={{ scale: 1.1 }}
+        className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-lg print:hidden"
+        style={{ background: 'var(--accent)', color: '#fff', boxShadow: '0 8px 30px -6px var(--accent-glow)' }}
+        whileHover={{ scale: 1.08, rotate: 45 }}
         whileTap={{ scale: 0.95 }}
-        aria-label="Open settings"
+        aria-label={open ? 'Close preferences' : 'Open preferences'}
+        aria-expanded={open}
       >
         <Settings size={20} />
       </motion.button>
@@ -60,7 +58,9 @@ export default function SettingsPanel() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 30, scale: 0.96 }}
               transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-              className="fixed bottom-20 right-6 z-50 w-72 rounded-2xl p-5 shadow-2xl"
+              role="dialog"
+              aria-label="Preferences"
+              className="fixed bottom-20 right-4 md:right-6 z-50 w-[min(18rem,calc(100vw-2rem))] rounded-2xl p-5 shadow-2xl"
               style={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border)',
@@ -88,6 +88,8 @@ export default function SettingsPanel() {
                 </p>
                 <button
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  role="switch"
+                  aria-checked={theme === 'dark'}
                   className="flex items-center gap-3 w-full px-4 py-3 rounded-xl transition-all duration-200"
                   style={{ background: 'var(--surface-2)', color: 'var(--text-primary)' }}
                 >
@@ -100,7 +102,7 @@ export default function SettingsPanel() {
                     {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
                   </motion.div>
                   <span className="text-sm font-medium">
-                    {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+                    {theme === 'dark' ? 'Dark mode' : 'Light mode'}
                   </span>
                   <div
                     className="ml-auto w-10 h-5 rounded-full relative transition-all duration-300"
@@ -127,6 +129,7 @@ export default function SettingsPanel() {
                         setAccent(color);
                         applyAccentColor(color.value);
                       }}
+                      aria-pressed={accent.name === color.name}
                       title={color.label}
                       aria-label={`Set accent to ${color.label}`}
                       className="w-8 h-8 rounded-full transition-transform duration-150 hover:scale-110"
@@ -151,6 +154,8 @@ export default function SettingsPanel() {
                     <button
                       key={f.value}
                       onClick={() => applyFontSize(f.value)}
+                      aria-pressed={fontSize === f.value}
+                      aria-label={`Font size ${f.label}`}
                       className="flex-1 py-2 rounded-lg text-sm font-mono font-medium transition-all duration-200"
                       style={{
                         background: fontSize === f.value ? 'var(--accent)' : 'var(--surface-2)',
@@ -170,6 +175,8 @@ export default function SettingsPanel() {
                 </p>
                 <button
                   onClick={toggleReduceMotion}
+                  role="switch"
+                  aria-checked={reduceMotion}
                   className="flex items-center gap-3 w-full px-4 py-3 rounded-xl transition-all duration-200"
                   style={{ background: 'var(--surface-2)', color: 'var(--text-primary)' }}
                 >

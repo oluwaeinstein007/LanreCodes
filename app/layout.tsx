@@ -7,7 +7,10 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SettingsPanel from '@/components/layout/SettingsPanel';
 import CustomCursor from '@/components/layout/CustomCursor';
-import AccentColorSync from '@/components/layout/AccentColorSync';
+import PreferenceSync from '@/components/layout/PreferenceSync';
+import { preferenceBootScript } from '@/lib/preferenceBootScript';
+import CommandPalette from '@/components/layout/CommandPalette';
+import Toaster from '@/components/ui/Toaster';
 import SuppressWarnings from '@/components/layout/SuppressWarnings';
 
 // Self-hosted variable fonts so builds never depend on the Google Fonts network.
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
     template: '%s | Lanre Sanni',
   },
   description:
-    'Sanni Olanrewaju (Lanre) is an Engineering Lead, CTO and AI Engineer with 6+ years building scalable products across fintech, mobility, travel, and AI. Leading engineering at E-TiGO, founder of Anthyx. Expert in Laravel, Next.js, LLM agents, and cloud infrastructure.',
+    'Sanni Olanrewaju (Lanre) is an Engineering Lead, CTO and AI Engineer with 6+ years building scalable products across fintech, mobility, travel, and AI. Founder of Anthyx, CTO at Travel Avatar, and recently led engineering at E-TiGO. Expert in Laravel, Next.js, LLM agents, and cloud infrastructure.',
   keywords: [
     'Lanre Sanni',
     'Sanni Olanrewaju',
@@ -171,15 +174,10 @@ const personSchema = {
   ],
   sameAs: [
     'https://github.com/oluwaeinstein007',
-    'https://linkedin.com/in/lanrecodes',
+    'https://www.linkedin.com/in/lanre-codes',
     'https://x.com/lanrecodes',
   ],
   worksFor: [
-    {
-      '@type': 'Organization',
-      name: 'E-TiGO',
-      url: 'https://www.etigorides.com',
-    },
     {
       '@type': 'Organization',
       name: 'Anthyx',
@@ -208,11 +206,6 @@ const websiteSchema = {
     '@type': 'Person',
     name: 'Sanni Olanrewaju',
   },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${BASE_URL}/#work`,
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -226,7 +219,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="geo.region" content="NG-LA" />
         <meta name="geo.placename" content="Lagos, Nigeria" />
-        <meta name="theme-color" content="#3b82f6" />
+        <meta name="theme-color" content="#09090d" />
+        {/* Apply saved accent / font size / motion preference before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: preferenceBootScript }} />
       </head>
       <body>
         <Script
@@ -247,13 +242,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           enableSystem={false}
           storageKey="lanre-theme"
         >
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg"
+            style={{ background: 'var(--accent)', color: '#fff' }}
+          >
+            Skip to content
+          </a>
           <SuppressWarnings />
-          <AccentColorSync />
+          <PreferenceSync />
           <CustomCursor />
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
           <SettingsPanel />
+          <CommandPalette />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

@@ -34,7 +34,7 @@ export const projects: Project[] = [
     title: 'E-TiGO',
     subtitle: 'Electric Ride-Hailing Platform',
     description:
-      'An electric-vehicle ride-hailing platform for Nigeria — passenger and driver apps, an operator admin dashboard, and the realtime backend underneath. I led the engineering team and designed and built the entire backend and cloud infrastructure.',
+      'An electric-vehicle ride-hailing platform for Nigeria — passenger and driver apps, an operator admin dashboard, and the realtime backend underneath. On a build contract, I led the engineering team and designed and built the entire backend and cloud infrastructure.',
     highlights: [
       'Led the engineering team across the Laravel backend, Flutter passenger + driver apps and the Next.js operator dashboard.',
       'Built the API end to end: ride matching and dispatch, upfront fares with surge and tier pricing, scheduled rides, ratings, disputes, lost items, SOS escalation and promo codes.',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
       'EV-specific features — charging stations and stall reservations, trip carbon scores — plus fleet management with driver documents, KYC, shifts, repairs and maintenance.',
       'Owned infrastructure and delivery: provisioned servers, zero-downtime releases, staging CI/CD, Postgres, Redis and queue workers.',
     ],
-    role: 'Engineering Lead — backend & infrastructure',
+    role: 'Engineering Lead (contract) — backend & infrastructure',
     tags: ['Laravel 13', 'PHP 8.5', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
     category: 'product',
     status: 'live',
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     accent: '#22c55e',
     liveUrl: 'https://www.etigorides.com',
     featured: true,
-    date: 'September 2026 – Present',
+    date: 'September 2026 – December 2026',
   },
   {
     id: 'anthyx',

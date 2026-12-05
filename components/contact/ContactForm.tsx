@@ -2,13 +2,18 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, CheckCircle, XCircle, X, AlertCircle } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { useUI } from '@/lib/useUI';
 
-type State = 'idle' | 'loading' | 'success' | 'error';
-type FieldErrors = Partial<Record<'name' | 'email' | 'subject' | 'message', string>>;
+type State = 'idle' | 'loading' | 'success';
+type Field = 'name' | 'email' | 'subject' | 'message';
+type FieldErrors = Partial<Record<Field, string>>;
 
-const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
+const EMPTY_FORM: Record<Field, string> = { name: '', email: '', subject: '', message: '' };
+const MESSAGE_MAX = 5000;
+
+const SUBJECT_IDEAS = ['Engineering leadership role', 'AI agent / RAG project', 'CTO advisory', 'Speaking invite'];
 
 function validate(form: typeof EMPTY_FORM): FieldErrors {
   const errors: FieldErrors = {};
@@ -24,54 +29,12 @@ function validate(form: typeof EMPTY_FORM): FieldErrors {
   return errors;
 }
 
-function Toast({ state, onClose }: { state: 'success' | 'error'; onClose: () => void }) {
-  const isSuccess = state === 'success';
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -16, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -12, scale: 0.95 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-6 right-6 z-[9999] flex items-start gap-3 px-5 py-4 rounded-2xl shadow-2xl max-w-sm"
-      style={{
-        background: isSuccess ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-        border: `1px solid ${isSuccess ? 'rgba(16, 185, 129, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-      }}
-    >
-      {isSuccess ? (
-        <CheckCircle size={20} style={{ color: '#10b981', flexShrink: 0, marginTop: 1 }} />
-      ) : (
-        <XCircle size={20} style={{ color: '#ef4444', flexShrink: 0, marginTop: 1 }} />
-      )}
-      <div className="flex-1 min-w-0">
-        <p className="font-mono font-semibold text-sm" style={{ color: isSuccess ? '#10b981' : '#ef4444' }}>
-          {isSuccess ? 'Message sent!' : 'Failed to send'}
-        </p>
-        <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-          {isSuccess
-            ? "I'll get back to you within 24–48 hours."
-            : 'Something went wrong. Please try again.'}
-        </p>
-      </div>
-      <button
-        onClick={onClose}
-        className="flex-shrink-0 p-0.5 rounded-full transition-opacity hover:opacity-70"
-        style={{ color: 'var(--text-tertiary)' }}
-        aria-label="Dismiss"
-      >
-        <X size={14} />
-      </button>
-    </motion.div>
-  );
-}
-
-function FieldError({ message }: { message?: string }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <AnimatePresence>
       {message && (
         <motion.p
+          id={id}
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
@@ -87,212 +50,228 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-export default function ContactForm() {
-  const [state, setState] = useState<State>('idle');
-  const [toast, setToast] = useState<'success' | 'error' | null>(null);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<keyof typeof EMPTY_FORM, boolean>>>({});
+const inputClass =
+  'peer w-full px-4 pt-6 pb-2 rounded-xl text-[0.95rem] font-medium outline-none transition-all duration-200 disabled:opacity-60 focus:shadow-[0_0_0_3px_var(--accent-muted)]';
+const labelClass =
+  'absolute left-4 top-[1.05rem] font-mono pointer-events-none transition-all duration-200 text-[0.8rem] peer-focus:top-2 peer-focus:text-[0.68rem] peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-[0.68rem]';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
+export default function ContactForm() {
+  const toast = useUI((s) => s.toast);
+  const [state, setState] = useState<State>('idle');
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [honeypot, setHoneypot] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+
+  const update = (name: Field, value: string) => {
     const updated = { ...form, [name]: value };
     setForm(updated);
-    // Clear error for this field once user starts fixing it
-    if (touched[name as keyof typeof EMPTY_FORM]) {
-      const newErrors = validate(updated);
-      setErrors((prev) => ({ ...prev, [name]: newErrors[name as keyof FieldErrors] }));
-    }
+    // Re-validate a field live once the user has left it at least once.
+    if (touched[name]) setErrors((prev) => ({ ...prev, [name]: validate(updated)[name] }));
   };
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name } = e.target;
+  const handleBlur = (name: Field) => {
     setTouched((prev) => ({ ...prev, [name]: true }));
-    const fieldErrors = validate(form);
-    setErrors((prev) => ({ ...prev, [name]: fieldErrors[name as keyof FieldErrors] }));
-  };
-
-  const showToast = (type: 'success' | 'error') => {
-    setToast(type);
-    setTimeout(() => setToast(null), 5000);
+    setErrors((prev) => ({ ...prev, [name]: validate(form)[name] }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (state === 'loading') return;
 
-    // Mark all fields as touched and validate
     setTouched({ name: true, email: true, subject: true, message: true });
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
-    if (Object.keys(fieldErrors).length > 0) return; // stop — show inline errors
+    const firstInvalid = (Object.keys(fieldErrors) as Field[])[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
 
     setState('loading');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, company: honeypot }),
       });
       if (res.ok) {
         setState('success');
         setForm(EMPTY_FORM);
         setErrors({});
         setTouched({});
-        showToast('success');
+        toast({ kind: 'success', title: 'Message sent!', body: "I'll get back to you within 24–48 hours." });
       } else {
-        setState('error');
-        showToast('error');
+        const data = await res.json().catch(() => ({}));
+        setState('idle');
+        toast({ kind: 'error', title: 'Failed to send', body: data.error ?? 'Something went wrong. Please try again.' });
       }
     } catch {
-      setState('error');
-      showToast('error');
+      setState('idle');
+      toast({ kind: 'error', title: 'Failed to send', body: 'Check your connection and try again.' });
     }
   };
 
-  const getBorderColor = (field: keyof typeof EMPTY_FORM) => {
+  const borderFor = (field: Field) => {
     if (errors[field]) return '#ef4444';
     if (touched[field] && form[field]) return 'var(--accent)';
     return 'var(--border)';
   };
 
-  const fields = [
-    { name: 'name' as const, label: 'Your Name', type: 'text' },
-    { name: 'email' as const, label: 'Email Address', type: 'email' },
-    { name: 'subject' as const, label: 'Subject', type: 'text' },
+  const fieldStyle = (field: Field): React.CSSProperties => ({
+    background: 'var(--surface)',
+    border: `1px solid ${borderFor(field)}`,
+    color: 'var(--text-primary)',
+  });
+
+  const fields: { name: 'name' | 'email'; label: string; type: string; autoComplete: string }[] = [
+    { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
+    { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email' },
   ];
 
   return (
-    <>
-      <AnimatePresence>
-        {toast && <Toast key={toast} state={toast} onClose={() => setToast(null)} />}
-      </AnimatePresence>
-
-      <AnimatePresence mode="wait">
-        {state === 'success' ? (
+    <AnimatePresence mode="wait">
+      {state === 'success' ? (
+        <motion.div
+          key="success"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="card flex flex-col items-center gap-4 py-16 px-6 text-center"
+        >
           <motion.div
-            key="success"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center gap-4 py-20 text-center"
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.1, type: 'spring', stiffness: 200, damping: 15 }}
           >
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.1, type: 'spring', stiffness: 200, damping: 15 }}
-            >
-              <CheckCircle size={56} className="accent-text" />
-            </motion.div>
-            <h3 className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
-              Message sent!
-            </h3>
-            <p style={{ color: 'var(--text-secondary)' }}>
-              Thanks for reaching out. I&apos;ll get back to you within 24–48 hours.
-            </p>
-            <button
-              onClick={() => setState('idle')}
-              className="font-mono text-sm underline mt-2"
-              style={{ color: 'var(--accent)' }}
-            >
-              Send another message
-            </button>
+            <CheckCircle size={56} className="accent-text" />
           </motion.div>
-        ) : (
-          <motion.div
-            key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              {fields.map((field, i) => (
-                <motion.div
-                  key={field.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                >
-                  <div className="relative">
-                    <input
-                      type={field.type}
-                      name={field.name}
-                      id={field.name}
-                      value={form[field.name]}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      placeholder=" "
-                      disabled={state === 'loading'}
-                      className="peer w-full px-4 pt-6 pb-2 rounded-xl text-sm font-medium outline-none transition-all duration-200 disabled:opacity-60"
-                      style={{
-                        background: 'var(--surface)',
-                        border: `1px solid ${getBorderColor(field.name)}`,
-                        color: 'var(--text-primary)',
-                      }}
-                    />
-                    <label
-                      htmlFor={field.name}
-                      className="absolute left-4 top-4 text-xs font-mono transition-all duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-focus:top-2 peer-focus:text-xs peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-xs"
-                      style={{ color: errors[field.name] ? '#ef4444' : 'var(--text-tertiary)', fontSize: '0.7rem' }}
-                    >
-                      {field.label}
-                    </label>
-                  </div>
-                  <FieldError message={errors[field.name]} />
-                </motion.div>
-              ))}
+          <h3 className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            Message sent!
+          </h3>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            Thanks for reaching out. I&apos;ll get back to you within 24–48 hours.
+          </p>
+          <button onClick={() => setState('idle')} className="font-mono text-sm underline mt-2" style={{ color: 'var(--accent)' }}>
+            Send another message
+          </button>
+        </motion.div>
+      ) : (
+        <motion.form
+          key="form"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          onSubmit={handleSubmit}
+          className="space-y-4"
+          noValidate
+        >
+          {/* Honeypot — hidden from people and assistive tech */}
+          <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+            <label htmlFor="company">Company</label>
+            <input id="company" name="company" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+          </div>
 
-              {/* Message textarea */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.24 }}
-              >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {fields.map((field) => (
+              <div key={field.name}>
                 <div className="relative">
-                  <textarea
-                    name="message"
-                    id="message"
-                    rows={5}
-                    value={form.message}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
+                  <input
+                    type={field.type}
+                    name={field.name}
+                    id={field.name}
+                    autoComplete={field.autoComplete}
+                    value={form[field.name]}
+                    onChange={(e) => update(field.name, e.target.value)}
+                    onBlur={() => handleBlur(field.name)}
                     placeholder=" "
                     disabled={state === 'loading'}
-                    className="peer w-full px-4 pt-6 pb-2 rounded-xl text-sm font-medium outline-none transition-all duration-200 resize-none disabled:opacity-60"
-                    style={{
-                      background: 'var(--surface)',
-                      border: `1px solid ${getBorderColor('message')}`,
-                      color: 'var(--text-primary)',
-                    }}
+                    aria-invalid={!!errors[field.name]}
+                    aria-describedby={errors[field.name] ? `${field.name}-error` : undefined}
+                    className={inputClass}
+                    style={fieldStyle(field.name)}
                   />
-                  <label
-                    htmlFor="message"
-                    className="absolute left-4 top-3 text-xs font-mono pointer-events-none"
-                    style={{ color: errors.message ? '#ef4444' : 'var(--text-tertiary)', fontSize: '0.7rem' }}
-                  >
-                    Your Message
+                  <label htmlFor={field.name} className={labelClass} style={{ color: errors[field.name] ? '#ef4444' : 'var(--text-tertiary)' }}>
+                    {field.label}
                   </label>
                 </div>
-                <FieldError message={errors.message} />
-              </motion.div>
+                <FieldError id={`${field.name}-error`} message={errors[field.name]} />
+              </div>
+            ))}
+          </div>
 
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                loading={state === 'loading'}
-                className="w-full"
-                onClick={handleSubmit}
-              >
-                <Send size={16} />
-                Send Message
-              </Button>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          <div>
+            <div className="relative">
+              <input
+                type="text"
+                name="subject"
+                id="subject"
+                value={form.subject}
+                onChange={(e) => update('subject', e.target.value)}
+                onBlur={() => handleBlur('subject')}
+                placeholder=" "
+                disabled={state === 'loading'}
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? 'subject-error' : undefined}
+                className={inputClass}
+                style={fieldStyle('subject')}
+              />
+              <label htmlFor="subject" className={labelClass} style={{ color: errors.subject ? '#ef4444' : 'var(--text-tertiary)' }}>
+                Subject
+              </label>
+            </div>
+            <FieldError id="subject-error" message={errors.subject} />
+            {!form.subject && (
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {SUBJECT_IDEAS.map((idea) => (
+                  <button
+                    key={idea}
+                    type="button"
+                    onClick={() => update('subject', idea)}
+                    className="chip transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+                  >
+                    + {idea}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <div className="relative">
+              <textarea
+                name="message"
+                id="message"
+                rows={6}
+                maxLength={MESSAGE_MAX}
+                value={form.message}
+                onChange={(e) => update('message', e.target.value)}
+                onBlur={() => handleBlur('message')}
+                placeholder=" "
+                disabled={state === 'loading'}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+                className={`${inputClass} resize-y min-h-[9rem]`}
+                style={fieldStyle('message')}
+              />
+              <label htmlFor="message" className={labelClass} style={{ color: errors.message ? '#ef4444' : 'var(--text-tertiary)' }}>
+                Your message
+              </label>
+              <span className="absolute right-3 bottom-3 font-mono text-[0.65rem]" style={{ color: 'var(--text-tertiary)' }}>
+                {form.message.length}/{MESSAGE_MAX}
+              </span>
+            </div>
+            <FieldError id="message-error" message={errors.message} />
+          </div>
+
+          <Button type="submit" variant="primary" size="lg" loading={state === 'loading'} className="w-full">
+            <Send size={16} />
+            Send message
+          </Button>
+        </motion.form>
+      )}
+    </AnimatePresence>
   );
 }

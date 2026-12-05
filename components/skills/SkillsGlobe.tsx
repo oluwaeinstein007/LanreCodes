@@ -1,36 +1,29 @@
 'use client';
 
-import { Suspense, useRef, useMemo } from 'react';
+import { Suspense, useEffect, useRef, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Text, AdaptiveEvents, Preload } from '@react-three/drei';
+import { useTheme } from 'next-themes';
 import * as THREE from 'three';
 import { useAccentColor } from '@/lib/useAccentColor';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
 import { allSkillNames } from '@/lib/data/skills';
 
-function hexToColor(hex: string) {
-  const r = parseInt(hex.slice(1, 3), 16) / 255;
-  const g = parseInt(hex.slice(3, 5), 16) / 255;
-  const b = parseInt(hex.slice(5, 7), 16) / 255;
-  return new THREE.Color(r, g, b);
-}
-
 function SkillTag({
   text,
   position,
   opacity,
+  color,
 }: {
   text: string;
   position: THREE.Vector3;
   opacity: number;
+  color: THREE.Color;
 }) {
-  const { accent } = useAccentColor();
-  const color = hexToColor(accent.value);
-
   return (
     <Text
       position={position}
-      fontSize={0.18}
+      fontSize={0.17}
       color={color}
       anchorX="center"
       anchorY="middle"
@@ -42,9 +35,13 @@ function SkillTag({
   );
 }
 
-function Globe() {
+function Globe({ dragRef }: { dragRef: React.RefObject<{ active: boolean; dx: number; dy: number }> }) {
   const groupRef = useRef<THREE.Group>(null);
   const { reduceMotion } = useReduceMotionStore();
+  const { accent } = useAccentColor();
+  const { resolvedTheme } = useTheme();
+  const color = useMemo(() => new THREE.Color(accent.value), [accent.value]);
+  const wire = resolvedTheme === 'light' ? '#000000' : '#ffffff';
 
   const skillData = useMemo(() => {
     const radius = 2.4;
@@ -56,28 +53,41 @@ function Globe() {
       const x = radius * Math.sin(phi) * Math.cos(theta);
       const y = radius * Math.sin(phi) * Math.sin(theta);
       const z = radius * Math.cos(phi);
-      const opacity = 0.4 + 0.6 * (z / radius + 1) / 2;
+      const opacity = 0.4 + (0.6 * (z / radius + 1)) / 2;
       return { name, position: new THREE.Vector3(x, y, z), opacity };
     });
   }, []);
 
-  useFrame(({ clock }) => {
-    if (groupRef.current && !reduceMotion) {
-      groupRef.current.rotation.y = clock.getElapsedTime() * 0.15;
-      groupRef.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.05) * 0.15;
+  useFrame(({ camera, size }, delta) => {
+    // Pull the camera back on narrow canvases so the whole sphere stays in frame.
+    const aspect = size.width / size.height;
+    camera.position.z = aspect < 1.2 ? 5.5 * Math.min(1.9, 1.35 / aspect) : 5.5;
+
+    const g = groupRef.current;
+    if (!g) return;
+    const d = dragRef.current;
+    if (d && (d.dx || d.dy)) {
+      // Apply drag, then let momentum decay.
+      g.rotation.y += d.dx;
+      g.rotation.x = THREE.MathUtils.clamp(g.rotation.x + d.dy, -1.2, 1.2);
+      d.dx *= d.active ? 0 : 0.92;
+      d.dy *= d.active ? 0 : 0.92;
+      if (Math.abs(d.dx) < 1e-4) d.dx = 0;
+      if (Math.abs(d.dy) < 1e-4) d.dy = 0;
+    } else if (!reduceMotion && !d?.active) {
+      g.rotation.y += delta * 0.15;
     }
   });
 
   return (
     <group ref={groupRef}>
-      {/* Wireframe sphere renders immediately, independent of text glyph loading */}
       <mesh>
         <sphereGeometry args={[2.4, 20, 20]} />
-        <meshBasicMaterial color="white" wireframe transparent opacity={0.08} />
+        <meshBasicMaterial color={wire} wireframe transparent opacity={0.07} />
       </mesh>
       <Suspense fallback={null}>
         {skillData.map(({ name, position, opacity }) => (
-          <SkillTag key={name} text={name} position={position} opacity={opacity} />
+          <SkillTag key={name} text={name} position={position} opacity={opacity} color={color} />
         ))}
       </Suspense>
     </group>
@@ -85,24 +95,67 @@ function Globe() {
 }
 
 export default function SkillsGlobe() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ active: false, dx: 0, dy: 0, x: 0, y: 0 });
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const onDown = (e: React.PointerEvent) => {
+    drag.current.active = true;
+    drag.current.x = e.clientX;
+    drag.current.y = e.clientY;
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d.active) return;
+    d.dx += (e.clientX - d.x) * 0.006;
+    d.dy += (e.clientY - d.y) * 0.006;
+    d.x = e.clientX;
+    d.y = e.clientY;
+  };
+  const onUp = () => {
+    drag.current.active = false;
+  };
+
   return (
     <div
-      style={{ position: 'relative', width: '100%', height: '500px', overflow: 'hidden' }}
-      aria-label="3D globe showing skills"
+      ref={wrapRef}
+      className="relative w-full h-[340px] sm:h-[420px] md:h-[500px] overflow-hidden select-none"
+      style={{ touchAction: 'pan-y', cursor: 'grab' }}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+      aria-label="Interactive 3D globe of skills — drag to spin"
       role="img"
     >
       <Canvas
-        frameloop="always"
+        frameloop={visible ? 'always' : 'never'}
+        dpr={[1, 1.75]}
         camera={{ position: [0, 0, 5.5], fov: 50 }}
         gl={{ antialias: true, alpha: true }}
       >
         <ambientLight intensity={1} />
         <Suspense fallback={null}>
-          <Globe />
+          <Globe dragRef={drag} />
         </Suspense>
         <AdaptiveEvents />
         <Preload all />
       </Canvas>
+      <p
+        className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[0.68rem] tracking-[0.16em] uppercase"
+        style={{ color: 'var(--text-tertiary)' }}
+      >
+        Drag to spin
+      </p>
     </div>
   );
 }
