@@ -20,7 +20,7 @@ export default function Footer() {
             Lanre<span className="accent-text">.</span>
           </p>
           <p className="text-sm mt-1" style={{ color: 'var(--text-tertiary)' }}>
-            CTO · AI Engineer · Builder
+            Engineering Lead · CTO · AI Engineer
           </p>
         </div>
 

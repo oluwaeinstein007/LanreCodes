@@ -1,116 +1,270 @@
+export type ProjectCategory = 'ai' | 'product' | 'open-source' | 'api';
+
+export type ProjectStatus = 'live' | 'building' | 'shipped' | 'open-source';
+
 export type Project = {
   id: string;
   title: string;
   subtitle: string;
+  /** Short pitch used on cards. */
   description: string;
+  /** Concrete things built / owned — shown on featured case studies. */
+  highlights?: string[];
+  /** My part in it. */
+  role?: string;
   tags: string[];
-  category: 'ai' | 'web' | 'mobile' | 'open-source' | 'api';
+  category: ProjectCategory;
+  status: ProjectStatus;
+  /** Designed SVG cover (used when there is no screenshot). */
   image?: string;
+  /** Real product screenshot, shown inside a browser frame. */
+  screenshot?: string;
+  /** Per-project brand colour used for glows, badges and the generated cover. */
+  accent: string;
   liveUrl?: string;
   githubUrl?: string;
+  npmUrl?: string;
   featured?: boolean;
-  span?: 'single' | 'wide';
   date: string;
 };
 
 export const projects: Project[] = [
   {
+    id: 'etigo',
+    title: 'E-TiGO',
+    subtitle: 'Electric Ride-Hailing Platform',
+    description:
+      'An electric-vehicle ride-hailing platform for Nigeria — passenger and driver apps, an operator admin dashboard, and the realtime backend underneath. I led the engineering team and designed and built the entire backend and cloud infrastructure.',
+    highlights: [
+      'Led the engineering team across the Laravel backend, Flutter passenger + driver apps and the Next.js operator dashboard.',
+      'Built the API end to end: ride matching and dispatch, upfront fares with surge and tier pricing, scheduled rides, ratings, disputes, lost items, SOS escalation and promo codes.',
+      'Realtime layer on Laravel Reverb (WebSockets) for live driver location, ride status and nearby-map updates, plus Firebase push and WhatsApp notifications.',
+      'Money layer: double-entry ledger, wallets, Paystack and Flutterwave with automatic failover, driver payouts, daily remittance and reconciliation jobs.',
+      'EV-specific features — charging stations and stall reservations, trip carbon scores — plus fleet management with driver documents, KYC, shifts, repairs and maintenance.',
+      'Owned infrastructure and delivery: provisioned servers, zero-downtime releases, staging CI/CD, Postgres, Redis and queue workers.',
+    ],
+    role: 'Engineering Lead — backend & infrastructure',
+    tags: ['Laravel 13', 'PHP 8.5', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
+    category: 'product',
+    status: 'live',
+    image: '/projects/etigo.svg',
+    accent: '#22c55e',
+    liveUrl: 'https://www.etigorides.com',
+    featured: true,
+    date: 'September 2026 – Present',
+  },
+  {
     id: 'anthyx',
     title: 'Anthyx',
-    subtitle: 'The Workspace Where Brands Get Operated',
+    subtitle: 'AI Branding & Marketing Workspace',
     description:
-      'A unified, AI-powered workspace that replaces fragmented marketing stacks — Buffer, HubSpot, Mailchimp, Notion — with one home for brand strategy, execution, and intelligence. A multi-agent pipeline (Strategist → Copywriter → Reviewer → Publisher) enforces consistent brand voice and adapts content natively across 18+ platforms, alongside competitive intelligence, campaign orchestration, and analytics. Founded and built as a solo full-stack founder.',
-    tags: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'Multi-Agent'],
+      'One workspace that replaces the fragmented marketing stack. A four-agent AI pipeline — Strategist, Copywriter, Reviewer, Publisher — keeps brand voice consistent while publishing natively across 23 platforms, alongside CRM, approvals, competitive intelligence, ads and analytics.',
+    highlights: [
+      'Multi-agent content pipeline on Gemini with Claude fallback, circuit breakers, and a human-in-the-loop approval chain.',
+      'Full marketing surface: lead forms and CRM with attribution, client portals, asset library, paid ads, listening and an inbox with brand-voice auto-replies.',
+      'Six deployables: user dashboard, API + BullMQ workers, super-admin, affiliate portal, landing site and a public status page.',
+      'Founded, designed, built and operated solo — product, engineering and go-to-market.',
+    ],
+    role: 'Founder & CEO — solo full-stack',
+    tags: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'BullMQ', 'Multi-Agent'],
     category: 'ai',
-    image: '/projects/anthyx.svg',
+    status: 'live',
+    screenshot: '/projects/shots/anthyx.webp',
+    accent: '#f97316',
     liveUrl: 'https://useanthyx.com',
     featured: true,
-    span: 'wide',
     date: 'April 2026 – Present',
+  },
+  {
+    id: 'vektor',
+    title: 'VEKTOR',
+    subtitle: 'Real-Time Sensor Fusion & Decision Support',
+    description:
+      'A seven-repo polyrepo platform that ingests camera, GPS and AIS feeds, fuses them into one live geospatial picture, and uses RAG + an LLM to generate ranked courses of action — from cloud core down to a Jetson edge node that works offline.',
+    highlights: [
+      'TypeScript microservices over Kafka, Redis and PostGIS/TimescaleDB: ingest, geospatial, fusion (EKF + cross-sensor correlation), alerting, audit and reporting.',
+      'Python kept in a two-service gRPC enclave (YOLOv8 training, vLLM) behind a Zod/protobuf contract repo, so the language boundary is an explicit reviewed PR.',
+      'Terraform + ArgoCD + Vault + Istio mTLS infrastructure; k3s edge bootstrap, LUKS disk encryption and offline map packs for Jetson nodes.',
+      'Operator dashboard on MapLibre GL and a field PWA with browser camera capture.',
+    ],
+    role: 'Architect & lead engineer',
+    tags: ['TypeScript', 'Kafka', 'PostGIS', 'Qdrant', 'gRPC', 'Terraform', 'Kubernetes', 'YOLOv8', 'vLLM'],
+    category: 'ai',
+    status: 'building',
+    image: '/projects/vektor.svg',
+    accent: '#38bdf8',
+    githubUrl: 'https://github.com/oluwaeinstein007/vektor-backend',
+    featured: true,
+    date: 'May 2026 – Present',
+  },
+  {
+    id: 'nvestpadi',
+    title: 'nVestPadi',
+    subtitle: 'AI Research Desk for NGX, US Stocks & Crypto',
+    description:
+      'Open-source research desk for Nigerian (NGX) stocks, US stocks and crypto: plain-English technical reports, buy/sell signals with a public track record, portfolio and dividends, alerts and daily digests on Telegram, Discord and email, and an AI analyst that cites its sources.',
+    highlights: [
+      'Full NGX daily board plus NYSE/Nasdaq and the top 100 coins, with up to two years of history and no data subscription.',
+      'Signals scored after costs, with hindsight analytics showing how each rule actually played out.',
+      'RAG answers over Qdrant that cite numbered sources and are barred from inventing figures.',
+      'One codebase, two modes: hosted cloud (Free / Pro on Paystack) or self-hosted with everything unlocked.',
+    ],
+    role: 'Creator & maintainer',
+    tags: ['TypeScript', 'Node.js', 'SQLite', 'Qdrant', 'RAG', 'Paystack', 'Telegram', 'Discord'],
+    category: 'ai',
+    status: 'open-source',
+    screenshot: '/projects/shots/nvestpadi.webp',
+    accent: '#10b981',
+    githubUrl: 'https://github.com/oluwaeinstein007/nVestPadi',
+    featured: true,
+    date: 'December 2025 – Present',
+  },
+  {
+    id: 'anfani',
+    title: 'Anfani',
+    subtitle: 'Funding Copilot for African Founders & NGOs',
+    description:
+      'Finds open grants, prizes and accelerators, gives honest eligibility verdicts with the funder’s own wording, makes missing a deadline close to impossible, and drafts and scores applications against the funder’s published rubric.',
+    tags: ['Next.js', 'Hono', 'Prisma', 'PostgreSQL', 'BullMQ', 'LLM', 'Paystack'],
+    category: 'ai',
+    status: 'building',
+    screenshot: '/projects/shots/anfani.webp',
+    accent: '#a78bfa',
+    date: 'November 2026 – Present',
+  },
+  {
+    id: 'rolecall',
+    title: 'RoleCall',
+    subtitle: 'Your AI Career Copilot',
+    description:
+      'Self-hosted, human-in-the-loop job-search copilot: crawls the boards you pick, scores every posting against your real experience, tailors a resume and cover letter per role, applies only where it’s safe, and coaches you through interviews and offers.',
+    tags: ['TypeScript', 'Hono', 'BullMQ', 'Playwright', 'Browser Extension', 'Multi-LLM'],
+    category: 'ai',
+    status: 'building',
+    screenshot: '/projects/shots/rolecall.webp',
+    accent: '#f43f5e',
+    date: 'August 2026 – Present',
   },
   {
     id: 'permitoai',
     title: 'PermitoAI',
-    subtitle: 'AI Safety and Compliance Agent',
+    subtitle: 'AI Safety & Compliance Agent',
     description:
-      'AI-powered Electronic Permit-to-Work (ePTW) system for Nigerian oil and gas operations. Features multi-agent risk assessment, compliance checking, SIMOP management, predictive scheduling, hazard suggestion, and intelligent routing for safety-critical workflows.',
-    tags: ['TypeScript', 'LLM', 'Multi-Agent', 'RAG Pipeline', 'Vector DB (Qdrant)'],
+      'AI-powered Electronic Permit-to-Work system for Nigerian oil and gas operations: multi-agent risk assessment, compliance checking, SIMOP management, predictive scheduling, hazard suggestion and intelligent routing for safety-critical workflows.',
+    tags: ['TypeScript', 'LLM', 'Multi-Agent', 'RAG Pipeline', 'Qdrant'],
     category: 'ai',
+    status: 'shipped',
     image: '/projects/permitoai.svg',
-    githubUrl: 'https://github.com/oluwaeinstein007/PermtoAI',
-    span: 'wide',
+    accent: '#f59e0b',
     date: 'February 2026',
   },
   {
     id: 'pharmassist',
     title: 'PharmAssist',
-    subtitle: 'AI Pharmacy Agent',
+    subtitle: 'AI Pharmacy Agent for MedPlus',
     description:
-      'AI-powered pharmaceutical search agent built for MedPlus. Leverages embeddings and vector search to deliver intelligent drug information retrieval and pharmaceutical query resolution for users and pharmacy staff.',
+      'Pharmaceutical search agent built for MedPlus. Embeddings and vector search power intelligent drug-information retrieval and query resolution for users and pharmacy staff.',
     tags: ['LLM', 'Embeddings', 'Docker', 'TypeScript', 'RAG Pipeline', 'Qdrant'],
     category: 'ai',
+    status: 'shipped',
     image: '/projects/pharmassist.svg',
+    accent: '#14b8a6',
     githubUrl: 'https://github.com/oluwaeinstein007/PharmAssist',
     date: 'December 2025',
   },
   {
-    id: 'nvestpadi',
-    title: 'nVestPadi',
-    subtitle: 'Stock Investment Buddy',
+    id: 'megamind',
+    title: 'MegaMind',
+    subtitle: 'MCP Ingestion & Semantic Search Server',
     description:
-      'AI-powered investment assistant that provides analysis, updates, and insights on NGX (Nigerian Exchange) and US stock markets, helping users make informed investment decisions.',
-    tags: ['LLM', 'AI Agents', 'Financial APIs', 'TypeScript'],
-    category: 'ai',
-    image: '/projects/nvestpadi.svg',
-    githubUrl: 'https://github.com/oluwaeinstein007/nVestPadi',
-    date: 'December 2025',
+      'A TypeScript MCP server that crawls web pages, parses PDF/DOCX/XLSX and RSS feeds, chunks text intelligently, embeds it with OpenAI or Gemini, and serves hybrid retrieval from SQLite + Qdrant to AI applications.',
+    tags: ['TypeScript', 'MCP', 'Qdrant', 'SQLite', 'Embeddings'],
+    category: 'open-source',
+    status: 'open-source',
+    accent: '#6366f1',
+    githubUrl: 'https://github.com/oluwaeinstein007/MegaMind',
+    date: 'July 2026',
   },
   {
     id: 'socialmcp',
-    title: 'SocialMCP',
-    subtitle: 'npm MCP Package',
+    title: 'social-mcp',
+    subtitle: 'MCP Server on npm',
     description:
-      'Open-source MCP package published on npm that enables AI agents to post, reply, and manage interactions across WhatsApp, Telegram, and X (Twitter), extending agentic social media capabilities.',
-    tags: ['TypeScript', 'MCP', 'WhatsApp API', 'Telegram API', 'X API'],
+      'Published on npm (v2.14): lets AI agents post, reply and manage interactions across Telegram, X, Discord, WhatsApp, Instagram, LinkedIn, Reddit, Threads, TikTok, email and more.',
+    tags: ['TypeScript', 'MCP', 'npm', 'Telegram', 'X API', 'Discord'],
     category: 'open-source',
+    status: 'open-source',
     image: '/projects/socialmcp.svg',
-    githubUrl: 'https://github.com/oluwaeinstein007',
-    date: 'June 2025',
+    accent: '#0ea5e9',
+    githubUrl: 'https://github.com/oluwaeinstein007/social-mcp',
+    npmUrl: 'https://www.npmjs.com/package/social-mcp',
+    date: 'June 2025 – Present',
+  },
+  {
+    id: 'maiisha',
+    title: 'MAI_ISHA',
+    subtitle: 'Fashion & Beauty E-Commerce',
+    description:
+      'E-commerce platform with a Laravel 13 API (auth, catalogue, cart, checkout, orders, admin) and a Next.js storefront and admin dashboard, shipped as a Dockerised stack.',
+    tags: ['Laravel 13', 'Next.js', 'Docker', 'MySQL'],
+    category: 'product',
+    status: 'shipped',
+    accent: '#ec4899',
+    githubUrl: 'https://github.com/oluwaeinstein007/maiisha',
+    date: 'October 2026',
+  },
+  {
+    id: 'adninja',
+    title: 'AdNinja',
+    subtitle: 'Multi-Platform Ads API',
+    description:
+      'An advert API for distributing paid ads — in any currency — across multiple platforms and countries.',
+    tags: ['Laravel', 'REST API', 'Multi-Currency'],
+    category: 'api',
+    status: 'open-source',
+    accent: '#ef4444',
+    githubUrl: 'https://github.com/oluwaeinstein007/AdNinja',
+    date: '2026',
   },
   {
     id: 'travelmind',
     title: 'TravelMind',
     subtitle: 'AI Travel Agent',
     description:
-      'Conversational AI travel agent that handles end-to-end itinerary planning and travel recommendations, powered by LLM-based reasoning and real-time information retrieval.',
+      'Conversational AI travel agent for end-to-end itinerary planning and recommendations, powered by LLM reasoning and real-time information retrieval.',
     tags: ['LLM', 'AI Agents', 'Next.js'],
     category: 'ai',
+    status: 'open-source',
     image: '/projects/travelmind.svg',
+    accent: '#3b82f6',
     githubUrl: 'https://github.com/oluwaeinstein007/TravelMind',
-    liveUrl: 'https://travel-mind-xi.vercel.app',
     date: 'November 2024',
   },
   {
     id: 'siteprox',
     title: 'SiteProx GIS API',
-    subtitle: 'Personal API Project',
+    subtitle: 'Optimal-Site Distance Engine',
     description:
-      'GIS API computing optimal origin-to-destination distances across n×m location matrices using Google Distance Matrix. Applicable for industrial site selection and logistics optimization.',
+      'GIS API computing optimal origin-to-destination distances across n×m location matrices with Google Distance Matrix — for industrial site selection and logistics.',
     tags: ['Laravel', 'PHPUnit', 'Guzzle', 'Google Distance Matrix'],
     category: 'api',
+    status: 'open-source',
     image: '/projects/siteprox.svg',
+    accent: '#8b5cf6',
     githubUrl: 'https://github.com/oluwaeinstein007/SiteProx-GIS-API',
     date: 'May 2024',
   },
   {
     id: 'keypal',
     title: 'KeyPal Vault',
-    subtitle: 'Open Source Secrets Manager',
+    subtitle: 'Open-Source Secrets Manager',
     description:
-      'Collaborative secrets management API supporting team-based secret sharing across website passwords, environment variables, and file secrets — with role-based Super Admin and Admin controls.',
+      'Collaborative secrets API for team sharing of website passwords, environment variables and file secrets, with role-based Super Admin and Admin controls.',
     tags: ['Laravel', 'MySQL', 'PHPUnit'],
     category: 'open-source',
+    status: 'open-source',
     image: '/projects/keypal.svg',
+    accent: '#eab308',
     githubUrl: 'https://github.com/oluwaeinstein007/KeyPalVault',
     date: 'June 2023',
   },

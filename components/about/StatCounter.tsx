@@ -8,8 +8,8 @@ type Stat = { value: number; suffix: string; label: string };
 const stats: Stat[] = [
   { value: 6, suffix: '+', label: 'Years Experience' },
   { value: 40, suffix: 'K+', label: 'Users Scaled' },
-  { value: 7, suffix: '+', label: 'Companies Served' },
-  { value: 4, suffix: '+', label: 'npm Packages' },
+  { value: 15, suffix: '+', label: 'Products Shipped' },
+  { value: 5, suffix: '+', label: 'npm Packages' },
 ];
 
 function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) {
@@ -47,13 +47,13 @@ export default function StatCounter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
-          className="rounded-2xl p-5 text-center"
-          style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+          className="card p-6"
+          style={{ borderRadius: '1.25rem' }}
         >
-          <p className="font-display text-3xl font-bold mb-1 accent-text">
+          <p className="font-display text-4xl md:text-5xl font-bold mb-2 gradient-text card-content">
             <AnimatedNumber target={s.value} suffix={s.suffix} />
           </p>
-          <p className="font-mono text-xs" style={{ color: 'var(--text-tertiary)' }}>
+          <p className="font-mono text-xs card-content" style={{ color: 'var(--text-tertiary)' }}>
             {s.label}
           </p>
         </motion.div>

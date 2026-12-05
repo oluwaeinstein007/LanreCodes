@@ -2,12 +2,12 @@
 
 import { motion } from 'framer-motion';
 
-export type FilterValue = 'all' | 'ai' | 'web' | 'open-source' | 'api';
+export type FilterValue = 'all' | 'ai' | 'product' | 'open-source' | 'api';
 
 const TABS: { label: string; value: FilterValue }[] = [
   { label: 'All', value: 'all' },
-  { label: 'AI / ML', value: 'ai' },
-  { label: 'Web Apps', value: 'web' },
+  { label: 'AI / Agents', value: 'ai' },
+  { label: 'Products', value: 'product' },
   { label: 'Open Source', value: 'open-source' },
   { label: 'APIs', value: 'api' },
 ];
@@ -20,9 +20,10 @@ type Props = {
 export default function FilterTabs({ active, onChange }: Props) {
   return (
     <div
-      className="flex flex-wrap gap-2 p-1.5 rounded-2xl mb-10"
+      className="inline-flex flex-wrap gap-1 p-1 rounded-2xl"
       style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
       role="tablist"
+      aria-label="Filter projects"
     >
       {TABS.map((tab) => {
         const isActive = active === tab.value;
@@ -32,7 +33,7 @@ export default function FilterTabs({ active, onChange }: Props) {
             onClick={() => onChange(tab.value)}
             role="tab"
             aria-selected={isActive}
-            className="relative px-5 py-2 rounded-xl text-sm font-mono font-medium transition-colors duration-200"
+            className="relative px-4 py-2 rounded-xl text-sm font-mono font-medium transition-colors duration-200"
             style={{ color: isActive ? '#fff' : 'var(--text-tertiary)' }}
           >
             {isActive && (

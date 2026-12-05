@@ -19,6 +19,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Next.js', level: 'Proficient' },
       { name: 'NestJS', level: 'Expert' },
       { name: 'Astro', level: 'Proficient' },
+      { name: 'Flutter / Dart', level: 'Familiar' },
     ],
   },
   {
@@ -29,7 +30,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'RAG Pipelines', level: 'Expert' },
       { name: 'Vector DB (Qdrant)', level: 'Expert' },
       { name: 'MCP (Model Context Protocol)', level: 'Expert' },
-      { name: 'OpenAI / Gemini', level: 'Expert' },
+      { name: 'OpenAI / Gemini / Claude', level: 'Expert' },
       { name: 'Embeddings', level: 'Proficient' },
     ],
   },
@@ -42,6 +43,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'GCP', level: 'Proficient' },
       { name: 'DigitalOcean', level: 'Expert' },
       { name: 'Sentry', level: 'Expert' },
+      { name: 'Terraform / Kubernetes', level: 'Proficient' },
+      { name: 'Server Provisioning & Zero-Downtime Deploys', level: 'Expert' },
     ],
   },
   {
@@ -53,6 +56,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Eloquent ORM', level: 'Expert' },
       { name: 'Redis', level: 'Expert' },
       { name: 'BullMQ', level: 'Proficient' },
+      { name: 'PostGIS / Geospatial', level: 'Proficient' },
     ],
   },
   {
@@ -64,6 +68,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Scalability & Performance', level: 'Expert' },
       { name: 'Database Design', level: 'Expert' },
       { name: 'Multi-Tenant Architecture', level: 'Proficient' },
+      { name: 'Realtime (WebSockets / Reverb)', level: 'Expert' },
+      { name: 'Payments & Ledger Design', level: 'Expert' },
+      { name: 'Kafka / Streaming', level: 'Proficient' },
     ],
   },
   {

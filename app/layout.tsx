@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: '%s | Lanre Sanni',
   },
   description:
-    'Sanni Olanrewaju (Lanre) is a Strategic CTO and AI Engineer with 6+ years building scalable products across fintech, travel, and emerging technology. Expert in Next.js, Laravel, LLMs, and cloud infrastructure.',
+    'Sanni Olanrewaju (Lanre) is an Engineering Lead, CTO and AI Engineer with 6+ years building scalable products across fintech, mobility, travel, and AI. Leading engineering at E-TiGO, founder of Anthyx. Expert in Laravel, Next.js, LLM agents, and cloud infrastructure.',
   keywords: [
     'Lanre Sanni',
     'Sanni Olanrewaju',
@@ -65,6 +65,9 @@ export const metadata: Metadata = {
     'Vector Database',
     'MCP',
     'Chief Technology Officer',
+    'Engineering Lead',
+    'E-TiGO',
+    'Anthyx',
     'Tech Lead',
     'Portfolio',
   ],
@@ -156,6 +159,11 @@ const personSchema = {
     'https://x.com/lanrecodes',
   ],
   worksFor: [
+    {
+      '@type': 'Organization',
+      name: 'E-TiGO',
+      url: 'https://www.etigorides.com',
+    },
     {
       '@type': 'Organization',
       name: 'Anthyx',
