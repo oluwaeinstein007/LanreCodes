@@ -1,7 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useRef, useMemo, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Text, AdaptiveEvents, Preload } from '@react-three/drei';
 import { useTheme } from 'next-themes';
 import * as THREE from 'three';
@@ -9,21 +9,30 @@ import { useAccentColor } from '@/lib/useAccentColor';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
 import { allSkillNames } from '@/lib/data/skills';
 
+// Self-hosted so labels render even when the default CDN font is blocked or offline.
+const GLOBE_FONT = '/fonts/Geist-Regular.ttf';
+const GLOBE_FOV = 40;
+const FIT_HALF_HEIGHT = 3.0; // sphere radius 2.4 + label overhang
+const FIT_HALF_WIDTH = 3.9; // long labels such as "Server Provisioning & Zero-Downtime Deploys"
+
 function SkillTag({
   text,
   position,
   opacity,
   color,
+  fontSize,
 }: {
   text: string;
   position: THREE.Vector3;
   opacity: number;
   color: THREE.Color;
+  fontSize: number;
 }) {
   return (
     <Text
+      font={GLOBE_FONT}
       position={position}
-      fontSize={0.17}
+      fontSize={fontSize}
       color={color}
       anchorX="center"
       anchorY="middle"
@@ -42,6 +51,9 @@ function Globe({ dragRef }: { dragRef: React.RefObject<{ active: boolean; dx: nu
   const { resolvedTheme } = useTheme();
   const color = useMemo(() => new THREE.Color(accent.value), [accent.value]);
   const wire = resolvedTheme === 'light' ? '#000000' : '#ffffff';
+  // The camera pulls back on small canvases, so labels need to grow to stay legible.
+  const canvasWidth = useThree((st) => st.size.width);
+  const fontSize = canvasWidth < 600 ? 0.26 : 0.2;
 
   const skillData = useMemo(() => {
     const radius = 2.4;
@@ -59,9 +71,10 @@ function Globe({ dragRef }: { dragRef: React.RefObject<{ active: boolean; dx: nu
   }, []);
 
   useFrame(({ camera, size }, delta) => {
-    // Pull the camera back on narrow canvases so the whole sphere stays in frame.
+    // Fit the sphere (plus label overhang) in both dimensions at any canvas shape.
     const aspect = size.width / size.height;
-    camera.position.z = aspect < 1.2 ? 5.5 * Math.min(1.9, 1.35 / aspect) : 5.5;
+    const tanHalf = Math.tan((GLOBE_FOV / 2) * (Math.PI / 180));
+    camera.position.z = Math.max(FIT_HALF_HEIGHT / tanHalf, FIT_HALF_WIDTH / (aspect * tanHalf));
 
     const g = groupRef.current;
     if (!g) return;
@@ -87,7 +100,7 @@ function Globe({ dragRef }: { dragRef: React.RefObject<{ active: boolean; dx: nu
       </mesh>
       <Suspense fallback={null}>
         {skillData.map(({ name, position, opacity }) => (
-          <SkillTag key={name} text={name} position={position} opacity={opacity} color={color} />
+          <SkillTag key={name} text={name} position={position} opacity={opacity} color={color} fontSize={fontSize} />
         ))}
       </Suspense>
     </group>
@@ -140,7 +153,7 @@ export default function SkillsGlobe() {
       <Canvas
         frameloop={visible ? 'always' : 'never'}
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 5.5], fov: 50 }}
+        camera={{ position: [0, 0, 9], fov: GLOBE_FOV }}
         gl={{ antialias: true, alpha: true }}
       >
         <ambientLight intensity={1} />

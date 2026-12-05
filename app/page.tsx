@@ -13,6 +13,9 @@ import ContactForm from '@/components/contact/ContactForm';
 import SocialLinks from '@/components/contact/SocialLinks';
 import Availability from '@/components/contact/Availability';
 
+/* Tailwind utilities (not a custom class) so centering and padding never depend on extra CSS. */
+const INNER = 'w-full max-w-6xl mx-auto px-[clamp(1.25rem,5vw,3rem)] py-[clamp(4.5rem,10vw,7rem)]';
+
 export default function HomePage() {
   return (
     <>
@@ -27,7 +30,7 @@ export default function HomePage() {
 
       {/* ── About ── */}
       <section id="about" aria-label="About Lanre Sanni" className="relative" style={{ background: 'var(--surface)' }}>
-        <div className="section-inner">
+        <div className={INNER}>
           <SectionHeading
             index="01"
             label="Who I am"
@@ -61,7 +64,7 @@ export default function HomePage() {
 
       {/* ── Work ── */}
       <section id="work" aria-label="Projects and Work" className="relative" style={{ background: 'var(--bg)' }}>
-        <div className="section-inner">
+        <div className={INNER}>
           <SectionHeading
             index="04"
             label="Selected work"
@@ -74,7 +77,7 @@ export default function HomePage() {
 
       {/* ── Skills ── */}
       <section id="skills" aria-label="Skills and Technologies" className="relative" style={{ background: 'var(--surface)' }}>
-        <div className="section-inner">
+        <div className={INNER}>
           <SectionHeading
             index="05"
             label="My toolbox"
@@ -93,7 +96,7 @@ export default function HomePage() {
 
       {/* ── Contact ── */}
       <section id="contact" aria-label="Contact Lanre Sanni" className="relative" style={{ background: 'var(--bg)' }}>
-        <div className="section-inner">
+        <div className={INNER}>
           <SectionHeading
             index="06"
             label="Get in touch"

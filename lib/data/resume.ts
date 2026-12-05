@@ -29,12 +29,12 @@ export const resume = {
   ],
 
   summary:
-    'Engineering leader and AI engineer with 6+ years designing, building and scaling production systems across fintech, mobility, travel and AI. Most recently led engineering on contract at E-TiGO, an electric ride-hailing platform, designing and building its entire backend and infrastructure; CTO at Travel Avatar and founder of Anthyx, an AI marketing workspace. Strongest where architecture meets delivery: payments and ledgers, realtime systems, cloud infrastructure, and shipping LLM agents, RAG pipelines and MCP servers to production — while hiring, mentoring and setting the standards that let teams ship reliably.',
+    'Engineering leader and AI engineer with 6+ years designing, building and scaling production systems across fintech, mobility, travel and AI. Founder of Anthyx, an AI marketing workspace, and CTO at Travel Avatar; most recently led engineering on contract at E-TiGO, an electric ride-hailing platform, designing and building its entire backend and infrastructure. Strongest where architecture meets delivery: payments and ledgers, realtime systems, cloud infrastructure, and shipping LLM agents, RAG pipelines and MCP servers to production — while hiring, mentoring and setting the standards that let teams ship reliably.',
 
   highlights: [
+    'Built a four-agent AI pipeline publishing natively to 23 platforms, as a solo founder.',
     'Scaled a fintech platform from 2K to 40K+ users with Redis caching and EC2 auto-scaling.',
     'Designed and built an EV ride-hailing backend end to end: dispatch, pricing, ledger, payouts, KYC.',
-    'Built a four-agent AI pipeline publishing natively to 23 platforms, as a solo founder.',
     'Published MCP servers on npm connecting AI agents to DeFi protocols and 14+ social platforms.',
   ],
 
@@ -49,6 +49,19 @@ export const resume = {
 
   experience: [
     {
+      company: 'Anthyx',
+      role: 'Founder & CEO',
+      location: 'Lagos, NG',
+      period: 'Apr 2026 – Present',
+      context: 'AI branding & marketing workspace',
+      url: 'https://useanthyx.com',
+      bullets: [
+        'Built a four-agent AI pipeline (Strategist → Copywriter → Reviewer → Publisher) on Gemini with Claude fallback, circuit breakers and human-in-the-loop approvals, publishing natively across 23 platforms.',
+        'Designed, built and operate six deployables solo — dashboard, API + workers, admin, affiliate portal, landing site and status page — covering CRM, approvals, ads, competitive intelligence and analytics.',
+      ],
+      stack: 'Next.js, Express, PostgreSQL, Gemini, Claude, Qdrant, BullMQ',
+    },
+    {
       company: 'E-TiGO',
       role: 'Engineering Lead (Contract)',
       location: 'Lagos, NG',
@@ -62,19 +75,6 @@ export const resume = {
         'Owned delivery end to end: server provisioning, zero-downtime releases, staging CI/CD, code-review standards and client-facing technical documentation.',
       ],
       stack: 'Laravel 13, PHP 8.5, PostgreSQL, Redis, Reverb, Flutter, Next.js, Paystack, CI/CD',
-    },
-    {
-      company: 'Anthyx',
-      role: 'Founder & CEO',
-      location: 'Lagos, NG',
-      period: 'Apr 2026 – Present',
-      context: 'AI branding & marketing workspace',
-      url: 'https://useanthyx.com',
-      bullets: [
-        'Built a four-agent AI pipeline (Strategist → Copywriter → Reviewer → Publisher) on Gemini with Claude fallback, circuit breakers and human-in-the-loop approvals, publishing natively across 23 platforms.',
-        'Designed, built and operate six deployables solo — dashboard, API + workers, admin, affiliate portal, landing site and status page — covering CRM, approvals, ads, competitive intelligence and analytics.',
-      ],
-      stack: 'Next.js, Express, PostgreSQL, Gemini, Claude, Qdrant, BullMQ',
     },
     {
       company: 'Travel Avatar',

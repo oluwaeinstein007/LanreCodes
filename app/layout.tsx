@@ -220,10 +220,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="geo.region" content="NG-LA" />
         <meta name="geo.placename" content="Lagos, Nigeria" />
         <meta name="theme-color" content="#09090d" />
-        {/* Apply saved accent / font size / motion preference before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: preferenceBootScript }} />
       </head>
       <body>
+        {/* Apply saved accent / font size / motion preference before first paint */}
+        <Script id="preference-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: preferenceBootScript }} />
         <Script
           id="schema-person"
           type="application/ld+json"
