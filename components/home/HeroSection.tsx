@@ -12,7 +12,7 @@ function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 }
 
-const ROLES = ['Software Engineer', 'CTO', 'AI Builder', 'Tech Leader', 'Backend Architect'];
+const ROLES = ['Engineering Lead', 'CTO', 'AI Engineer', 'Founder', 'Backend Architect'];
 
 function Typewriter() {
   const [idx, setIdx] = useState(0);
@@ -54,7 +54,7 @@ const wordVariants = {
   }),
 };
 
-const HEADLINE = 'I build things that scale.'.split(' ');
+const HEADLINE = 'I build and lead systems that scale.'.split(' ');
 
 export default function HeroSection() {
   const { reduceMotion } = useReduceMotionStore();
@@ -88,8 +88,8 @@ export default function HeroSection() {
                 variants={reduceMotion ? {} : wordVariants}
                 initial="hidden"
                 animate="visible"
-                className="inline-block mr-4"
-                style={{ color: 'var(--text-primary)' }}
+                className={`inline-block mr-4 ${i === HEADLINE.length - 1 ? 'gradient-text' : ''}`}
+                style={i === HEADLINE.length - 1 ? undefined : { color: 'var(--text-primary)' }}
               >
                 {word}
               </motion.span>
@@ -116,8 +116,9 @@ export default function HeroSection() {
             className="text-base max-w-lg mb-10 leading-relaxed"
             style={{ color: 'var(--text-tertiary)' }}
           >
-            Strategic CTO and AI Engineer with 6+ years building scalable products across fintech,
-            travel, and emerging technology. Now building Anthyx as Founder & CEO.
+            Engineering lead and AI engineer with 6+ years shipping products across fintech,
+            mobility, travel and AI. Leading engineering at E-TiGO, building Anthyx as founder,
+            and CTO at Travel Avatar.
           </motion.p>
 
           {/* CTAs */}
@@ -138,24 +139,38 @@ export default function HeroSection() {
             </a>
           </motion.div>
 
-          {/* Stats */}
+          {/* Right now */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.2 }}
-            className="flex gap-8 mt-12"
+            className="mt-12"
           >
-            {[
-              { value: '6+', label: 'Years Exp.' },
-              { value: '40K+', label: 'Users Scaled' },
-              { value: '2', label: 'Companies Led' },
-              { value: '4+', label: 'npm Packages' },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-2xl font-bold accent-text">{s.value}</p>
-                <p className="font-mono text-xs" style={{ color: 'var(--text-tertiary)' }}>{s.label}</p>
-              </div>
-            ))}
+            <p className="font-mono text-[0.68rem] tracking-[0.18em] uppercase mb-3" style={{ color: 'var(--text-tertiary)' }}>
+              Right now
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { name: 'E-TiGO', role: 'Engineering Lead', color: '#22c55e', href: 'https://www.etigorides.com' },
+                { name: 'Anthyx', role: 'Founder & CEO', color: '#f97316', href: 'https://useanthyx.com' },
+                { name: 'Travel Avatar', role: 'CTO', color: '#38bdf8', href: undefined },
+              ].map((c) => {
+                const inner = (
+                  <>
+                    <span className="w-2 h-2 rounded-full" style={{ background: c.color, boxShadow: `0 0 10px ${c.color}` }} />
+                    <span className="font-display font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>{c.name}</span>
+                    <span className="font-mono text-xs" style={{ color: 'var(--text-tertiary)' }}>{c.role}</span>
+                  </>
+                );
+                const cls = 'inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2 transition-colors';
+                const style = { background: 'var(--surface-2)', border: '1px solid var(--border)' };
+                return c.href ? (
+                  <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>
+                ) : (
+                  <div key={c.name} className={cls} style={style}>{inner}</div>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
 

@@ -1,5 +1,6 @@
 import ParticleBackgroundClient from '@/components/home/ParticleBackgroundClient';
 import HeroSection from '@/components/home/HeroSection';
+import TechMarquee from '@/components/home/TechMarquee';
 import SectionHeading from '@/components/ui/SectionHeading';
 import AboutBio from '@/components/about/AboutBio';
 import StatCounter from '@/components/about/StatCounter';
@@ -24,11 +25,6 @@ const container: React.CSSProperties = {
   paddingBottom: '6rem',
 };
 
-const containerNarrow: React.CSSProperties = {
-  ...container,
-  maxWidth: '64rem',
-};
-
 export default function HomePage() {
   return (
     <>
@@ -39,24 +35,28 @@ export default function HomePage() {
         <HeroSection />
       </section>
 
+      <TechMarquee />
+
       {/* ── About ── */}
       <section id="about" aria-label="About Lanre Sanni" style={{ background: 'var(--surface)' }}>
         <div style={container}>
           <SectionHeading
+            index="01"
             label="Who I am"
-            title="About Me"
-            subtitle="Engineer, Leader, Builder — obsessed with systems that scale."
+            title="Engineer, leader, builder."
+            subtitle="Obsessed with systems that scale — and the teams that ship them."
           />
           <AboutBio />
           <StatCounter />
 
           <div id="experience" style={{ marginTop: '6rem', scrollMarginTop: '5rem' }}>
-            <SectionHeading label="Career path" title="Experience" />
+            <SectionHeading index="02" label="Career path" title="Experience" subtitle="From backend engineer to leading engineering teams and founding my own product." />
             <Timeline />
           </div>
 
           <div style={{ marginTop: '6rem' }}>
             <SectionHeading
+              index="03"
               label="Public speaking"
               title="On Stage"
               subtitle="Sharing knowledge across AI, fintech, and startup tech."
@@ -70,9 +70,10 @@ export default function HomePage() {
       <section id="work" aria-label="Projects and Work" style={{ background: 'var(--bg)' }}>
         <div style={container}>
           <SectionHeading
-            label="My projects"
-            title="Work"
-            subtitle="A curated selection of products, AI agents, and systems I've built or led."
+            index="04"
+            label="Selected work"
+            title="Things I've built and led."
+            subtitle="Production platforms, AI agents, and open-source tools — from ride-hailing infrastructure to multi-agent systems."
           />
           <ProjectGrid />
         </div>
@@ -82,8 +83,9 @@ export default function HomePage() {
       <section id="skills" aria-label="Skills and Technologies" style={{ background: 'var(--surface)' }}>
         <div style={container}>
           <SectionHeading
+            index="05"
             label="My toolbox"
-            title="Skills"
+            title="Skills & stack"
             subtitle="Languages, frameworks, AI tools, and cloud infrastructure I work with daily."
           />
           <div
@@ -107,10 +109,11 @@ export default function HomePage() {
 
       {/* ── Contact ── */}
       <section id="contact" aria-label="Contact Lanre Sanni" style={{ background: 'var(--bg)' }}>
-        <div style={containerNarrow}>
+        <div style={container}>
           <SectionHeading
+            index="06"
             label="Get in touch"
-            title="Let's Build Something Together"
+            title="Let's build something together."
             subtitle="Have a project, opportunity, or idea? I'd love to hear from you."
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mt-4">

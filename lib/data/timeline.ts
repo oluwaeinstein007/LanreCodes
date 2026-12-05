@@ -11,6 +11,20 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
+    role: 'Engineering Lead',
+    company: 'E-TiGO',
+    location: 'Lagos, Nigeria',
+    period: 'September 2026 – Present',
+    industry: 'Mobility / Electric Ride-Hailing',
+    current: true,
+    stack: ['Laravel 13', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
+    bullets: [
+      'Lead the engineering team (backend, Flutter mobile, Next.js admin) building E-TiGO, an electric-vehicle ride-hailing platform live at etigorides.com.',
+      'Designed and built the entire backend and infrastructure: realtime dispatch and ride lifecycle, surge/tier pricing, wallets and double-entry ledger, driver payouts and reconciliation, KYC, SOS safety, EV charging reservations and fleet management.',
+      'Own delivery end to end — server provisioning, zero-downtime releases, staging CI/CD, code review standards and client-facing technical documentation.',
+    ],
+  },
+  {
     role: 'Founder & CEO',
     company: 'Anthyx',
     location: 'Lagos, Nigeria',
@@ -20,8 +34,8 @@ export const timeline: TimelineEntry[] = [
     stack: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'BullMQ'],
     bullets: [
       'Founded Anthyx, the AI-powered workspace where brands get operated — unifying strategy, execution, and intelligence for teams managing one or more brands.',
-      'Architected a multi-agent AI pipeline (Strategist → Copywriter → Reviewer → Publisher) using Gemini and Claude to enforce consistent brand voice and adapt content natively across 18+ platforms.',
-      'Replaced fragmented marketing stacks (Buffer, HubSpot, Mailchimp, Notion) with one workspace covering brand memory, campaign orchestration, competitive intelligence, and analytics — driving product, engineering, and go-to-market as a solo full-stack founder.',
+      'Architected a multi-agent AI pipeline (Strategist → Copywriter → Reviewer → Publisher) on Gemini with Claude fallback to enforce consistent brand voice and publish natively across 23 platforms.',
+      'Replaced fragmented marketing stacks (Buffer, HubSpot, Mailchimp, Notion) with one workspace covering brand memory, CRM, approvals, campaign orchestration, competitive intelligence, ads, and analytics — shipping six deployables (dashboard, API, admin, affiliate, landing, status) as a solo full-stack founder.',
     ],
   },
   {

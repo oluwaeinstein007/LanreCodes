@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { MapPin, Briefcase, GraduationCap } from 'lucide-react';
+import { MapPin, Briefcase, GraduationCap, Mail } from 'lucide-react';
 
 export default function AboutBio() {
   return (
@@ -43,26 +43,26 @@ export default function AboutBio() {
           className="absolute -bottom-4 -right-4 md:-right-8 rounded-2xl px-5 py-4 shadow-xl"
           style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
         >
-          <p className="font-mono text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Currently building</p>
-          <p className="font-display font-bold text-sm" style={{ color: 'var(--accent)' }}>Anthyx</p>
-          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Founder & CEO</p>
+          <p className="font-mono text-xs mb-1" style={{ color: 'var(--text-tertiary)' }}>Currently leading</p>
+          <p className="font-display font-bold text-sm" style={{ color: 'var(--accent)' }}>E-TiGO</p>
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Engineering Lead</p>
         </motion.div>
       </motion.div>
 
       {/* Text */}
       <div className="space-y-6">
         {[
-          `I'm Sanni Olanrewaju — known as Lanre — a strategic Chief Technology Officer and AI Engineer
-          with over 6 years of experience building scalable, production-grade products across fintech,
-          travel, and emerging technology sectors.`,
+          `I'm Sanni Olanrewaju — known as Lanre — an engineering lead, CTO and AI engineer
+          with over 6 years of experience building scalable, production-grade products across
+          fintech, mobility, travel, and emerging technology.`,
           `My journey started with Engineering Physics at Obafemi Awolowo University — a foundation
           that taught me to think in systems, reason under uncertainty, and build with precision.
-          That physicist's mindset translates directly into how I architect software: principled,
-          measurable, and scalable.`,
-          `Today, I'm building Anthyx — the AI-powered workspace where brands get operated — as
-          Founder & CEO, while continuing to lead engineering at Travel Avatar (California) as CTO.
-          I push the frontier of AI systems, from multi-agent pipelines and RAG architectures to MCP
-          packages published on npm. I believe technology should move people, not just process data.`,
+          That mindset shows up in how I architect software: principled, measurable, and built to scale.`,
+          `Today I lead engineering at E-TiGO, an electric ride-hailing platform where I designed the
+          backend and the entire infrastructure and guide the mobile and web teams. I'm also building
+          Anthyx, an AI-powered brand workspace, as Founder & CEO, and serve as CTO at Travel Avatar.
+          On the side I ship open-source AI products — nVestPadi, Anfani, RoleCall, VEKTOR — and MCP
+          packages on npm. I believe technology should move people, not just process data.`,
         ].map((para, i) => (
           <motion.p
             key={i}
@@ -87,9 +87,9 @@ export default function AboutBio() {
         >
           {[
             { icon: MapPin, label: 'Location', value: 'Lagos, Nigeria' },
-            { icon: Briefcase, label: 'Focus', value: 'AI · FinTech · Scale' },
+            { icon: Briefcase, label: 'Focus', value: 'AI · Mobility · FinTech · Scale' },
             { icon: GraduationCap, label: 'Education', value: 'BSc Engineering Physics, OAU' },
-            { icon: Briefcase, label: 'Email', value: 'slanre26@gmail.com' },
+            { icon: Mail, label: 'Email', value: 'slanre26@gmail.com' },
           ].map(({ icon: Icon, label, value }) => (
             <div
               key={label}

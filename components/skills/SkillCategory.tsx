@@ -24,9 +24,10 @@ export default function SkillCategory({ category, delay = 0 }: Props) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-2xl p-6"
-      style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+      className="card p-6"
+      style={{ borderRadius: '1.25rem' }}
     >
+      <div className="card-content">
       <h3 className="font-display font-bold text-lg mb-5" style={{ color: 'var(--text-primary)' }}>
         {category.category}
       </h3>
@@ -64,6 +65,7 @@ export default function SkillCategory({ category, delay = 0 }: Props) {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </motion.div>
   );

@@ -1,90 +1,109 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { timeline } from '@/lib/data/timeline';
-import Tag from '@/components/ui/Tag';
-import { Briefcase } from 'lucide-react';
+
+const VISIBLE = 5;
+
+function Monogram({ name, current }: { name: string; current?: boolean }) {
+  const initials = name
+    .split(/[\s-]+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+  return (
+    <div
+      className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0"
+      style={{
+        background: current ? 'var(--accent)' : 'var(--surface-2)',
+        color: current ? '#fff' : 'var(--text-secondary)',
+        border: '1px solid var(--border-hover)',
+        boxShadow: current ? '0 0 24px var(--accent-glow)' : undefined,
+      }}
+    >
+      {initials}
+    </div>
+  );
+}
 
 export default function Timeline() {
+  const [expanded, setExpanded] = useState(false);
+  const shown = expanded ? timeline : timeline.slice(0, VISIBLE);
+
   return (
-    <div className="relative mt-16">
-      {/* Vertical line */}
-      <div
-        className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px"
-        style={{ background: 'var(--border)' }}
-      />
+    <div className="relative">
+      {/* Rail */}
+      <div className="absolute left-[1.35rem] top-2 bottom-2 w-px" style={{ background: 'var(--border-hover)' }} />
 
-      <div className="space-y-12">
-        {timeline.map((entry, i) => {
-          const isLeft = i % 2 === 0;
-          return (
-            <motion.div
-              key={`${entry.company}-${i}`}
-              initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative flex flex-col md:flex-row gap-6 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} pl-12 md:pl-0`}
+      <ol className="space-y-6">
+        <AnimatePresence initial={false}>
+          {shown.map((entry, i) => (
+            <motion.li
+              key={`${entry.company}-${entry.period}`}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, height: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: Math.min(i, 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="relative grid grid-cols-[2.75rem_1fr] gap-5"
             >
-              {/* Dot */}
-              <div
-                className="absolute left-2.5 md:left-1/2 md:-translate-x-1/2 top-2 w-4 h-4 rounded-full border-2 flex items-center justify-center"
-                style={{
-                  background: entry.current ? 'var(--accent)' : 'var(--surface)',
-                  borderColor: entry.current ? 'var(--accent)' : 'var(--border)',
-                  zIndex: 1,
-                }}
-              >
-                {entry.current && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-              </div>
+              <Monogram name={entry.company} current={entry.current} />
 
-              {/* Card */}
-              <div
-                className={`w-full md:w-[calc(50%-2rem)] rounded-2xl p-6 ${isLeft ? 'md:mr-auto' : 'md:ml-auto'}`}
-                style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
-              >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div>
-                    <h3 className="font-display font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
-                      {entry.role}
-                    </h3>
-                    <p className="font-semibold text-sm" style={{ color: 'var(--accent)' }}>
-                      {entry.company}
-                    </p>
+              <div className="card p-6 md:p-7">
+                <div className="card-content">
+                  <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 mb-1">
+                    <div>
+                      <h3 className="font-display font-bold text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
+                        {entry.role}
+                        <span style={{ color: 'var(--text-tertiary)' }}> · </span>
+                        <span style={{ color: 'var(--accent)' }}>{entry.company}</span>
+                      </h3>
+                      <p className="font-mono text-xs mt-1.5" style={{ color: 'var(--text-tertiary)' }}>
+                        {entry.period} · {entry.location} · {entry.industry}
+                      </p>
+                    </div>
+                    {entry.current && (
+                      <span className="badge badge-live"><span className="dot" />Current</span>
+                    )}
                   </div>
-                  {entry.current && (
-                    <span
-                      className="px-2 py-0.5 rounded-full text-xs font-mono"
-                      style={{ background: 'var(--accent-muted)', color: 'var(--accent)' }}
-                    >
-                      Current
-                    </span>
-                  )}
-                </div>
 
-                <p className="font-mono text-xs mb-4" style={{ color: 'var(--text-tertiary)' }}>
-                  {entry.period} · {entry.location}
-                </p>
+                  <ul className="space-y-2 mt-4 mb-5">
+                    {entry.bullets.map((b, j) => (
+                      <li key={j} className="flex gap-2.5 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                        <span className="accent-text mt-0.5 shrink-0">▹</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
 
-                <ul className="space-y-2 mb-4">
-                  {entry.bullets.map((b, j) => (
-                    <li key={j} className="flex gap-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      <span className="accent-text mt-0.5 shrink-0">▹</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {entry.stack.slice(0, 5).map((s) => (
-                    <Tag key={s} label={s} />
-                  ))}
+                  <div className="flex flex-wrap gap-1.5">
+                    {entry.stack.slice(0, 7).map((s) => (
+                      <span key={s} className="chip">{s}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ol>
+
+      {timeline.length > VISIBLE && (
+        <div className="mt-8 pl-[4.25rem]">
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-sm font-medium"
+            style={{ background: 'var(--surface)', border: '1px solid var(--border-hover)', color: 'var(--text-primary)' }}
+            aria-expanded={expanded}
+          >
+            {expanded ? 'Show fewer roles' : `Show ${timeline.length - VISIBLE} earlier roles`}
+            <ChevronDown size={16} style={{ transform: expanded ? 'rotate(180deg)' : undefined, transition: 'transform .3s' }} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
