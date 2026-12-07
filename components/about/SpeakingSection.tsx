@@ -10,8 +10,8 @@ export default function SpeakingSection() {
   const tilt = useTilt(5);
   return (
     <>
-      {/* Swipe rail on phones, grid from sm up */}
-      <div className="work-rail flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
+      {/* Swipe rail on phones, 2-up grid, 4-up once a card is wide enough for date + venue on one line */}
+      <div className="work-rail flex sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
         {speakingEvents.map((event, i) => (
           // Motion wrapper animates in; the inner card owns the tilt transform.
           <motion.div
@@ -52,15 +52,18 @@ export default function SpeakingSection() {
                 <p className="text-sm leading-relaxed mb-4 line-clamp-3" style={{ color: 'var(--text-secondary)' }}>
                   {event.topic}
                 </p>
-                <div className="mt-auto pt-4 flex items-center justify-between gap-3" style={{ borderTop: '1px solid var(--border)' }}>
-                  <div className="flex items-center gap-1.5 text-xs font-mono" style={{ color: 'var(--text-tertiary)' }}>
-                    <Calendar size={12} />
+                <div
+                  className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs font-mono whitespace-nowrap"
+                  style={{ borderTop: '1px solid var(--border)', color: 'var(--text-tertiary)' }}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar size={12} className="shrink-0" />
                     {event.date}
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono" style={{ color: 'var(--text-tertiary)' }}>
-                    <Mic size={12} />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mic size={12} className="shrink-0" />
                     {event.platform}
-                  </div>
+                  </span>
                 </div>
               </div>
             </div>

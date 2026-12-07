@@ -36,7 +36,7 @@ export default function SkillsGrid() {
                 color: on ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
-              <span className="level-dots">
+              <span className={`level-dots static lvl-${steps}`} aria-hidden="true">
                 {[1, 2, 3].map((n) => <i key={n} className={n <= steps ? 'on' : undefined} />)}
               </span>
               {level}

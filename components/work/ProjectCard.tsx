@@ -27,15 +27,13 @@ export default function ProjectCard({ project }: Props) {
     >
       <div className="relative h-40 sm:h-48 overflow-hidden shrink-0" style={{ borderBottom: '1px solid var(--border)' }}>
         <ProjectVisual project={project} />
-        {/* Scrim so badges stay legible over busy cover art */}
-        <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/55 to-transparent pointer-events-none" />
         <div className="absolute top-3 left-3 z-10">
-          <StatusBadge status={project.status} />
+          <StatusBadge status={project.status} className="on-cover" />
         </div>
         {project.featured && (
           <span
-            className="absolute top-3 right-3 z-10 badge"
-            style={{ color: project.accent, borderColor: `${project.accent}55`, background: 'color-mix(in srgb, var(--surface) 70%, transparent)' }}
+            className="absolute top-3 right-3 z-10 badge on-cover"
+            style={{ color: project.accent, borderColor: `${project.accent}55` }}
           >
             ★ Case study
           </span>

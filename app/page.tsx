@@ -15,7 +15,7 @@ import Availability from '@/components/contact/Availability';
 import { homeJsonLd, jsonLdScript } from '@/lib/seo';
 
 /* Tailwind utilities (not a custom class) so centering and padding never depend on extra CSS. */
-const INNER = 'w-full max-w-6xl mx-auto px-[clamp(1.25rem,5vw,3rem)] py-[clamp(4.5rem,10vw,7rem)]';
+const INNER = 'w-full max-w-7xl mx-auto px-[clamp(1.25rem,5vw,3rem)] py-[clamp(4.5rem,10vw,7rem)]';
 
 export default function HomePage() {
   return (

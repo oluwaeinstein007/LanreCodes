@@ -94,7 +94,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Primary"
-          className="w-full max-w-6xl flex items-center justify-between gap-3 rounded-2xl pl-4 pr-2 py-2 transition-all duration-300"
+          className="w-full max-w-7xl flex items-center justify-between gap-3 rounded-2xl pl-4 pr-2 py-2 transition-all duration-300"
           style={{
             background: scrolled || mobileOpen ? 'color-mix(in srgb, var(--surface) 78%, transparent)' : 'transparent',
             border: `1px solid ${scrolled || mobileOpen ? 'var(--border)' : 'transparent'}`,
