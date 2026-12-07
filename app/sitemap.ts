@@ -1,52 +1,25 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { projects } from '@/lib/data/projects';
+import { BASE_URL } from '@/lib/seo';
 
-const BASE_URL = 'https://lanre-codes.vercel.app';
-
+// Only real, crawlable URLs — search engines ignore #fragments, so sections aren't listed.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const shots = projects.flatMap((p) => (p.screenshot ?? p.image ? [`${BASE_URL}${p.screenshot ?? p.image}`] : []));
 
   return [
     {
       url: BASE_URL,
       lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/#about`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/#experience`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/#work`,
-      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/#skills`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 1,
+      images: [`${BASE_URL}/profile/profile.jpg`, ...shots],
     },
     {
       url: `${BASE_URL}/resume`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/#contact`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.6,
     },
   ];
 }

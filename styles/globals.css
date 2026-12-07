@@ -66,6 +66,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* clip (not hidden): stops decorative layers widening the mobile viewport, and keeps position:sticky working */
+  overflow-x: clip;
 }
 
 body {
@@ -73,7 +75,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-dm-sans), var(--font-dm-sans-ext), system-ui, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* The custom cursor is opt-in: CustomCursor adds this class only on fine pointers
@@ -282,6 +284,7 @@ p { text-wrap: pretty; }
   z-index: 0;
 }
 .card:hover::before { opacity: 0.55; }
+.card > .tilt-stage { z-index: 1; }
 .card:hover { border-color: var(--border-hover); }
 .card > .card-content { position: relative; z-index: 1; }
 
@@ -427,11 +430,138 @@ p { text-wrap: pretty; }
 .card-clickable { cursor: pointer; transition: transform 0.35s var(--ease-out), border-color 0.3s ease; }
 .card-clickable:hover { transform: translateY(-4px); }
 
+/* ─── 3D tilt (vars written by useTilt) ─── */
+.tilt {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out), border-color 0.3s ease;
+  will-change: transform;
+}
+.tilt:hover { transition: transform 0.15s linear, border-color 0.3s ease; }
+.card-clickable.tilt:hover {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+}
+/* A stage tilts only its .tilt-target child, so the frame floats inside a still panel. */
+.tilt-stage { perspective: 1100px; }
+.tilt-stage .tilt-target {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.6s var(--ease-out);
+}
+.tilt-stage:hover .tilt-target {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(30px) scale(1.015);
+  transition-duration: 0.18s;
+}
+
+/* ─── Featured case-study card ─── */
+.featured-card {
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.7);
+}
+/* Accent hairline that lights up along the top edge on hover */
+.featured-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(135deg, var(--card-accent, var(--accent)), transparent 35%, transparent 70%, var(--card-accent, var(--accent)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+.featured-card:hover::after { opacity: 0.9; }
+
+/* ─── Horizontal card rail (mobile) ─── */
+.work-rail { scrollbar-width: none; overscroll-behavior-x: contain; }
+.work-rail::-webkit-scrollbar { display: none; }
+
+/* ─── Cursor label ("View", "Open", "Drag") ─── */
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cursor-ring .cursor-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+}
+.cursor-ring.labelled {
+  width: 76px;
+  height: 76px;
+  opacity: 0.95;
+  background: var(--accent);
+  border-color: transparent;
+  mix-blend-mode: normal;
+}
+.cursor-ring.labelled .cursor-label { opacity: 1; transform: scale(1); }
+.cursor-dot.labelled { opacity: 0 !important; }
+
+/* ─── Subtle film grain over the whole page ─── */
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .page-grain { opacity: 0.025; }
+
+/* ─── Section heading reveal ─── */
+.reveal-line {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--text-primary), var(--text-primary) 60%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Terminal ─── */
+.term {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.term-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ─── Dot travelling around the profile photo frame ─── */
+.orbit-dot::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  offset-path: inset(0 round 2rem);
+  offset-rotate: 0deg;
+  animation: orbit 14s linear infinite;
+}
+@keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .aurora { animation: none; }
   .badge-live .dot { animation: none; }
+  .orbit-dot::before, .term-caret { animation: none; }
+  .tilt, .tilt-stage .tilt-target { transform: none !important; }
   html { scroll-behavior: auto; }
 }
 
@@ -439,4 +569,8 @@ p { text-wrap: pretty; }
 html[data-reduce-motion="true"] { scroll-behavior: auto; }
 html[data-reduce-motion="true"] .marquee-track,
 html[data-reduce-motion="true"] .aurora,
+html[data-reduce-motion="true"] .orbit-dot::before,
+html[data-reduce-motion="true"] .term-caret,
 html[data-reduce-motion="true"] .badge-live .dot { animation: none; }
+html[data-reduce-motion="true"] .tilt,
+html[data-reduce-motion="true"] .tilt-stage .tilt-target { transform: none !important; }

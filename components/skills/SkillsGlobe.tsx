@@ -143,6 +143,7 @@ export default function SkillsGlobe() {
       ref={wrapRef}
       className="relative w-full h-[340px] sm:h-[420px] md:h-[500px] overflow-hidden select-none"
       style={{ touchAction: 'pan-y', cursor: 'grab' }}
+      data-cursor="Drag"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}

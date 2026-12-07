@@ -2,26 +2,20 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Lanre Sanni — CTO & AI Engineer',
+    name: 'Lanre Sanni — Engineering Lead, CTO & AI Engineer',
+    id: '/',
     short_name: 'Lanre Sanni',
     description:
       'Strategic CTO and AI Engineer with 6+ years building scalable products across fintech, travel, and emerging technology.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0a0f',
-    theme_color: '#3b82f6',
+    background_color: '#09090d',
+    theme_color: '#09090d',
     icons: [
-      {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
-      },
-      {
-        src: '/favicon.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
+      { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     categories: ['portfolio', 'technology', 'business'],
     lang: 'en',

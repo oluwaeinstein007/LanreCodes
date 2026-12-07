@@ -51,10 +51,17 @@ export default function CustomCursor() {
     };
 
     // One delegated listener instead of per-element listeners.
+    // Elements with data-cursor="View" turn the ring into a labelled pill.
+    const label = ring.querySelector<HTMLSpanElement>('.cursor-label');
     const onOver = (e: MouseEvent) => {
-      const hit = (e.target as Element | null)?.closest?.(INTERACTIVE);
+      const target = e.target as Element | null;
+      const labelled = target?.closest?.('[data-cursor]');
+      const hit = !labelled && target?.closest?.(INTERACTIVE);
+      if (label && labelled) label.textContent = labelled.getAttribute('data-cursor');
       dot.classList.toggle('hover', !!hit);
       ring.classList.toggle('hover', !!hit);
+      dot.classList.toggle('labelled', !!labelled);
+      ring.classList.toggle('labelled', !!labelled);
     };
 
     const onLeaveWindow = () => {
@@ -85,7 +92,9 @@ export default function CustomCursor() {
   return (
     <>
       <div ref={dotRef} className="cursor-dot" aria-hidden="true" style={{ opacity: 0, left: 0, top: 0 }} />
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" style={{ opacity: 0, left: 0, top: 0 }} />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true" style={{ opacity: 0, left: 0, top: 0 }}>
+        <span className="cursor-label" />
+      </div>
     </>
   );
 }

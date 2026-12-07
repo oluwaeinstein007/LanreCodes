@@ -102,7 +102,7 @@ export default function HeroSection() {
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(70vw,780px)] aspect-square pointer-events-none opacity-35"
+        className="absolute left-1/2 top-[42%] lg:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(130vw,820px)] lg:w-[min(72vw,820px)] aspect-square pointer-events-none opacity-25 lg:opacity-40"
         style={{ maskImage: haloMask, WebkitMaskImage: haloMask }}
       >
         <Suspense fallback={null}>

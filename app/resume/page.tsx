@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
 import { resume } from '@/lib/data/resume';
 import ResumeToolbar from './ResumeToolbar';
+import { BASE_URL, jsonLdScript, resumeJsonLd } from '@/lib/seo';
 import './resume.css';
 
 export const metadata: Metadata = {
   title: 'Resume',
   description:
     'Resume of Sanni Olanrewaju (Lanre) — Engineering Lead, CTO and AI Engineer with 6+ years across fintech, mobility, travel and AI.',
-  alternates: { canonical: 'https://lanre-codes.vercel.app/resume' },
+  alternates: { canonical: '/resume' },
+  openGraph: {
+    title: 'Resume — Sanni Olanrewaju (Lanre)',
+    description: 'Engineering Lead, CTO and AI Engineer — 6+ years across fintech, mobility, travel and AI.',
+    url: `${BASE_URL}/resume`,
+    type: 'profile',
+  },
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -23,6 +30,7 @@ export default function ResumePage() {
   const r = resume;
   return (
     <div className="resume-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(resumeJsonLd())} />
       <ResumeToolbar />
 
       <article className="resume-paper" aria-label={`Resume of ${r.name}`}>

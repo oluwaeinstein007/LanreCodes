@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import Script from 'next/script';
@@ -50,16 +50,27 @@ const jetbrainsMono = localFont({
   display: 'swap',
 });
 
-const BASE_URL = 'https://lanre-codes.vercel.app';
+import { BASE_URL } from '@/lib/seo';
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#09090d' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f4f0' },
+  ],
+  colorScheme: 'dark light',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Lanre Sanni — CTO & AI Engineer',
+    default: 'Lanre Sanni — Engineering Lead, CTO & AI Engineer',
     template: '%s | Lanre Sanni',
   },
   description:
-    'Sanni Olanrewaju (Lanre) is an Engineering Lead, CTO and AI Engineer with 6+ years building scalable products across fintech, mobility, travel, and AI. Founder of Anthyx, CTO at Travel Avatar, and recently led engineering at E-TiGO. Expert in Laravel, Next.js, LLM agents, and cloud infrastructure.',
+    'Sanni Olanrewaju (Lanre) — Engineering Lead, CTO & AI Engineer in Lagos. 6+ years building fintech, mobility and AI products: multi-agent LLM systems, realtime platforms and the teams behind them.',
   keywords: [
     'Lanre Sanni',
     'Sanni Olanrewaju',
@@ -89,21 +100,32 @@ export const metadata: Metadata = {
     'Anthyx',
     'Tech Lead',
     'Portfolio',
+    'Lagos Software Engineer',
+    'Nigerian CTO',
+    'Multi-Agent Systems',
+    'Ride-Hailing Backend',
+    'Hire AI Engineer',
   ],
   authors: [{ name: 'Sanni Olanrewaju', url: 'https://github.com/oluwaeinstein007' }],
   creator: 'Sanni Olanrewaju',
+  applicationName: 'Lanre Sanni',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: { email: false, address: false, telephone: false },
   publisher: 'Sanni Olanrewaju',
   category: 'technology',
   alternates: {
-    canonical: BASE_URL,
+    canonical: '/',
   },
   openGraph: {
-    title: 'Lanre Sanni — CTO & AI Engineer',
+    title: 'Lanre Sanni — Engineering Lead, CTO & AI Engineer',
     description:
-      'Strategic CTO and AI Engineer building scalable systems, AI agents, and engineering teams across fintech, travel, and emerging tech.',
+      'Case studies, open-source AI tools and the resume of Sanni Olanrewaju — building fintech, mobility and multi-agent AI products from Lagos.',
     url: BASE_URL,
     siteName: 'Lanre Sanni',
     type: 'profile',
+    firstName: 'Olanrewaju',
+    lastName: 'Sanni',
+    username: 'lanrecodes',
     locale: 'en_US',
     images: [
       {
@@ -117,9 +139,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lanre Sanni — CTO & AI Engineer',
+    title: 'Lanre Sanni — Engineering Lead, CTO & AI Engineer',
     description:
-      'Strategic CTO and AI Engineer building scalable systems, AI agents, and engineering teams.',
+      'Case studies, open-source AI tools and the resume of Sanni Olanrewaju (Lanre).',
     creator: '@lanrecodes',
     site: '@lanrecodes',
     images: [
@@ -142,69 +164,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.png', type: 'image/png' },
       { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/favicon.png',
-    apple: '/favicon.png',
+    shortcut: '/favicon-48.png',
   },
-};
-
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Sanni Olanrewaju',
-  alternateName: ['Lanre Sanni', 'Lanre Codes'],
-  url: BASE_URL,
-  image: `${BASE_URL}/profile/lanre.jpg`,
-  jobTitle: 'Chief Technology Officer & AI Engineer',
-  description:
-    'Strategic CTO and AI Engineer with 6+ years building scalable products across fintech, travel, and emerging technology.',
-  knowsAbout: [
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Large Language Models',
-    'AI Agents',
-    'Software Architecture',
-    'Cloud Infrastructure',
-    'Fintech',
-    'Next.js',
-    'Laravel',
-    'TypeScript',
-  ],
-  sameAs: [
-    'https://github.com/oluwaeinstein007',
-    'https://www.linkedin.com/in/lanre-codes',
-    'https://x.com/lanrecodes',
-  ],
-  worksFor: [
-    {
-      '@type': 'Organization',
-      name: 'Anthyx',
-      url: 'https://useanthyx.com',
-    },
-    {
-      '@type': 'Organization',
-      name: 'Travel Avatar',
-    },
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Lagos',
-    addressCountry: 'NG',
-  },
-};
-
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Lanre Sanni — CTO & AI Engineer',
-  url: BASE_URL,
-  description:
-    'Personal portfolio and professional profile of Sanni Olanrewaju, CTO and AI Engineer.',
-  author: {
-    '@type': 'Person',
-    name: 'Sanni Olanrewaju',
+  other: {
+    'geo.region': 'NG-LA',
+    'geo.placename': 'Lagos, Nigeria',
   },
 };
 
@@ -216,26 +184,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       className={`${syne.variable} ${syneExt.variable} ${dmSans.variable} ${dmSansExt.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <meta name="geo.region" content="NG-LA" />
-        <meta name="geo.placename" content="Lagos, Nigeria" />
-        <meta name="theme-color" content="#09090d" />
-      </head>
       <body>
         {/* Apply saved accent / font size / motion preference before first paint */}
         <Script id="preference-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: preferenceBootScript }} />
-        <Script
-          id="schema-person"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-          strategy="beforeInteractive"
-        />
-        <Script
-          id="schema-website"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-          strategy="beforeInteractive"
-        />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="dark"
@@ -258,6 +209,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SettingsPanel />
           <CommandPalette />
           <Toaster />
+          <div className="page-grain" aria-hidden="true" />
         </ThemeProvider>
       </body>
     </html>
