@@ -371,10 +371,9 @@ p { text-wrap: pretty; }
   box-shadow: 0 30px 60px -24px var(--frame-glow, rgba(0, 0, 0, 0.6)), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
 }
 .phone-body img {
-  display: block;
   width: 100%;
-  aspect-ratio: 331 / 696;
-  object-fit: cover;
+  height: auto;
+  vertical-align: top;
   border-radius: 12cqw;
 }
 /* Phones sit in front of the browser and lift further on hover, for depth when the stage tilts */
