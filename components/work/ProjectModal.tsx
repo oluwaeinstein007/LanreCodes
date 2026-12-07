@@ -8,6 +8,7 @@ import { useUI } from '@/lib/useUI';
 import ProjectVisual from './ProjectVisual';
 import StatusBadge from './StatusBadge';
 import ProjectLinks from './ProjectLinks';
+import ScreenGallery from './ScreenGallery';
 
 export default function ProjectModal() {
   const { projectId } = useUI();
@@ -163,6 +164,14 @@ function ProjectDialog({ id }: { id: string }) {
                 </div>
               </aside>
             </div>
+
+            {project.gallery && (
+              <div className="px-6 md:px-10 pb-8 md:pb-10">
+                <div className="pt-8 md:pt-10" style={{ borderTop: '1px solid var(--border)' }}>
+                  <ScreenGallery groups={project.gallery} accent={project.accent} />
+                </div>
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { timeline } from '@/lib/data/timeline';
 
 const VISIBLE = 5;
@@ -82,7 +82,20 @@ export default function Timeline() {
                       <h3 className="font-display font-bold text-lg sm:text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
                         {entry.role}
                         <span style={{ color: 'var(--text-tertiary)' }}> · </span>
-                        <span style={{ color: 'var(--accent)' }}>{entry.company}</span>
+                        {entry.url ? (
+                          <a
+                            href={entry.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 underline-offset-4 decoration-1 hover:underline"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            {entry.company}
+                            <ArrowUpRight size={15} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span style={{ color: 'var(--accent)' }}>{entry.company}</span>
+                        )}
                       </h3>
                       <p className="font-mono text-xs mt-1.5" style={{ color: 'var(--text-tertiary)' }}>
                         {entry.period}

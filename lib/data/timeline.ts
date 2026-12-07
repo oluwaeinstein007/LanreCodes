@@ -1,6 +1,8 @@
 export type TimelineEntry = {
   role: string;
   company: string;
+  /** Company or product site, linked from the company name. */
+  url?: string;
   location: string;
   period: string;
   industry: string;
@@ -13,6 +15,7 @@ export const timeline: TimelineEntry[] = [
   {
     role: 'Founder & CEO',
     company: 'Anthyx',
+    url: 'https://useanthyx.com',
     location: 'Lagos, Nigeria',
     period: 'April 2026 – Present',
     industry: 'AI / Marketing Technology',
@@ -27,6 +30,7 @@ export const timeline: TimelineEntry[] = [
   {
     role: 'Engineering Lead (Contract)',
     company: 'E-TiGO',
+    url: 'https://www.etigorides.com',
     location: 'Lagos, Nigeria',
     period: 'September 2026 – December 2026',
     industry: 'Mobility / Electric Ride-Hailing',
