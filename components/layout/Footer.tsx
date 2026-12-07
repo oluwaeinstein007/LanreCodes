@@ -22,7 +22,7 @@ const LINKS = [
 export default function Footer() {
   return (
     <footer className="relative border-t print:hidden" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-12 pt-14 pb-28 md:pb-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-14 pb-28 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_auto] gap-10">
           <div>
             <p className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>

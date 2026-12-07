@@ -100,7 +100,7 @@ export default function HeroSection() {
       />
 
       {/* Copy on the left, 3D scene on the right — nothing renders behind the text */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-[clamp(1.25rem,5vw,3rem)] grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] items-center gap-12 lg:gap-6">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-[clamp(1.25rem,5vw,3rem)] grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] items-center gap-12 lg:gap-6">
         <div>
           {/* Intro + availability */}
           <motion.div {...fadeUp(0.05)} className="flex flex-wrap items-center gap-3 mb-7">

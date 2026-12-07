@@ -7,10 +7,10 @@ const META: Record<ProjectStatus, { label: string; cls: string }> = {
   'open-source': { label: 'Open source', cls: 'badge-oss' },
 };
 
-export default function StatusBadge({ status }: { status: ProjectStatus }) {
+export default function StatusBadge({ status, className = '' }: { status: ProjectStatus; className?: string }) {
   const { label, cls } = META[status];
   return (
-    <span className={`badge ${cls}`}>
+    <span className={`badge ${cls} ${className}`}>
       <span className="dot" />
       {label}
     </span>

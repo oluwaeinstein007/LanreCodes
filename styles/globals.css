@@ -314,6 +314,17 @@ p { text-wrap: pretty; }
 .badge-building { color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.1); }
 .badge-oss { color: #a5b4fc; border-color: rgba(165, 180, 252, 0.35); background: rgba(165, 180, 252, 0.1); }
 .badge-shipped { color: var(--text-secondary); }
+/* Light theme: the pastel status colours above are too faint on white */
+[data-theme="light"] .badge-live { color: #047857; border-color: rgba(4, 120, 87, 0.3); background: rgba(16, 185, 129, 0.1); }
+[data-theme="light"] .badge-building { color: #b45309; border-color: rgba(180, 83, 9, 0.3); background: rgba(245, 158, 11, 0.12); }
+[data-theme="light"] .badge-oss { color: #4338ca; border-color: rgba(67, 56, 202, 0.28); background: rgba(99, 102, 241, 0.1); }
+/* Badges sitting on cover art get a near-solid backing so busy screenshots never bleed through */
+.badge.on-cover {
+  background-image: linear-gradient(color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--surface) 90%, transparent));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.45);
+}
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -437,16 +448,36 @@ p { text-wrap: pretty; }
 }
 .scroll-x::-webkit-scrollbar { display: none; }
 
-/* ─── Skill level meter ─── */
-.level-dots { display: inline-flex; gap: 3px; }
+/* ─── Skill level meter ───
+   Level is told by colour: Expert = accent, Proficient = accent rotated round the wheel
+   (so it never matches whichever accent is picked), Familiar = muted.
+   Filled dashes sweep in left to right once their card is in view (.fill-in). */
+.level-dots { display: inline-flex; gap: 3px; --lvl: var(--accent); }
+.level-dots.lvl-2 { --lvl: #10b981; }
+@supports (color: oklch(from red l c h)) {
+  .level-dots.lvl-2 { --lvl: oklch(from var(--accent) l c calc(h - 110)); }
+}
+.level-dots.lvl-1 { --lvl: var(--text-tertiary); }
 .level-dots i {
+  position: relative;
   display: block;
   width: 14px;
   height: 4px;
   border-radius: 2px;
+  overflow: hidden;
   background: var(--border-hover);
 }
-.level-dots i.on { background: var(--accent); }
+.level-dots i.on::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lvl);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out) var(--d, 0ms);
+}
+.level-dots.static i.on::after,
+.fill-in .level-dots i.on::after { transform: scaleX(1); }
 
 /* ─── Animated underline for text links ─── */
 .link-underline {
@@ -590,6 +621,7 @@ p { text-wrap: pretty; }
   .aurora { animation: none; }
   .badge-live .dot { animation: none; }
   .orbit-dot::before, .term-caret, .hero-chip { animation: none; }
+  .level-dots i.on::after { transition: none; }
   .tilt, .tilt-stage .tilt-target, .device-pop { transform: none !important; }
   html { scroll-behavior: auto; }
 }
@@ -602,6 +634,7 @@ html[data-reduce-motion="true"] .orbit-dot::before,
 html[data-reduce-motion="true"] .term-caret,
 html[data-reduce-motion="true"] .hero-chip,
 html[data-reduce-motion="true"] .badge-live .dot { animation: none; }
+html[data-reduce-motion="true"] .level-dots i.on::after { transition: none; }
 html[data-reduce-motion="true"] .tilt,
 html[data-reduce-motion="true"] .tilt-stage .tilt-target,
 html[data-reduce-motion="true"] .device-pop { transform: none !important; }
