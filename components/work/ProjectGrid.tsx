@@ -32,16 +32,25 @@ export default function ProjectGrid() {
 
   const stackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  // Pin cards on any screen tall enough to show a whole one; very short viewports just scroll.
+  const sticky = useMediaQuery('(min-height: 700px)');
   const { reduceMotion } = useReduceMotionStore();
-  const stacked = isDesktop && !reduceMotion;
+  const stacked = sticky && !reduceMotion;
 
   return (
     <div>
-      {/* Case studies — stack on scroll (desktop) */}
-      <div ref={stackRef} className="relative space-y-6 lg:space-y-[14vh] mb-24 md:mb-32">
+      {/* Case studies — pin and stack on scroll */}
+      <div ref={stackRef} className="relative space-y-[10vh] lg:space-y-[14vh] mb-24 md:mb-32">
         {featured.map((p, i) => (
-          <FeaturedProject key={p.id} project={p} index={i} total={featured.length} progress={scrollYProgress} stacked={stacked} />
+          <FeaturedProject
+            key={p.id}
+            project={p}
+            index={i}
+            total={featured.length}
+            progress={scrollYProgress}
+            sticky={sticky}
+            stacked={stacked}
+          />
         ))}
       </div>
 

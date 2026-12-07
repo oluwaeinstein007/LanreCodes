@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import type { Screen, ScreenGroup } from '@/lib/data/projects';
-import { Phone } from './ProjectVisual';
+import { Phone, ThemedImg } from './ProjectVisual';
 
 type Props = { groups: ScreenGroup[]; accent: string };
 
@@ -59,8 +59,7 @@ export default function ScreenGallery({ groups, accent }: Props) {
                   >
                     <div className="browser relative transition-transform duration-500 group-hover/shot:-translate-y-1" style={{ ['--frame-glow' as string]: `${accent}44` }}>
                       <div className="browser-bar"><i /><i /><i /></div>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.src} alt={s.alt} loading="lazy" decoding="async" className="w-full block" />
+                      <ThemedImg shot={s} alt={s.alt} className="w-full block" />
                       <ZoomHint />
                     </div>
                     <Caption text={s.caption} />
@@ -78,7 +77,7 @@ export default function ScreenGallery({ groups, accent }: Props) {
                     data-cursor="Zoom"
                   >
                     <div className="relative transition-transform duration-500 group-hover/shot:-translate-y-1">
-                      <Phone src={s.src} alt={s.alt} glow={`${accent}44`} />
+                      <Phone shot={s} alt={s.alt} glow={`${accent}44`} />
                       <ZoomHint />
                     </div>
                     <Caption text={s.caption} center />
@@ -173,17 +172,11 @@ function Lightbox({ screen, position, accent, onClose, onStep }: LightboxProps) 
           onClick={(e) => e.stopPropagation()}
         >
           {screen.kind === 'mobile' ? (
-            <div className="h-[74dvh] max-w-[86vw] aspect-[331/696]">
-              <Phone src={screen.src} alt={screen.alt} glow={`${accent}66`} />
-            </div>
+            <Phone shot={screen} alt={screen.alt} glow={`${accent}66`} className="w-[min(86vw,calc(74dvh*0.46))]" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={screen.src}
-              alt={screen.alt}
-              className="max-h-[78dvh] max-w-[94vw] w-auto rounded-xl shadow-2xl"
-              style={{ border: '1px solid rgba(255,255,255,0.12)' }}
-            />
+            <div className="rounded-xl overflow-hidden shadow-2xl" style={{ border: '1px solid rgba(255,255,255,0.12)' }}>
+              <ThemedImg shot={screen} alt={screen.alt} className="block max-h-[78dvh] max-w-[94vw] w-auto" />
+            </div>
           )}
         </motion.div>
       </AnimatePresence>

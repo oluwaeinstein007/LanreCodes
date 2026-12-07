@@ -3,7 +3,6 @@ import HeroSection from '@/components/home/HeroSection';
 import TechMarquee from '@/components/home/TechMarquee';
 import SectionHeading from '@/components/ui/SectionHeading';
 import AboutBio from '@/components/about/AboutBio';
-import StatCounter from '@/components/about/StatCounter';
 import Terminal from '@/components/about/Terminal';
 import Timeline from '@/components/about/Timeline';
 import SpeakingSection from '@/components/about/SpeakingSection';
@@ -41,8 +40,7 @@ export default function HomePage() {
             subtitle="Obsessed with systems that scale — and the teams that ship them."
           />
           <AboutBio />
-          <div className="mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-stretch">
-            <StatCounter />
+          <div className="mt-20 lg:mt-24 max-w-4xl mx-auto">
             <Terminal />
           </div>
 

@@ -2,7 +2,10 @@ export type ProjectCategory = 'ai' | 'product' | 'open-source' | 'api';
 
 export type ProjectStatus = 'live' | 'building' | 'shipped' | 'open-source';
 
-export type Screen = { src: string; alt: string; caption: string };
+/** An image with an optional light-theme capture, swapped in when the site is in light mode. */
+export type Shot = { src: string; light?: string };
+
+export type Screen = Shot & { alt: string; caption: string };
 
 /** A set of product screens shown in the case-study gallery. */
 export type ScreenGroup = { title: string; kind: 'desktop' | 'mobile'; screens: Screen[] };
@@ -27,7 +30,7 @@ export type Project = {
   /** Light-mode version of `screenshot`, swapped in when the site is in light theme. */
   screenshotLight?: string;
   /** Two phone screens floated either side of the browser frame on the cover. */
-  devices?: [string, string];
+  devices?: [Shot, Shot];
   /** Product screens grouped by app, shown in the case-study modal. */
   gallery?: ScreenGroup[];
   /** Per-project brand colour used for glows, badges and the generated cover. */
@@ -38,6 +41,33 @@ export type Project = {
   featured?: boolean;
   date: string;
 };
+
+/** Screens exported from each repo's docs/screenshots: `<slug>.webp` (dark) and `<slug>-light.webp`. */
+const screen = (id: string, slug: string, caption: string, alt: string): Screen => ({
+  src: `/projects/shots/${id}/${slug}.webp`,
+  light: `/projects/shots/${id}/${slug}-light.webp`,
+  caption,
+  alt,
+});
+
+const anthyxPhones = [
+  screen('anthyx', 'mobile-overview', 'Overview', 'Anthyx mobile overview with posts, reviews and engagement'),
+  screen('anthyx', 'mobile-review', 'Review queue', 'Anthyx mobile review queue for approving posts'),
+  screen('anthyx', 'mobile-calendar', 'Calendar', 'Anthyx mobile content calendar'),
+  screen('anthyx', 'mobile-inbox', 'Inbox', 'Anthyx mobile unified inbox'),
+];
+
+const nvestpadiPhones = [
+  screen('nvestpadi', 'mobile-dashboard', 'Markets', 'nVestPadi mobile market dashboard'),
+  screen('nvestpadi', 'mobile-signals', 'Signals', 'nVestPadi mobile buy and sell signals'),
+  screen('nvestpadi', 'mobile-stock-panel', 'Stock panel', 'nVestPadi mobile stock chart and signal'),
+];
+
+const anfaniPhones = [
+  screen('anfani', 'mobile-matches', 'Matches', 'Anfani mobile funding matches ranked by eligibility'),
+  // The dark capture of this screen was taken mid-load, so the light one is used in both themes.
+  { src: '/projects/shots/anfani/mobile-verdict.webp', caption: 'Verdict', alt: 'Anfani mobile eligibility verdict with evidence' },
+];
 
 export const projects: Project[] = [
   {
@@ -56,7 +86,24 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Express', 'PostgreSQL', 'Gemini', 'Claude', 'Qdrant', 'BullMQ', 'Multi-Agent'],
     category: 'ai',
     status: 'live',
-    screenshot: '/projects/shots/anthyx.webp',
+    screenshot: '/projects/shots/anthyx/posts.webp',
+    screenshotLight: '/projects/shots/anthyx/posts-light.webp',
+    devices: [anthyxPhones[0], anthyxPhones[1]],
+    gallery: [
+      {
+        title: 'Workspace',
+        kind: 'desktop',
+        screens: [
+          screen('anthyx', 'overview', 'Overview', 'Anthyx overview: posts published, pending reviews, engagement and next scheduled post'),
+          screen('anthyx', 'posts', 'Posts', 'Anthyx posts library with AI-generated on-brand creatives'),
+          screen('anthyx', 'calendar', 'Content calendar', 'Anthyx monthly content calendar across brands and platforms'),
+          screen('anthyx', 'review-queue', 'Review queue', 'Anthyx review queue with brand-fit scores before publishing'),
+          screen('anthyx', 'inbox', 'Unified inbox', 'Anthyx inbox with brand-voice reply drafts across channels'),
+          screen('anthyx', 'ai-visibility', 'AI visibility', 'Anthyx AI visibility tracking brand mentions in ChatGPT, Gemini, Claude and Perplexity'),
+        ],
+      },
+      { title: 'Mobile', kind: 'mobile', screens: anthyxPhones },
+    ],
     accent: '#f97316',
     liveUrl: 'https://useanthyx.com',
     featured: true,
@@ -82,7 +129,7 @@ export const projects: Project[] = [
     status: 'live',
     screenshot: '/projects/shots/etigo/admin-dark.webp',
     screenshotLight: '/projects/shots/etigo/admin-light.webp',
-    devices: ['/projects/shots/etigo/rider-choose.webp', '/projects/shots/etigo/driver-offline.webp'],
+    devices: [{ src: '/projects/shots/etigo/rider-choose.webp' }, { src: '/projects/shots/etigo/driver-offline.webp' }],
     gallery: [
       {
         title: 'Operator dashboard',
@@ -155,7 +202,24 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'Node.js', 'SQLite', 'Qdrant', 'RAG', 'Paystack', 'Telegram', 'Discord'],
     category: 'ai',
     status: 'open-source',
-    screenshot: '/projects/shots/nvestpadi.webp',
+    screenshot: '/projects/shots/nvestpadi/stock-panel.webp',
+    screenshotLight: '/projects/shots/nvestpadi/stock-panel-light.webp',
+    devices: [nvestpadiPhones[0], nvestpadiPhones[2]],
+    gallery: [
+      {
+        title: 'Web app',
+        kind: 'desktop',
+        screens: [
+          screen('nvestpadi', 'dashboard', 'US markets', 'nVestPadi dashboard with market breadth, movers, signals and portfolio'),
+          screen('nvestpadi', 'stock-panel', 'Stock panel', 'nVestPadi stock panel with candlestick chart, best trade and signal'),
+          screen('nvestpadi', 'hindsight', 'Hindsight', 'nVestPadi hindsight analytics showing how each signal played out'),
+          screen('nvestpadi', 'ngx-dashboard', 'Nigerian Exchange', 'nVestPadi Nigerian Exchange dashboard'),
+          screen('nvestpadi', 'landing', 'Landing', 'nVestPadi landing page: AI research desk for Nigerian stocks, US stocks and crypto'),
+          screen('nvestpadi', 'sign-up', 'Sign up', 'nVestPadi sign-up screen'),
+        ],
+      },
+      { title: 'Mobile', kind: 'mobile', screens: nvestpadiPhones },
+    ],
     accent: '#10b981',
     liveUrl: 'https://nvestpadi.rumptycloud.app/app',
     githubUrl: 'https://github.com/oluwaeinstein007/nVestPadi',
@@ -171,7 +235,24 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Hono', 'Prisma', 'PostgreSQL', 'BullMQ', 'LLM', 'Paystack'],
     category: 'ai',
     status: 'building',
-    screenshot: '/projects/shots/anfani.webp',
+    screenshot: '/projects/shots/anfani/landing.webp',
+    screenshotLight: '/projects/shots/anfani/landing-light.webp',
+    devices: [anfaniPhones[0], anfaniPhones[1]],
+    gallery: [
+      {
+        title: 'Web app',
+        kind: 'desktop',
+        screens: [
+          screen('anfani', 'landing', 'Landing', 'Anfani landing page: find the funding you qualify for before the deadline passes'),
+          screen('anfani', 'matches', 'Matches', 'Anfani funding matches ranked by eligibility and fit'),
+          screen('anfani', 'verdict', 'Eligibility verdict', 'Anfani eligibility verdict quoting the funder’s own requirements'),
+          screen('anfani', 'documents', 'Documents to profile', 'Anfani document upload that fills the organisation profile'),
+          screen('anfani', 'application-draft', 'Application draft', 'Anfani grounded application draft with attachments, budget and rubric'),
+          screen('anfani', 'award-reporting', 'Award reporting', 'Anfani award reporting schedule and progress reports'),
+        ],
+      },
+      { title: 'Mobile', kind: 'mobile', screens: anfaniPhones },
+    ],
     accent: '#a78bfa',
     date: 'November 2026 – Present',
   },
@@ -184,7 +265,24 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'Hono', 'BullMQ', 'Playwright', 'Browser Extension', 'Multi-LLM'],
     category: 'ai',
     status: 'live',
-    screenshot: '/projects/shots/rolecall.webp',
+    screenshot: '/projects/shots/rolecall/overview.webp',
+    gallery: [
+      {
+        title: 'Web app',
+        kind: 'desktop',
+        screens: [
+          { src: '/projects/shots/rolecall/overview.webp', caption: 'Overview', alt: 'RoleCall overview with pipeline counts, next tasks and recent activity' },
+          { src: '/projects/shots/rolecall/application.webp', caption: 'Follow-up drafts', alt: 'RoleCall drafting a thank-you message after an interview' },
+          { src: '/projects/shots/rolecall/offers.webp', caption: 'Offer comparison', alt: 'RoleCall comparing offers side by side' },
+          { src: '/projects/shots/rolecall/contacts-dark.webp', caption: 'Contacts', alt: 'RoleCall contacts for recruiters and referrers in dark mode' },
+        ],
+      },
+      {
+        title: 'Mobile',
+        kind: 'mobile',
+        screens: [{ src: '/projects/shots/rolecall/mobile-overview.webp', caption: 'Overview', alt: 'RoleCall mobile overview' }],
+      },
+    ],
     accent: '#f43f5e',
     liveUrl: 'https://rolecall.rumptycloud.app/',
     date: 'August 2026 – Present',

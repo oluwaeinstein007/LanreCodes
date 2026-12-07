@@ -15,13 +15,17 @@ type Props = {
   total: number;
   /** Scroll progress through the whole stack (0 → 1). */
   progress: MotionValue<number>;
-  /** Stack animation only runs on large screens with motion allowed. */
+  /** Cards pin and stack while scrolling (needs a viewport tall enough to show a whole card). */
+  sticky: boolean;
+  /** Shrink-and-dim as the next card covers this one (motion allowed). */
   stacked: boolean;
 };
 
+/** Tags shown before "+N": fewer on phones so a pinned card fits on screen. */
 const MAX_TAGS = 6;
+const MAX_TAGS_MOBILE = 4;
 
-export default function FeaturedProject({ project, index, total, progress, stacked }: Props) {
+export default function FeaturedProject({ project, index, total, progress, sticky, stacked }: Props) {
   const openProject = useUI((s) => s.openProject);
   const tilt = useTilt(5);
 
@@ -32,10 +36,14 @@ export default function FeaturedProject({ project, index, total, progress, stack
   const shade = useTransform(progress, [start, Math.min(1, start + 1 / total)], [0, index === total - 1 ? 0 : 0.35]);
 
   const extra = project.tags.length - MAX_TAGS;
+  const extraMobile = project.tags.length - MAX_TAGS_MOBILE;
 
   return (
     // The wrapper is what sticks; the article inside is what scales.
-    <div className="lg:sticky" style={{ top: `calc(6.5rem + ${index * 1.25}rem)` }}>
+    <div
+      className={sticky ? 'sticky top-[calc(4.75rem+var(--i)*0.6rem)] lg:top-[calc(6.5rem+var(--i)*1.25rem)]' : undefined}
+      style={{ ['--i' as string]: index }}
+    >
       <motion.article
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -66,12 +74,12 @@ export default function FeaturedProject({ project, index, total, progress, stack
           </h3>
           <p className="font-medium mt-1.5" style={{ color: project.accent }}>{project.subtitle}</p>
           {project.role && (
-            <p className="font-mono text-xs mt-2.5" style={{ color: 'var(--text-tertiary)' }}>
+            <p className="hidden sm:block font-mono text-xs mt-2.5" style={{ color: 'var(--text-tertiary)' }}>
               <span style={{ color: 'var(--text-secondary)' }}>Role ·</span> {project.role}
             </p>
           )}
 
-          <p className="text-[0.95rem] leading-relaxed mt-5 line-clamp-4 lg:line-clamp-3" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-[0.95rem] leading-relaxed mt-4 sm:mt-5 line-clamp-3" style={{ color: 'var(--text-secondary)' }}>
             {project.description}
           </p>
 
@@ -86,12 +94,16 @@ export default function FeaturedProject({ project, index, total, progress, stack
             </ul>
           )}
 
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-5 sm:pt-6">
             <div className="flex flex-wrap gap-1.5 mb-5">
-              {project.tags.slice(0, MAX_TAGS).map((t) => (
-                <span key={t} className="chip">{t}</span>
+              {/* .chip sets its own display, so breakpoint visibility lives on a wrapper */}
+              {project.tags.slice(0, MAX_TAGS).map((t, i) => (
+                <span key={t} className={i >= MAX_TAGS_MOBILE ? 'hidden sm:inline-flex' : 'inline-flex'}>
+                  <span className="chip">{t}</span>
+                </span>
               ))}
-              {extra > 0 && <span className="chip">+{extra}</span>}
+              {extraMobile > 0 && <span className="inline-flex sm:hidden"><span className="chip">+{extraMobile}</span></span>}
+              {extra > 0 && <span className="hidden sm:inline-flex"><span className="chip">+{extra}</span></span>}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <ProjectLinks project={project} prominent />
@@ -108,7 +120,7 @@ export default function FeaturedProject({ project, index, total, progress, stack
 
         {/* Visual — tilts toward the pointer */}
         <div
-          className="tilt-stage relative order-1 lg:order-2 h-56 sm:h-80 lg:h-auto overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-l"
+          className="tilt-stage relative order-1 lg:order-2 h-52 sm:h-80 lg:h-auto overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-l"
           style={{ borderColor: 'var(--border)' }}
           onPointerMove={tilt.onPointerMove}
           onPointerLeave={tilt.onPointerLeave}
@@ -121,7 +133,7 @@ export default function FeaturedProject({ project, index, total, progress, stack
         {/* Dims a card once the next one covers it */}
         <motion.div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 pointer-events-none z-[2]"
+          className="absolute inset-0 pointer-events-none z-[2]"
           style={{ background: 'var(--bg)', opacity: stacked ? shade : 0 }}
         />
       </motion.article>

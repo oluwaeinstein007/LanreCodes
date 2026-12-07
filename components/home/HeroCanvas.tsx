@@ -35,7 +35,7 @@ function useScrollRef() {
   return ref;
 }
 
-function Scene({ lite }: { lite: boolean }) {
+function Scene({ lite, size }: { lite: boolean; size: number }) {
   const groupRef = useRef<THREE.Group>(null);
   const shellRef = useRef<THREE.Mesh>(null);
   const innerRef = useRef<THREE.Mesh>(null);
@@ -67,13 +67,13 @@ function Scene({ lite }: { lite: boolean }) {
       if (ringBRef.current) ringBRef.current.rotation.z -= delta * 0.25;
     }
     // Drift back and shrink slightly while the hero scrolls out.
-    const target = 1.55 - s * 0.35;
+    const target = size * (1 - s * 0.22);
     g.scale.setScalar(g.scale.x + (target - g.scale.x) * 0.08);
     g.position.y += (s * 0.6 - g.position.y) * 0.08;
   });
 
   return (
-    <group ref={groupRef} scale={1.55}>
+    <group ref={groupRef} scale={size}>
       {/* Liquid core */}
       <Float speed={reduceMotion ? 0 : 1.6} rotationIntensity={0.4} floatIntensity={0.6}>
         <mesh scale={0.5}>
@@ -118,7 +118,8 @@ function Scene({ lite }: { lite: boolean }) {
   );
 }
 
-export default function HeroCanvas() {
+/** `size` scales the whole scene; ~1 keeps the outer ring inside a square canvas. */
+export default function HeroCanvas({ size = 1.55 }: { size?: number }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   // Lighter geometry and resolution on phones / coarse pointers.
@@ -145,7 +146,7 @@ export default function HeroCanvas() {
         <pointLight position={[6, 6, 6]} intensity={14} />
         <pointLight position={[-6, -4, -2]} intensity={8} color="#a855f7" />
         <Suspense fallback={null}>
-          <Scene lite={lite} />
+          <Scene lite={lite} size={size} />
         </Suspense>
       </Canvas>
     </div>

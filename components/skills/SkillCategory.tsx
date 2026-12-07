@@ -6,6 +6,7 @@ import type { SkillCategory as SkillCategoryType, SkillLevel } from '@/lib/data/
 import { useSpotlight } from '@/lib/useSpotlight';
 
 const LEVEL_STEPS: Record<SkillLevel, number> = { Expert: 3, Proficient: 2, Familiar: 1 };
+const LEVEL_COLOR: Record<SkillLevel, string> = { Expert: 'var(--accent)', Proficient: 'color-mix(in srgb, #10b981 80%, var(--text-primary))', Familiar: 'var(--text-tertiary)' };
 
 const ICONS: Record<string, typeof Code2> = {
   'Languages & Frameworks': Code2,
@@ -58,10 +59,15 @@ export default function SkillCategory({ category, delay = 0, highlight }: Props)
                 <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                   {skill.name}
                 </span>
-                <span className="level-dots shrink-0" title={skill.level} aria-label={skill.level}>
-                  {[1, 2, 3].map((n) => (
-                    <i key={n} className={n <= steps ? 'on' : undefined} />
-                  ))}
+                <span className="flex items-center gap-2.5 shrink-0">
+                  <span className="font-mono text-[0.68rem]" style={{ color: LEVEL_COLOR[skill.level] }}>
+                    {skill.level}
+                  </span>
+                  <span className="level-dots" aria-hidden="true">
+                    {[1, 2, 3].map((n) => (
+                      <i key={n} className={n <= steps ? 'on' : undefined} />
+                    ))}
+                  </span>
                 </span>
               </li>
             );
