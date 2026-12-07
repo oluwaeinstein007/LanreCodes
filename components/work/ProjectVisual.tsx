@@ -33,9 +33,64 @@ function Backdrop({ accent }: { accent: string }) {
  * real screenshot in a browser frame → designed SVG → generated brand-colour cover.
  * Inside a `.tilt-stage`, the `.tilt-target` frame follows the pointer in 3D.
  */
+/** Screenshot that follows the site theme when a light-mode capture exists. */
+function Shot({ project }: { project: Project }) {
+  const { screenshot, screenshotLight, title } = project;
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={screenshot}
+        alt={`${title} screenshot`}
+        loading="lazy"
+        decoding="async"
+        className={`w-full block ${screenshotLight ? 'shot-dark' : ''}`}
+      />
+      {screenshotLight && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={screenshotLight} alt={`${title} screenshot`} loading="lazy" decoding="async" className="w-full shot-light" />
+      )}
+    </>
+  );
+}
+
+/** A plain phone slab around a mobile screen. */
+export function Phone({ src, alt, className = '', glow }: { src: string; alt: string; className?: string; glow?: string }) {
+  return (
+    <div className={`phone ${className}`} style={glow ? { ['--frame-glow' as string]: glow } : undefined}>
+      <div className="phone-body">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Cover art for a project, in order of preference:
+ * real screenshot in a browser frame (with phones either side when the product has apps)
+ * → designed SVG → generated brand-colour cover.
+ * Inside a `.tilt-stage`, the `.tilt-target` frame follows the pointer in 3D.
+ */
 export default function ProjectVisual({ project, className = '', variant = 'card' }: Props) {
-  const { screenshot, image, accent, title, category } = project;
+  const { screenshot, image, accent, title, category, devices } = project;
   const isCard = variant === 'card';
+
+  if (screenshot && devices && !isCard) {
+    return (
+      <div className={`relative w-full h-full flex items-center justify-center overflow-hidden px-5 pt-5 pb-10 sm:px-8 sm:pt-8 sm:pb-14 ${className}`}>
+        <Backdrop accent={accent} />
+        <div className="tilt-target device-stack relative w-[74%] sm:w-[76%] lg:w-[82%] max-w-[34rem]">
+          <div className="browser relative" style={{ ['--frame-glow' as string]: `${accent}66` }}>
+            <div className="browser-bar"><i /><i /><i /></div>
+            <Shot project={project} />
+          </div>
+          <Phone src={devices[0]} alt={`${title} passenger app`} glow={`${accent}55`} className="device-pop absolute w-[22%] -left-[8%] -bottom-[14%] -rotate-3" />
+          <Phone src={devices[1]} alt={`${title} driver app`} glow={`${accent}55`} className="device-pop absolute w-[22%] -right-[8%] -bottom-[14%] rotate-3" />
+        </div>
+      </div>
+    );
+  }
 
   if (screenshot) {
     return (
@@ -48,8 +103,7 @@ export default function ProjectVisual({ project, className = '', variant = 'card
           style={{ ['--frame-glow' as string]: `${accent}66` }}
         >
           <div className="browser-bar"><i /><i /><i /></div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={screenshot} alt={`${title} screenshot`} loading="lazy" decoding="async" className="w-full block" />
+          <Shot project={project} />
         </div>
       </div>
     );

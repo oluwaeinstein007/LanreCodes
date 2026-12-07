@@ -29,7 +29,7 @@ const person = {
   sameAs: [SOCIAL.github.href, SOCIAL.linkedin.href, SOCIAL.x.href],
   worksFor: timeline
     .filter((t) => t.current)
-    .map((t) => ({ '@type': 'Organization', name: t.company, ...(t.company === 'Anthyx' ? { url: 'https://useanthyx.com' } : {}) })),
+    .map((t) => ({ '@type': 'Organization', name: t.company, ...(t.url ? { url: t.url } : {}) })),
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
   nationality: { '@type': 'Country', name: 'Nigeria' },
 };

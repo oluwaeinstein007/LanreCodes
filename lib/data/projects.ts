@@ -2,6 +2,11 @@ export type ProjectCategory = 'ai' | 'product' | 'open-source' | 'api';
 
 export type ProjectStatus = 'live' | 'building' | 'shipped' | 'open-source';
 
+export type Screen = { src: string; alt: string; caption: string };
+
+/** A set of product screens shown in the case-study gallery. */
+export type ScreenGroup = { title: string; kind: 'desktop' | 'mobile'; screens: Screen[] };
+
 export type Project = {
   id: string;
   title: string;
@@ -19,6 +24,12 @@ export type Project = {
   image?: string;
   /** Real product screenshot, shown inside a browser frame. */
   screenshot?: string;
+  /** Light-mode version of `screenshot`, swapped in when the site is in light theme. */
+  screenshotLight?: string;
+  /** Two phone screens floated either side of the browser frame on the cover. */
+  devices?: [string, string];
+  /** Product screens grouped by app, shown in the case-study modal. */
+  gallery?: ScreenGroup[];
   /** Per-project brand colour used for glows, badges and the generated cover. */
   accent: string;
   liveUrl?: string;
@@ -69,7 +80,38 @@ export const projects: Project[] = [
     tags: ['Laravel 13', 'PHP 8.5', 'PostgreSQL', 'Redis', 'Reverb', 'Flutter', 'Next.js', 'Paystack', 'CI/CD'],
     category: 'product',
     status: 'live',
-    image: '/projects/etigo.svg',
+    screenshot: '/projects/shots/etigo/admin-dark.webp',
+    screenshotLight: '/projects/shots/etigo/admin-light.webp',
+    devices: ['/projects/shots/etigo/rider-choose.webp', '/projects/shots/etigo/driver-offline.webp'],
+    gallery: [
+      {
+        title: 'Operator dashboard',
+        kind: 'desktop',
+        screens: [
+          { src: '/projects/shots/etigo/admin-dark.webp', alt: 'E-TiGO admin overview in dark mode with live Lagos operations map', caption: 'Overview — dark' },
+          { src: '/projects/shots/etigo/admin-light.webp', alt: 'E-TiGO admin overview in light mode with KPIs and attention queue', caption: 'Overview — light' },
+        ],
+      },
+      {
+        title: 'Passenger app',
+        kind: 'mobile',
+        screens: [
+          { src: '/projects/shots/etigo/rider-home.webp', alt: 'E-TiGO passenger home screen with destination search and CO2 saved', caption: 'Where to?' },
+          { src: '/projects/shots/etigo/rider-who.webp', alt: 'E-TiGO booking for yourself or someone else', caption: 'Book for someone' },
+          { src: '/projects/shots/etigo/rider-choose.webp', alt: 'E-TiGO ride tier selection with upfront fares', caption: 'Upfront fares' },
+          { src: '/projects/shots/etigo/rider-finding.webp', alt: 'E-TiGO matching the passenger with the nearest electric driver', caption: 'Matching a driver' },
+        ],
+      },
+      {
+        title: 'Driver app',
+        kind: 'mobile',
+        screens: [
+          { src: '/projects/shots/etigo/driver-offline.webp', alt: 'E-TiGO driver app offline with the GO button', caption: 'Go online' },
+          { src: '/projects/shots/etigo/driver-online.webp', alt: 'E-TiGO driver app online with a high-demand surge hint', caption: 'Demand hints' },
+          { src: '/projects/shots/etigo/driver-account.webp', alt: 'E-TiGO driver account with wallet, documents, compliance and EV charging tools', caption: 'Driver tools' },
+        ],
+      },
+    ],
     accent: '#22c55e',
     liveUrl: 'https://www.etigorides.com',
     featured: true,
