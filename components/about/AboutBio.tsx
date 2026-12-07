@@ -64,18 +64,17 @@ export default function AboutBio() {
       {/* Text */}
       <div className="space-y-6">
         {[
-          `I'm Sanni Olanrewaju — known as Lanre — an engineering lead, CTO and AI engineer
-          with over 6 years of experience building scalable, production-grade products across
-          fintech, mobility, travel, and emerging technology.`,
-          `My journey started with Engineering Physics at Obafemi Awolowo University — a foundation
-          that taught me to think in systems, reason under uncertainty, and build with precision.
-          That mindset shows up in how I architect software: principled, measurable, and built to scale.`,
-          `Today I'm building Anthyx, an AI-powered brand workspace, as Founder & CEO, and serve as CTO
-          at Travel Avatar. Most recently I led engineering on contract at E-TiGO, an electric ride-hailing
-          platform, where I designed the backend and the entire infrastructure and guided the mobile and
-          web teams through to launch.
-          On the side I ship open-source AI products — nVestPadi, Anfani, RoleCall, VEKTOR — and MCP
-          packages on npm. I believe technology should move people, not just process data.`,
+          `I'm Sanni Olanrewaju — Lanre to most people. I'm an engineering lead, CTO and AI engineer
+          with 7+ years of building production software across fintech, mobility, travel and AI.`,
+          `I trained in Engineering Physics at Obafemi Awolowo University, which taught me to think in
+          systems and reason under uncertainty. I still build that way: start from first principles,
+          make it measurable, and design for the load you'll have next year — not just today.`,
+          `Today I'm Founder & CEO of Anthyx, an AI workspace that runs a brand's marketing end to end,
+          and CTO at Travel Avatar. Most recently I led engineering on contract at E-TiGO, an electric
+          ride-hailing platform: I designed its backend and infrastructure and took the mobile and web
+          teams through launch.`,
+          `Outside of that I ship open-source AI products — nVestPadi, Anfani, RoleCall, VEKTOR — and MCP
+          packages on npm. The thread through all of it: technology should move people, not just process data.`,
         ].map((para, i) => (
           <motion.p
             key={i}

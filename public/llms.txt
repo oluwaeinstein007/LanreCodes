@@ -1,6 +1,6 @@
 # Lanre Sanni (Sanni Olanrewaju)
 
-> Engineering Lead, CTO and AI Engineer based in Lagos, Nigeria. 6+ years building fintech, mobility, travel and AI products — multi-agent LLM systems, realtime platforms, payment ledgers — and leading the teams that ship them. Founder & CEO of Anthyx; CTO at Travel Avatar; led engineering (contract) at E-TiGO.
+> Engineering Lead, CTO and AI Engineer based in Lagos, Nigeria. 7+ years building fintech, mobility, travel and AI products — multi-agent LLM systems, realtime platforms, payment ledgers — and leading the teams that ship them. Founder & CEO of Anthyx; CTO at Travel Avatar; led engineering (contract) at E-TiGO.
 
 ## Pages
 - [Home / portfolio](https://lanre-codes.vercel.app/): about, experience, case studies, skills, contact

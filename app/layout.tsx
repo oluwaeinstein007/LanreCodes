@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     template: '%s | Lanre Sanni',
   },
   description:
-    'Sanni Olanrewaju (Lanre) — Engineering Lead, CTO & AI Engineer in Lagos. 6+ years building fintech, mobility and AI products: multi-agent LLM systems, realtime platforms and the teams behind them.',
+    'Sanni Olanrewaju (Lanre) — Engineering Lead, CTO & AI Engineer in Lagos. 7+ years building fintech, mobility and AI products: multi-agent LLM systems, realtime platforms and the teams behind them.',
   keywords: [
     'Lanre Sanni',
     'Sanni Olanrewaju',

@@ -29,7 +29,7 @@ export const resume = {
   ],
 
   summary:
-    'Engineering leader and AI engineer with 6+ years designing, building and scaling production systems across fintech, mobility, travel and AI. Founder of Anthyx, an AI marketing workspace, and CTO at Travel Avatar; most recently led engineering on contract at E-TiGO, an electric ride-hailing platform, designing and building its entire backend and infrastructure. Strongest where architecture meets delivery: payments and ledgers, realtime systems, cloud infrastructure, and shipping LLM agents, RAG pipelines and MCP servers to production — while hiring, mentoring and setting the standards that let teams ship reliably.',
+    'Engineering leader and AI engineer with 7+ years designing, building and scaling production systems across fintech, mobility, travel and AI. Founder of Anthyx, an AI marketing workspace, and CTO at Travel Avatar; most recently led engineering on contract at E-TiGO, an electric ride-hailing platform, designing and building its entire backend and infrastructure. Strongest where architecture meets delivery: payments and ledgers, realtime systems, cloud infrastructure, and shipping LLM agents, RAG pipelines and MCP servers to production — while hiring, mentoring and setting the standards that let teams ship reliably.',
 
   highlights: [
     'Built a four-agent AI pipeline publishing natively to 23 platforms, as a solo founder.',
