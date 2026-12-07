@@ -18,7 +18,7 @@ const person = {
   email: `mailto:${SOCIAL.email.handle}`,
   jobTitle: ['Engineering Lead', 'Chief Technology Officer', 'AI Engineer'],
   description:
-    'Engineering Lead, CTO and AI Engineer with 6+ years building scalable products across fintech, mobility, travel and AI. Founder of Anthyx.',
+    'Engineering Lead, CTO and AI Engineer with 7+ years building scalable products across fintech, mobility, travel and AI. Founder of Anthyx.',
   knowsAbout: [
     'Artificial Intelligence', 'Large Language Models', 'AI Agents', 'Multi-Agent Systems', 'Retrieval-Augmented Generation',
     'Model Context Protocol', 'Software Architecture', 'Cloud Infrastructure', 'Fintech', 'Ride-Hailing Platforms',

@@ -149,9 +149,9 @@ export default function HeroSection() {
           </motion.p>
 
           <motion.p {...fadeUp(0.8)} className="text-[0.95rem] sm:text-base max-w-xl mb-9 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            6+ years shipping products across fintech, mobility, travel and AI — from payment ledgers and
-            realtime dispatch to multi-agent LLM pipelines. I design the architecture, build the core, and
-            grow the teams that keep it running.
+            7+ years shipping fintech, mobility, travel and AI products — from payment ledgers and realtime
+            dispatch to multi-agent LLM pipelines. I design the architecture, write the core, and build the
+            teams that keep it running.
           </motion.p>
 
           {/* CTAs */}

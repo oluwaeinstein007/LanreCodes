@@ -41,7 +41,7 @@ const WELCOME: Line[] = [
   line('out', 'Type `help` to see what I can do. Try `open anthyx` or `accent violet`.'),
   line('in', 'whoami'),
   line('accent', 'Sanni Olanrewaju (Lanre) — Engineering Lead · CTO · AI Engineer'),
-  line('out', '6+ years across fintech, mobility, travel and AI. Lagos, Nigeria (WAT).'),
+  line('out', '7+ years across fintech, mobility, travel and AI. Lagos, Nigeria (WAT).'),
   line('in', 'now'),
   line('out', '▹ Founder & CEO @ Anthyx'),
   line('out', '▹ Chief Technology Officer @ Travel Avatar'),
@@ -81,7 +81,7 @@ export default function Terminal() {
       case 'whoami':
         return [
           line('accent', 'Sanni Olanrewaju (Lanre) — Engineering Lead · CTO · AI Engineer'),
-          line('out', '6+ years across fintech, mobility, travel and AI. Lagos, Nigeria (WAT).'),
+          line('out', '7+ years across fintech, mobility, travel and AI. Lagos, Nigeria (WAT).'),
         ];
       case 'now':
         return timeline.filter((t) => t.current).map((t) => line('out', `▹ ${t.role} @ ${t.company}`));

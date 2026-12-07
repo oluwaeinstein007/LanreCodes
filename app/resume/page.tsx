@@ -7,11 +7,11 @@ import './resume.css';
 export const metadata: Metadata = {
   title: 'Resume',
   description:
-    'Resume of Sanni Olanrewaju (Lanre) — Engineering Lead, CTO and AI Engineer with 6+ years across fintech, mobility, travel and AI.',
+    'Resume of Sanni Olanrewaju (Lanre) — Engineering Lead, CTO and AI Engineer with 7+ years across fintech, mobility, travel and AI.',
   alternates: { canonical: '/resume' },
   openGraph: {
     title: 'Resume — Sanni Olanrewaju (Lanre)',
-    description: 'Engineering Lead, CTO and AI Engineer — 6+ years across fintech, mobility, travel and AI.',
+    description: 'Engineering Lead, CTO and AI Engineer — 7+ years across fintech, mobility, travel and AI.',
     url: `${BASE_URL}/resume`,
     type: 'profile',
   },

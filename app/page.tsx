@@ -38,7 +38,7 @@ export default function HomePage() {
             index="01"
             label="Who I am"
             title="Engineer, leader, builder."
-            subtitle="Obsessed with systems that scale — and the teams that ship them."
+            subtitle="I care about two things: systems that hold up at scale, and the teams that ship them."
           />
           <AboutBio />
           <div className="mt-20 lg:mt-24 max-w-4xl mx-auto">
@@ -50,7 +50,7 @@ export default function HomePage() {
               index="02"
               label="Career path"
               title="Experience"
-              subtitle="From backend engineer to leading engineering teams and founding my own product."
+              subtitle="7+ years, from backend engineer to engineering lead, CTO and founder."
             />
             <Timeline />
           </div>
@@ -60,7 +60,7 @@ export default function HomePage() {
               index="03"
               label="Public speaking"
               title="On stage"
-              subtitle="Sharing knowledge across AI, fintech, and startup tech."
+              subtitle="Talks, panels and cohort sessions on AI, fintech and building startup infrastructure."
             />
             <SpeakingSection />
           </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
             index="04"
             label="Selected work"
             title="Things I've built and led."
-            subtitle="Production platforms, AI agents, and open-source tools — from ride-hailing infrastructure to multi-agent systems."
+            subtitle="Production platforms, AI agents and open-source tools — from ride-hailing infrastructure to multi-agent marketing systems."
           />
           <ProjectGrid />
         </div>
@@ -87,7 +87,7 @@ export default function HomePage() {
             index="05"
             label="My toolbox"
             title="Skills & stack"
-            subtitle="Languages, frameworks, AI tools, and cloud infrastructure I work with daily."
+            subtitle="The tools I reach for in production — rated honestly, from expert to still learning."
           />
           <div
             className="mb-12 md:mb-16 rounded-3xl overflow-hidden"
@@ -119,7 +119,7 @@ export default function HomePage() {
             index="07"
             label="Get in touch"
             title="Let's build something together."
-            subtitle="Have a role, a project, or an idea? I'd love to hear from you."
+            subtitle="Hiring an engineering leader, need a CTO's second opinion, or building with AI? Tell me what you're working on."
           />
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14">
             <ContactForm />

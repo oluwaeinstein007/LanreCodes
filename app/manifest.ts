@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     short_name: 'Lanre Sanni',
     description:
-      'Strategic CTO and AI Engineer with 6+ years building scalable products across fintech, travel, and emerging technology.',
+      'Strategic CTO and AI Engineer with 7+ years building scalable products across fintech, travel, and emerging technology.',
     start_url: '/',
     display: 'standalone',
     background_color: '#09090d',

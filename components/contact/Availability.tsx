@@ -30,7 +30,7 @@ export default function Availability() {
         </div>
         <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--text-secondary)' }}>
           Open to engineering leadership roles, CTO advisory, AI engineering contracts and speaking
-          engagements. I usually reply within 24–48 hours.
+          invitations. Expect a reply within 24–48 hours.
         </p>
 
         <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 mb-4" style={{ background: 'var(--surface-2)' }}>
