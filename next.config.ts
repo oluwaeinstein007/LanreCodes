@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
 
-const BASE_URL = 'https://lanre-codes.vercel.app';
-
 const securityHeaders = [
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -25,10 +23,9 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/(.*)',
-        headers: [
-          ...securityHeaders,
-          { key: 'Link', value: `<${BASE_URL}>; rel="canonical"` },
-        ],
+        // No global canonical header here: it pointed every route (e.g. /resume) at the home page.
+        // Each page declares its own canonical via metadata.alternates.
+        headers: securityHeaders,
       },
       {
         source: '/(.*)\\.(jpg|jpeg|png|svg|webp|avif|ico|gif)',

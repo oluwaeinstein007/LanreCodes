@@ -39,7 +39,7 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
 
 export default function StatCounter() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-16 lg:mt-20">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:h-full">
       {stats.map((s, i) => (
         <motion.div
           key={s.label}
@@ -47,7 +47,7 @@ export default function StatCounter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
-          className="card p-5 sm:p-6"
+          className="card p-5 sm:p-6 flex flex-col justify-between min-h-[8.5rem] sm:min-h-[10rem]"
           style={{ borderRadius: '1.25rem' }}
         >
           <p className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-2 gradient-text card-content">

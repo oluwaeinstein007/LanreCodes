@@ -4,6 +4,7 @@ import TechMarquee from '@/components/home/TechMarquee';
 import SectionHeading from '@/components/ui/SectionHeading';
 import AboutBio from '@/components/about/AboutBio';
 import StatCounter from '@/components/about/StatCounter';
+import Terminal from '@/components/about/Terminal';
 import Timeline from '@/components/about/Timeline';
 import SpeakingSection from '@/components/about/SpeakingSection';
 import ProjectGrid from '@/components/work/ProjectGrid';
@@ -12,6 +13,7 @@ import SkillsGrid from '@/components/skills/SkillsGrid';
 import ContactForm from '@/components/contact/ContactForm';
 import SocialLinks from '@/components/contact/SocialLinks';
 import Availability from '@/components/contact/Availability';
+import { homeJsonLd, jsonLdScript } from '@/lib/seo';
 
 /* Tailwind utilities (not a custom class) so centering and padding never depend on extra CSS. */
 const INNER = 'w-full max-w-6xl mx-auto px-[clamp(1.25rem,5vw,3rem)] py-[clamp(4.5rem,10vw,7rem)]';
@@ -19,6 +21,7 @@ const INNER = 'w-full max-w-6xl mx-auto px-[clamp(1.25rem,5vw,3rem)] py-[clamp(4
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(homeJsonLd())} />
       <ParticleBackgroundClient />
 
       {/* ── Hero ── */}
@@ -38,7 +41,10 @@ export default function HomePage() {
             subtitle="Obsessed with systems that scale — and the teams that ship them."
           />
           <AboutBio />
-          <StatCounter />
+          <div className="mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-stretch">
+            <StatCounter />
+            <Terminal />
+          </div>
 
           <div id="experience" className="mt-24 md:mt-32 scroll-mt-24">
             <SectionHeading

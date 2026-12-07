@@ -1,0 +1,30 @@
+# Lanre Sanni (Sanni Olanrewaju)
+
+> Engineering Lead, CTO and AI Engineer based in Lagos, Nigeria. 6+ years building fintech, mobility, travel and AI products — multi-agent LLM systems, realtime platforms, payment ledgers — and leading the teams that ship them. Founder & CEO of Anthyx; CTO at Travel Avatar; led engineering (contract) at E-TiGO.
+
+## Pages
+- [Home / portfolio](https://lanre-codes.vercel.app/): about, experience, case studies, skills, contact
+- [Resume](https://lanre-codes.vercel.app/resume): full resume (PDF at /cv/Sanni_Olanrewaju_Resume.pdf)
+
+## Projects
+- [Anthyx](https://useanthyx.com) — AI Branding & Marketing Workspace. One workspace that replaces the fragmented marketing stack. A four-agent AI pipeline — Strategist, Copywriter, Reviewer, Publisher — keeps brand voice consistent while publishing natively across 23 platforms, alongside CRM, approvals, competitive intelligence, ads and analytics.
+- [E-TiGO](https://www.etigorides.com) — Electric Ride-Hailing Platform. An electric-vehicle ride-hailing platform for Nigeria — passenger and driver apps, an operator admin dashboard, and the realtime backend underneath. On a build contract, I led the engineering team and designed and built the entire backend and cloud infrastructure.
+- [VEKTOR](https://github.com/oluwaeinstein007/vektor-backend) — Real-Time Sensor Fusion & Decision Support. A seven-repo polyrepo platform that ingests camera, GPS and AIS feeds, fuses them into one live geospatial picture, and uses RAG + an LLM to generate ranked courses of action — from cloud core down to a Jetson edge node that works offline.
+- [nVestPadi](https://nvestpadi.rumptycloud.app/app) — AI Research Desk for NGX, US Stocks & Crypto. Open-source research desk for Nigerian (NGX) stocks, US stocks and crypto: plain-English technical reports, buy/sell signals with a public track record, portfolio and dividends, alerts and daily digests on Telegram, Discord and email, and an AI analyst that cites its sources.
+- àǹfààní — Funding Copilot for African Founders & NGOs. Finds open grants, prizes and accelerators, gives honest eligibility verdicts with the funder’s own wording, makes missing a deadline close to impossible, and drafts and scores applications against the funder’s published rubric.
+- [RoleCall](https://rolecall.rumptycloud.app/) — Your AI Career Copilot. Self-hosted, human-in-the-loop job-search copilot: crawls the boards you pick, scores every posting against your real experience, tailors a resume and cover letter per role, applies only where it’s safe, and coaches you through interviews and offers.
+- PermitoAI — AI Safety & Compliance Agent. AI-powered Electronic Permit-to-Work system for Nigerian oil and gas operations: multi-agent risk assessment, compliance checking, SIMOP management, predictive scheduling, hazard suggestion and intelligent routing for safety-critical workflows.
+- [PharmAssist](https://github.com/oluwaeinstein007/PharmAssist) — AI Pharmacy Agent for MedPlus. Pharmaceutical search agent built for MedPlus. Embeddings and vector search power intelligent drug-information retrieval and query resolution for users and pharmacy staff.
+- [MegaMind](https://github.com/oluwaeinstein007/MegaMind) — MCP Ingestion & Semantic Search Server. A TypeScript MCP server that crawls web pages, parses PDF/DOCX/XLSX and RSS feeds, chunks text intelligently, embeds it with OpenAI or Gemini, and serves hybrid retrieval from SQLite + Qdrant to AI applications.
+- [social-mcp](https://github.com/oluwaeinstein007/social-mcp) — MCP Server on npm. Published on npm (v2.14): lets AI agents post, reply and manage interactions across Telegram, X, Discord, WhatsApp, Instagram, LinkedIn, Reddit, Threads, TikTok, email and more.
+- [MAI_ISHA](https://github.com/oluwaeinstein007/maiisha) — Fashion & Beauty E-Commerce. E-commerce platform with a Laravel 13 API (auth, catalogue, cart, checkout, orders, admin) and a Next.js storefront and admin dashboard, shipped as a Dockerised stack.
+- [AdNinja](https://github.com/oluwaeinstein007/AdNinja) — Multi-Platform Ads API. An advert API for distributing paid ads — in any currency — across multiple platforms and countries.
+- [TravelMind](https://github.com/oluwaeinstein007/TravelMind) — AI Travel Agent. Conversational AI travel agent for end-to-end itinerary planning and recommendations, powered by LLM reasoning and real-time information retrieval.
+- [SiteProx GIS API](https://github.com/oluwaeinstein007/SiteProx-GIS-API) — Optimal-Site Distance Engine. GIS API computing optimal origin-to-destination distances across n×m location matrices with Google Distance Matrix — for industrial site selection and logistics.
+- [KeyPal Vault](https://github.com/oluwaeinstein007/KeyPalVault) — Open-Source Secrets Manager. Collaborative secrets API for team sharing of website passwords, environment variables and file secrets, with role-based Super Admin and Admin controls.
+
+## Contact
+- Email: slanre26@gmail.com
+- GitHub: https://github.com/oluwaeinstein007
+- LinkedIn: https://www.linkedin.com/in/lanre-codes
+- X: https://x.com/lanrecodes

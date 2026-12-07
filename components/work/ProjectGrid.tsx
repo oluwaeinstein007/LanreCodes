@@ -1,51 +1,78 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
+import { ChevronDown, MoveRight } from 'lucide-react';
 import FilterTabs, { type FilterValue } from './FilterTabs';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
 import ProjectModal from './ProjectModal';
 import { projects } from '@/lib/data/projects';
+import { useMediaQuery } from '@/lib/useMediaQuery';
+import { useReduceMotionStore } from '@/lib/useReduceMotion';
 
 const featured = projects.filter((p) => p.featured);
-const others = projects.filter((p) => !p.featured);
 
 const counts: Record<FilterValue, number> = {
-  all: others.length,
+  all: projects.length,
   ai: projects.filter((p) => p.category === 'ai').length,
   product: projects.filter((p) => p.category === 'product').length,
   'open-source': projects.filter((p) => p.category === 'open-source').length,
   api: projects.filter((p) => p.category === 'api').length,
 };
 
+/** Cards shown on desktop before "Show all" (mobile swipes through everything). */
+const INITIAL = 6;
+
 export default function ProjectGrid() {
   const [filter, setFilter] = useState<FilterValue>('all');
-  const shown = filter === 'all' ? others : projects.filter((p) => p.category === filter);
+  const [expanded, setExpanded] = useState(false);
+  const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+  const hiddenCount = Math.max(0, shown.length - INITIAL);
+
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const { reduceMotion } = useReduceMotionStore();
+  const stacked = isDesktop && !reduceMotion;
 
   return (
     <div>
-      {/* Case studies */}
-      <div className="space-y-8 md:space-y-10 mb-20">
+      {/* Case studies — stack on scroll (desktop) */}
+      <div ref={stackRef} className="relative space-y-6 lg:space-y-[14vh] mb-24 md:mb-32">
         {featured.map((p, i) => (
-          <FeaturedProject key={p.id} project={p} index={i} />
+          <FeaturedProject key={p.id} project={p} index={i} total={featured.length} progress={scrollYProgress} stacked={stacked} />
         ))}
       </div>
 
-      {/* More work */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+      {/* All work */}
+      <div className="flex flex-col gap-6 mb-8">
         <div>
-          <p className="eyebrow mb-3">More work</p>
-          <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            Agents, APIs &amp; open source
+          <p className="eyebrow mb-3">All work</p>
+          <h3 className="font-display text-2xl md:text-4xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+            Products, agents, APIs &amp; open source
           </h3>
+          <p className="mt-2 text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
+            {projects.length} projects · tap any card for the full story.
+          </p>
         </div>
-        <FilterTabs active={filter} onChange={setFilter} counts={counts} />
+        <FilterTabs
+          active={filter}
+          onChange={(v) => {
+            setFilter(v);
+            setExpanded(false);
+          }}
+          counts={counts}
+        />
       </div>
 
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {/* Swipe carousel below md, grid above */}
+      <motion.div
+        layout
+        className="work-rail flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0"
+      >
         <AnimatePresence mode="popLayout">
-          {shown.map((p) => (
+          {shown.map((p, i) => (
             <motion.div
               key={p.id}
               layout
@@ -53,12 +80,31 @@ export default function ProjectGrid() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.3 }}
+              className={`w-[84%] sm:w-[60%] md:w-auto shrink-0 snap-start ${!expanded && i >= INITIAL ? 'md:hidden' : ''}`}
             >
               <ProjectCard project={p} />
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <p className="md:hidden mt-4 flex items-center justify-center gap-2 font-mono text-[0.7rem]" style={{ color: 'var(--text-tertiary)' }}>
+        Swipe for more <MoveRight size={13} />
+      </p>
+
+      {hiddenCount > 0 && (
+        <div className="hidden md:flex justify-center mt-10">
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-sm font-medium transition-colors hover:border-[var(--accent)]"
+            style={{ background: 'var(--surface)', border: '1px solid var(--border-hover)', color: 'var(--text-primary)' }}
+          >
+            {expanded ? 'Show fewer' : `Show all ${shown.length} projects`}
+            <ChevronDown size={16} style={{ transform: expanded ? 'rotate(180deg)' : undefined, transition: 'transform .3s' }} />
+          </button>
+        </div>
+      )}
 
       <ProjectModal />
     </div>
