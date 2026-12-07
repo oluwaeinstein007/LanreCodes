@@ -243,8 +243,10 @@ section[id] {
   --surface-3: #e4e2dc;
 }
 
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
+/* Longhand on purpose: the `text-wrap` shorthand also resets text-wrap-mode, which beat
+   Tailwind's `truncate` (white-space: nowrap) on every <p> because this CSS is unlayered. */
+h1, h2, h3 { text-wrap-style: balance; }
+p { text-wrap-style: pretty; }
 
 /* Eyebrow label: "01 — About" */
 .eyebrow {
@@ -633,6 +635,33 @@ p { text-wrap: pretty; }
 }
 @keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
+/* ─── Scale the Stack game stage ─── */
+.stack-stage {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+}
+.stack-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* ─── Brand mark (components/ui/Logo.tsx) ─── */
+.logo-mark {
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklch, var(--accent), #7c3aed 60%));
+  box-shadow: 0 6px 18px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.4s var(--ease-out);
+}
+.logo-dot { transform-box: fill-box; transform-origin: center; transition: transform 0.45s var(--ease-out); }
+.group\/logo:hover .logo-mark { transform: rotate(-6deg) scale(1.04); }
+.group\/logo:hover .logo-dot { transform: translate(-3px, -6px) scale(1.15); }
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
@@ -641,6 +670,7 @@ p { text-wrap: pretty; }
   .orbit-dot::before, .term-caret, .hero-chip { animation: none; }
   .level-dots i.on::after { transition: none; }
   .tilt, .tilt-stage .tilt-target, .device-pop { transform: none !important; }
+  .logo-mark, .logo-dot { transition: none; }
   html { scroll-behavior: auto; }
 }
 

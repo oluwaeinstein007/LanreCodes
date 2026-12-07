@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
 import {
   ArrowRight, Briefcase, Code2, Copy, CornerDownLeft, Download, FileText, FolderGit2,
-  Github, Home, Linkedin, Mail, Palette, Search, SunMoon, Twitter, User, Wrench,
+  Gamepad2, Github, Home, Linkedin, Mail, Palette, Search, SunMoon, Twitter, User, Wrench,
 } from 'lucide-react';
 import { useUI, copyEmail, RESUME_PDF } from '@/lib/useUI';
 import { scrollToSection } from '@/lib/scrollToSection';
@@ -77,6 +77,7 @@ function PaletteDialog() {
       { id: 'nav-exp', group: 'Navigate', label: 'Experience', icon: Briefcase, keywords: 'career jobs timeline', run: go('experience') },
       { id: 'nav-work', group: 'Navigate', label: 'Work', icon: FolderGit2, keywords: 'projects portfolio', run: go('work') },
       { id: 'nav-skills', group: 'Navigate', label: 'Skills', icon: Wrench, keywords: 'stack tools', run: go('skills') },
+      { id: 'nav-play', group: 'Navigate', label: 'Play: Scale the Stack', icon: Gamepad2, keywords: 'game fun 3d stack break', run: go('play') },
       { id: 'nav-contact', group: 'Navigate', label: 'Contact', icon: Mail, keywords: 'hire message', run: go('contact') },
       ...projects.map<Command>((p) => ({
         id: `project-${p.id}`,

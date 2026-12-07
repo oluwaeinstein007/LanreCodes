@@ -10,6 +10,16 @@ import { FONT_SIZES, useFontSize } from '@/lib/useFontSize';
 
 export default function SettingsPanel() {
   const [open, setOpen] = useState(false);
+  // Hidden over the hero (where it sat on top of the stats on phones); appears once you scroll.
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.6 || window.location.pathname !== '/');
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const showFab = pastHero || open;
   const { resolvedTheme: theme, setTheme } = useTheme();
   const { accent, setAccent } = useAccentColor();
   const { reduceMotion, toggleReduceMotion } = useReduceMotionStore();
@@ -28,7 +38,14 @@ export default function SettingsPanel() {
       <motion.button
         onClick={() => setOpen((v) => !v)}
         className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-lg print:hidden"
-        style={{ background: 'var(--accent)', color: '#fff', boxShadow: '0 8px 30px -6px var(--accent-glow)' }}
+        style={{
+          background: 'var(--accent)',
+          color: '#fff',
+          boxShadow: '0 8px 30px -6px var(--accent-glow)',
+          visibility: showFab ? 'visible' : 'hidden',
+        }}
+        initial={false}
+        animate={{ opacity: showFab ? 1 : 0, scale: showFab ? 1 : 0.6 }}
         whileHover={{ scale: 1.08, rotate: 45 }}
         whileTap={{ scale: 0.95 }}
         aria-label={open ? 'Close preferences' : 'Open preferences'}

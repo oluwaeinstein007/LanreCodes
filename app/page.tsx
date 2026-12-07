@@ -9,6 +9,7 @@ import SpeakingSection from '@/components/about/SpeakingSection';
 import ProjectGrid from '@/components/work/ProjectGrid';
 import SkillsGlobeClient from '@/components/skills/SkillsGlobeClient';
 import SkillsGrid from '@/components/skills/SkillsGrid';
+import StackGameClient from '@/components/play/StackGameClient';
 import ContactForm from '@/components/contact/ContactForm';
 import SocialLinks from '@/components/contact/SocialLinks';
 import Availability from '@/components/contact/Availability';
@@ -98,11 +99,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Contact ── */}
-      <section id="contact" aria-label="Contact Lanre Sanni" className="relative" style={{ background: 'var(--bg)' }}>
+      {/* ── Play ── */}
+      <section id="play" aria-label="Scale the Stack — a mini game" className="relative" style={{ background: 'var(--bg)' }}>
         <div className={INNER}>
           <SectionHeading
             index="06"
+            label="Take a break"
+            title="Scale the stack."
+            subtitle="A tiny 3D game about what I do all day: stack services on top of each other without letting the system topple."
+          />
+          <StackGameClient />
+        </div>
+      </section>
+
+      {/* ── Contact ── */}
+      <section id="contact" aria-label="Contact Lanre Sanni" className="relative" style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
+        <div className={INNER}>
+          <SectionHeading
+            index="07"
             label="Get in touch"
             title="Let's build something together."
             subtitle="Have a role, a project, or an idea? I'd love to hear from you."

@@ -27,10 +27,11 @@ const COMMANDS: Record<string, string> = {
   accent: 'accent <colour> — retheme the site',
   theme: 'toggle light / dark',
   goto: 'goto <section> — scroll there',
+  play: 'play a tiny 3D stacking game',
   clear: 'clear the screen',
 };
 
-const SECTIONS = ['about', 'experience', 'work', 'skills', 'contact'];
+const SECTIONS = ['about', 'experience', 'work', 'skills', 'play', 'contact'];
 
 let nextId = 0;
 const line = (kind: Line['kind'], text: string): Line => ({ id: nextId++, kind, text });
@@ -133,6 +134,10 @@ export default function Terminal() {
         setTimeout(() => scrollToSection(id), 150);
         return [line('accent', `→ ${id}`)];
       }
+      case 'play':
+      case 'game':
+        setTimeout(() => scrollToSection('play'), 150);
+        return [line('accent', '→ loading Scale the Stack… press space to drop each layer')];
       case 'sudo':
         if (/hire/.test(arg)) {
           setTimeout(() => scrollToSection('contact'), 400);
