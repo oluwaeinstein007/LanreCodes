@@ -120,7 +120,7 @@ export default function FeaturedProject({ project, index, total, progress, stick
 
         {/* Visual — tilts toward the pointer */}
         <div
-          className="tilt-stage relative order-1 lg:order-2 h-52 sm:h-80 lg:h-auto overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-l"
+          className="tilt-stage relative order-1 lg:order-2 h-[min(13rem,30svh)] sm:h-80 lg:h-auto overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-l"
           style={{ borderColor: 'var(--border)' }}
           onPointerMove={tilt.onPointerMove}
           onPointerLeave={tilt.onPointerLeave}

@@ -23,6 +23,9 @@
 
   /* Base font size */
   --base-font-size: 16px;
+
+  /* Page side gutter — sections pad by it, swipe rails bleed out by it */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 
 /* Explicit dark mode (matches next-themes attribute) */
@@ -283,9 +286,12 @@ p { text-wrap: pretty; }
   );
   z-index: 0;
 }
-.card:hover::before { opacity: 0.55; }
 .card > .tilt-stage { z-index: 1; }
-.card:hover { border-color: var(--border-hover); }
+/* Hover effects only where hover is real — on touch, :hover sticks after a tap */
+@media (hover: hover) {
+  .card:hover::before { opacity: 0.55; }
+  .card:hover { border-color: var(--border-hover); }
+}
 .card > .card-content { position: relative; z-index: 1; }
 
 /* Status / meta badges */
@@ -387,10 +393,13 @@ p { text-wrap: pretty; }
   vertical-align: top;
   border-radius: 12cqw;
 }
-/* Phones sit in front of the browser and lift further on hover, for depth when the stage tilts */
-.device-stack { transform-style: preserve-3d; }
-.device-pop { transition: transform 0.6s var(--ease-out); }
-.tilt-stage:hover .device-pop { transform: translateZ(40px) translateY(-6px); transition-duration: 0.3s; }
+/* Phones sit in front of the browser and lift further on hover, for depth when the stage tilts.
+   Mouse only: on touch, 3D layers inside the pinned case-study stack composite out of order. */
+@media (hover: hover) and (pointer: fine) {
+  .device-stack { transform-style: preserve-3d; }
+  .device-pop { transition: transform 0.6s var(--ease-out); }
+  .tilt-stage:hover .device-pop { transform: translateZ(40px) translateY(-6px); transition-duration: 0.3s; }
+}
 
 /* Hero "right now" chips drift gently around the 3D scene */
 @keyframes chip-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
@@ -488,27 +497,31 @@ p { text-wrap: pretty; }
 
 /* ─── Clickable card affordance ─── */
 .card-clickable { cursor: pointer; transition: transform 0.35s var(--ease-out), border-color 0.3s ease; }
-.card-clickable:hover { transform: translateY(-4px); }
 
-/* ─── 3D tilt (vars written by useTilt) ─── */
-.tilt {
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s var(--ease-out), border-color 0.3s ease;
-  will-change: transform;
-}
-.tilt:hover { transition: transform 0.15s linear, border-color 0.3s ease; }
-.card-clickable.tilt:hover {
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-}
-/* A stage tilts only its .tilt-target child, so the frame floats inside a still panel. */
-.tilt-stage { perspective: 1100px; }
-.tilt-stage .tilt-target {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
-  transition: transform 0.6s var(--ease-out);
-}
-.tilt-stage:hover .tilt-target {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(30px) scale(1.015);
-  transition-duration: 0.18s;
+/* ─── 3D tilt (vars written by useTilt) ───
+   Mouse only. useTilt never rotates on touch anyway, and on phones the extra 3D/will-change
+   layers make cards in scroll rails and the pinned stack paint out of place mid-scroll. */
+@media (hover: hover) and (pointer: fine) {
+  .card-clickable:hover { transform: translateY(-4px); }
+  .tilt {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease-out), border-color 0.3s ease;
+    will-change: transform;
+  }
+  .tilt:hover { transition: transform 0.15s linear, border-color 0.3s ease; }
+  .card-clickable.tilt:hover {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  }
+  /* A stage tilts only its .tilt-target child, so the frame floats inside a still panel. */
+  .tilt-stage { perspective: 1100px; }
+  .tilt-stage .tilt-target {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .tilt-stage:hover .tilt-target {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(30px) scale(1.015);
+    transition-duration: 0.18s;
+  }
 }
 
 /* ─── Featured case-study card ─── */
@@ -531,10 +544,15 @@ p { text-wrap: pretty; }
   opacity: 0.25;
   transition: opacity 0.4s ease;
 }
-.featured-card:hover::after { opacity: 0.9; }
+@media (hover: hover) {
+  .featured-card:hover::after { opacity: 0.9; }
+}
 
-/* ─── Horizontal card rail (mobile) ─── */
-.work-rail { scrollbar-width: none; overscroll-behavior-x: contain; }
+/* ─── Horizontal card rail (mobile) ───
+   Bleeds to the screen edges, but snaps cards to the page gutter. Vertical overflow is
+   locked with an overflow-y-hidden utility on the element (not here, so md:overflow-visible
+   can still release it), otherwise a vertical swipe on a card scrolls the rail itself. */
+.work-rail { scrollbar-width: none; overscroll-behavior-x: contain; scroll-padding-inline: var(--gutter); }
 .work-rail::-webkit-scrollbar { display: none; }
 
 /* ─── Cursor label ("View", "Open", "Drag") ─── */

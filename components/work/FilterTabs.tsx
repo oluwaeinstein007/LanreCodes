@@ -21,7 +21,7 @@ type Props = {
 export default function FilterTabs({ active, onChange, counts }: Props) {
   return (
     // Scrolls sideways on small screens instead of wrapping into a ragged block.
-    <div className="scroll-x -mx-5 px-5 md:mx-0 md:px-0">
+    <div className="scroll-x -mx-(--gutter) px-(--gutter) md:mx-0 md:px-0">
       <div
         className="inline-flex gap-1 p-1 rounded-2xl"
         style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}

@@ -30,6 +30,11 @@ function duration(period: string): string | null {
   return [yrs && `${yrs} yr${yrs > 1 ? 's' : ''}`, mos && `${mos} mo${mos > 1 ? 's' : ''}`].filter(Boolean).join(' ');
 }
 
+/** "September 2026 – December 2026" → "Sep 2026 – Dec 2026" for narrow screens. */
+function shortPeriod(period: string): string {
+  return period.replace(/\b([A-Z][a-z]{2})[a-z]+(?= \d{4})/g, '$1');
+}
+
 function Monogram({ name, current }: { name: string; current?: boolean }) {
   const initials = name
     .split(/[\s-]+/)
@@ -75,36 +80,50 @@ export default function Timeline() {
             >
               <Monogram name={entry.company} current={entry.current} />
 
-              <div className="card p-5 sm:p-6 md:p-7">
+              <div className="card p-4 sm:p-6 md:p-7">
                 <div className="card-content">
-                  <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 mb-1">
-                    <div>
-                      <h3 className="font-display font-bold text-lg sm:text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
-                        {entry.role}
-                        <span style={{ color: 'var(--text-tertiary)' }}> · </span>
+                  <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 mb-1">
+                    <div className="min-w-0">
+                      {/* Phones: role, then company on its own line. Wider: "Role · Company" */}
+                      <h3 className="font-display font-bold text-[1.05rem] sm:text-xl leading-snug sm:leading-tight" style={{ color: 'var(--text-primary)' }}>
+                        <span className="block sm:inline">{entry.role}</span>
+                        <span className="hidden sm:inline" style={{ color: 'var(--text-tertiary)' }}> · </span>
                         {entry.url ? (
                           <a
                             href={entry.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline-offset-4 decoration-1 hover:underline"
+                            className="inline-flex items-center gap-1 mt-0.5 sm:mt-0 text-[0.95rem] sm:text-[length:inherit] underline-offset-4 decoration-1 hover:underline"
                             style={{ color: 'var(--accent)' }}
                           >
                             {entry.company}
-                            <ArrowUpRight size={15} aria-hidden="true" />
+                            <ArrowUpRight size={15} className="shrink-0" aria-hidden="true" />
                           </a>
                         ) : (
-                          <span style={{ color: 'var(--accent)' }}>{entry.company}</span>
+                          <span className="block sm:inline mt-0.5 sm:mt-0 text-[0.95rem] sm:text-[length:inherit]" style={{ color: 'var(--accent)' }}>{entry.company}</span>
                         )}
                       </h3>
-                      <p className="font-mono text-xs mt-1.5" style={{ color: 'var(--text-tertiary)' }}>
-                        {entry.period}
-                        {duration(entry.period) && <span style={{ color: 'var(--accent)' }}> · {duration(entry.period)}</span>}
-                        {' · '}{entry.location} · {entry.industry}
-                      </p>
+                      <div className="font-mono text-xs mt-2 space-y-1 sm:space-y-0" style={{ color: 'var(--text-tertiary)' }}>
+                        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:inline">
+                          <span className="whitespace-nowrap sm:hidden">{shortPeriod(entry.period)}</span>
+                          <span className="hidden sm:inline">{entry.period}</span>
+                          {duration(entry.period) && (
+                            <span
+                              className="whitespace-nowrap rounded-md px-1.5 py-px text-[0.68rem] sm:ml-2"
+                              style={{ color: 'var(--accent)', background: 'var(--accent-muted)' }}
+                            >
+                              {duration(entry.period)}
+                            </span>
+                          )}
+                        </p>
+                        <p className="sm:inline">
+                          <span className="hidden sm:inline"> · </span>
+                          {entry.location} · {entry.industry}
+                        </p>
+                      </div>
                     </div>
                     {entry.current && (
-                      <span className="badge badge-live"><span className="dot" />Current</span>
+                      <span className="badge badge-live order-first sm:order-none"><span className="dot" />Current</span>
                     )}
                   </div>
 

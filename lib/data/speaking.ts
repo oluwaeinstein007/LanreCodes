@@ -6,6 +6,8 @@ export type SpeakingEvent = {
   platform: string;
   role: string;
   image?: string;
+  /** CSS object-position for the 16:10 crop, so tall posters keep their title and faces. */
+  imagePosition?: string;
 };
 
 export const speakingEvents: SpeakingEvent[] = [
@@ -26,6 +28,7 @@ export const speakingEvents: SpeakingEvent[] = [
     platform: 'X Spaces',
     role: 'Speaker',
     image: '/speaking/pennywise.jpg',
+    imagePosition: '50% 35%',
   },
   {
     event: 'The OpenUp Series',
@@ -35,6 +38,7 @@ export const speakingEvents: SpeakingEvent[] = [
     platform: 'X Spaces',
     role: 'Speaker',
     image: '/speaking/openup.jpg',
+    imagePosition: '50% 30%',
   },
   {
     event: 'Cabalversity',
@@ -44,5 +48,6 @@ export const speakingEvents: SpeakingEvent[] = [
     platform: 'X Spaces',
     role: 'Speaker',
     image: '/speaking/cabalversity.jpg',
+    imagePosition: '50% 40%',
   },
 ];

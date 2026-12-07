@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll } from 'framer-motion';
-import { ChevronDown, MoveRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import FilterTabs, { type FilterValue } from './FilterTabs';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
@@ -10,6 +10,7 @@ import ProjectModal from './ProjectModal';
 import { projects } from '@/lib/data/projects';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { useReduceMotionStore } from '@/lib/useReduceMotion';
+import RailDots from '@/components/ui/RailDots';
 
 const featured = projects.filter((p) => p.featured);
 
@@ -30,10 +31,12 @@ export default function ProjectGrid() {
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
   const hiddenCount = Math.max(0, shown.length - INITIAL);
 
+  const railRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
   // Pin cards on any screen tall enough to show a whole one; very short viewports just scroll.
-  const sticky = useMediaQuery('(min-height: 700px)');
+  // Kept well under a phone's height so the URL bar showing/hiding never flips it mid-scroll.
+  const sticky = useMediaQuery('(min-height: 620px)');
   const { reduceMotion } = useReduceMotionStore();
   const stacked = sticky && !reduceMotion;
 
@@ -70,6 +73,7 @@ export default function ProjectGrid() {
           onChange={(v) => {
             setFilter(v);
             setExpanded(false);
+            railRef.current?.scrollTo({ left: 0 });
           }}
           counts={counts}
         />
@@ -77,8 +81,10 @@ export default function ProjectGrid() {
 
       {/* Swipe carousel below md, grid above */}
       <motion.div
+        ref={railRef}
         layout
-        className="work-rail flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0"
+        layoutScroll
+        className="work-rail relative flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto overflow-y-hidden md:overflow-visible snap-x snap-mandatory -mx-(--gutter) px-(--gutter) md:mx-0 md:px-0 py-1 md:py-0"
       >
         <AnimatePresence mode="popLayout">
           {shown.map((p, i) => (
@@ -89,7 +95,7 @@ export default function ProjectGrid() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.3 }}
-              className={`w-[84%] sm:w-[60%] md:w-auto shrink-0 snap-start ${!expanded && i >= INITIAL ? 'md:hidden' : ''}`}
+              className={`w-[84%] max-w-[22rem] sm:w-[60%] md:max-w-none md:w-auto shrink-0 snap-start ${!expanded && i >= INITIAL ? 'md:hidden' : ''}`}
             >
               <ProjectCard project={p} />
             </motion.div>
@@ -97,9 +103,7 @@ export default function ProjectGrid() {
         </AnimatePresence>
       </motion.div>
 
-      <p className="md:hidden mt-4 flex items-center justify-center gap-2 font-mono text-[0.7rem]" style={{ color: 'var(--text-tertiary)' }}>
-        Swipe for more <MoveRight size={13} />
-      </p>
+      <RailDots key={filter} rail={railRef} count={shown.length} label="Projects" className="md:hidden" />
 
       {hiddenCount > 0 && (
         <div className="hidden md:flex justify-center mt-10">
