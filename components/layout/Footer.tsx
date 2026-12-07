@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { SOCIAL } from '@/lib/data/social';
 import FooterActions from './FooterActions';
+import Logo from '@/components/ui/Logo';
 
 const SOCIAL_ICONS = [
   { icon: Github, ...SOCIAL.github },
@@ -15,6 +16,7 @@ const LINKS = [
   { label: 'Experience', href: '/#experience' },
   { label: 'Work', href: '/#work' },
   { label: 'Skills', href: '/#skills' },
+  { label: 'Play', href: '/#play' },
   { label: 'Contact', href: '/#contact' },
   { label: 'Resume', href: '/resume' },
 ];
@@ -25,8 +27,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 pt-14 pb-28 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_auto] gap-10">
           <div>
-            <p className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
-              Lanre<span className="accent-text">.</span>
+            <p>
+              <Logo size={34} textClass="text-2xl" />
             </p>
             <p className="text-sm mt-2 max-w-xs leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
               Engineering Lead · CTO · AI Engineer. Building systems that scale — and the teams that ship them.

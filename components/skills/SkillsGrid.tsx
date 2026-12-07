@@ -16,6 +16,8 @@ const totals = Object.fromEntries(
 
 export default function SkillsGrid() {
   const [highlight, setHighlight] = useState<SkillLevel | null>(null);
+  // Phones show one category at a time (tabs) instead of six stacked cards.
+  const [tab, setTab] = useState(0);
 
   return (
     <>
@@ -46,9 +48,39 @@ export default function SkillsGrid() {
         })}
       </div>
 
+      <div
+        className="md:hidden -mx-(--gutter) px-(--gutter) mb-4 flex gap-2 scroll-x snap-x"
+        role="tablist"
+        aria-label="Skill categories"
+      >
+        {skillCategories.map((cat, i) => {
+          const on = tab === i;
+          return (
+            <button
+              key={cat.category}
+              role="tab"
+              aria-selected={on}
+              aria-controls={`skills-panel-${i}`}
+              onClick={() => setTab(i)}
+              className="snap-start shrink-0 rounded-full px-3.5 py-2 font-mono text-xs transition-colors"
+              style={{
+                background: on ? 'var(--accent)' : 'var(--surface)',
+                color: on ? '#fff' : 'var(--text-secondary)',
+                border: `1px solid ${on ? 'var(--accent)' : 'var(--border)'}`,
+              }}
+            >
+              {cat.category}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
         {skillCategories.map((cat, i) => (
-          <SkillCategory key={cat.category} category={cat} delay={i * 0.06} highlight={highlight} />
+          // Wrapper carries the responsive visibility: .card is unlayered CSS and would beat `hidden`.
+          <div key={cat.category} id={`skills-panel-${i}`} className={tab === i ? 'contents' : 'max-md:hidden contents'}>
+            <SkillCategory category={cat} delay={i * 0.06} highlight={highlight} />
+          </div>
         ))}
       </div>
     </>

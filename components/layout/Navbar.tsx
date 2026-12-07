@@ -10,12 +10,14 @@ import { scrollToSection } from '@/lib/scrollToSection';
 import { SOCIAL } from '@/lib/data/social';
 import ModKey from '@/components/ui/ModKey';
 import GridBackdrop from '@/components/ui/GridBackdrop';
+import Logo from '@/components/ui/Logo';
 
 const NAV_LINKS = [
   { label: 'About', id: 'about' },
   { label: 'Experience', id: 'experience' },
   { label: 'Work', id: 'work' },
   { label: 'Skills', id: 'skills' },
+  { label: 'Play', id: 'play' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -112,10 +114,10 @@ export default function Navbar() {
                 go('hero');
               }
             }}
-            className="font-display text-xl font-bold tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
+            aria-label="Lanre Sanni — home"
+            className="rounded-xl"
           >
-            Lanre<span className="accent-text">.</span>
+            <Logo size={30} />
           </Link>
 
           {/* Desktop links */}

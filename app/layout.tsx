@@ -127,29 +127,14 @@ export const metadata: Metadata = {
     lastName: 'Sanni',
     username: 'lanrecodes',
     locale: 'en_US',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Lanre Sanni — CTO & AI Engineer',
-        type: 'image/png',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Lanre Sanni — Engineering Lead, CTO & AI Engineer',
     description:
-      'Case studies, open-source AI tools and the resume of Sanni Olanrewaju (Lanre).',
+      'Case studies, open-source AI tools, a tiny 3D game and the resume of Sanni Olanrewaju (Lanre) — CTO & AI Engineer in Lagos.',
     creator: '@lanrecodes',
     site: '@lanrecodes',
-    images: [
-      {
-        url: '/opengraph-image',
-        alt: 'Lanre Sanni — CTO & AI Engineer',
-      },
-    ],
   },
   robots: {
     index: true,
@@ -162,14 +147,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-    ],
-    shortcut: '/favicon-48.png',
-  },
+  // Favicons and share cards come from file conventions: app/favicon.ico, icon.svg,
+  // apple-icon.png, opengraph-image.jpg and twitter-image.jpg (regenerate with
+  // `node scripts/generate-brand-assets.mjs`).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   other: {
     'geo.region': 'NG-LA',
     'geo.placename': 'Lagos, Nigeria',

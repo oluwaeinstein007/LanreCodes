@@ -13,7 +13,7 @@ const SOCIALS = [
 
 export default function SocialLinks() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-3">
       {SOCIALS.map(({ icon: Icon, label, handle, href, color }, i) => (
         <motion.a
           key={label}
@@ -25,12 +25,12 @@ export default function SocialLinks() {
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: i * 0.08 }}
           whileHover={{ y: -3 }}
-          className="group flex items-center gap-4 p-4 rounded-2xl transition-colors duration-200 hover:border-[var(--border-hover)]"
+          className="group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl min-w-0 transition-colors duration-200 hover:border-[var(--border-hover)]"
           style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
           aria-label={`${label}: ${handle}`}
         >
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
             style={{ background: color + '1f', color }}
           >
             <Icon size={20} />
